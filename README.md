@@ -4,7 +4,7 @@
 
 Reusable control-surface workflow assets for ASK projects.
 
-**Operating model:** adversarial collaboration — ASK as authorization apex and relay, a non-writing advisor surface, and a repo-attached execution surface. Currently a GPT advisor and Claude Code as executor.
+ASK uses adversarial collaboration. The [Operating Model](#operating-model) describes the current execution and review roles.
 
 This repo contains both the live operating files for `control-surface` itself and reusable workflow artifacts for downstream ASK projects, including the upstream instantiation phase before a target repo exists.
 
@@ -69,7 +69,7 @@ To start a new ASK project from this protocol repo, beginning from zero:
    For a new worked example, treat `docs/architecture.md` as default rather than optional.
 
 6. Create a minimal `README.md` for the new repo if one does not already exist.
-7. Use [`prompts/claude-code-initial-prompt.md`](prompts/claude-code-initial-prompt.md) to attach Claude Code to the new repo and begin bootstrap.
+7. Start Codex in the assigned operating checkout or session-owned worktree. Verify the repository root, `origin`, branch and working-tree status. Read the checkout’s complete resolved `AGENTS.md` and every repo file it requires, along with the project grounding note, before acting on ASK’s direction. When ASK assigns Claude Code to execute, use the [Claude Code session-start prompt](prompts/claude-code-initial-prompt.md).
 8. (Optional) When an external advisor surface is used:
    - Create the source index from [`templates/_INDEX-project.template.md`](templates/_INDEX-project.template.md) as `<project-name>-EXTERNAL/_INDEX-<project-name>.md` (or `_INDEX-<project-name>-<role>.md` per advisor role). It is **fetched live**, not mounted.
    - Generate the surface bootstrap from [`templates/advisor-project-bootstrap.template.md`](templates/advisor-project-bootstrap.template.md) and mount it as the advisor Project's **single standing Source**; adapt [`templates/advisor-project-instructions.template.md`](templates/advisor-project-instructions.template.md) — the thin pre-bootstrap floor — and install it once into the Project Instructions. Placement contract: [`docs/advisor-project-surface-architecture.md`](docs/advisor-project-surface-architecture.md).
@@ -113,7 +113,7 @@ ASK projects run an **adversarial-collaboration operating model** — an ASK-ape
 - The **advisor surface** supplies external challenge, reconstruction, and verification. It holds no repo-write authority and sits outside the execution thread.
 - The **execution surface** plans and performs authorized work in the repo under `AGENTS.md`, under single-writer-per-branch discipline.
 
-In the current stack a GPT advisor fills the advisor role and Claude Code fills the execution role. Model identity is operational, not architectural.
+Codex is ASK's default repo-attached executor. ASK can assign work to either Codex or Claude Code. GPT is the standing non-writing advisor. Model identity is operational, not architectural.
 
 The friction at the advisor/executor boundary is deliberate: differently situated adversarial challenge mitigates the risk that hallucination, confabulation, or drift will persist into landed work. The surfaces are correlated, not independent; named canonicals and exact repo state arbitrate factual disagreement, while ASK adjudicates source-of-intent and authorization questions. Much of what this protocol requires — the plan, the structured change summary, the exact scoped diff, the pushed PR — exists so that boundary has something precise to work on.
 
@@ -198,7 +198,7 @@ Templates in `templates/` are copyable starters. They are not live for this repo
 ### Prompts
 
 - [`prompts/project-instantiation-initial-prompt.md`](prompts/project-instantiation-initial-prompt.md) — agent-agnostic startup prompt for the pre-repo instantiation phase
-- [`prompts/claude-code-initial-prompt.md`](prompts/claude-code-initial-prompt.md) — session-start prompt for attaching Claude Code to an existing ASK project repo as the execution surface
+- [`prompts/claude-code-initial-prompt.md`](prompts/claude-code-initial-prompt.md) — session-start prompt for a repo where ASK assigns Claude Code to execute
 - [`prompts/repo-nudge-prompt.md`](prompts/repo-nudge-prompt.md) — lightweight boundary nudge at local plateaus / absorptions / unclear next moves; single open-ended question anchored against the grounding note
 - [`prompts/repo-critique-initial-prompt.md`](prompts/repo-critique-initial-prompt.md) — open-ended structural critique against repo + grounding note (initial pass of the fresh-context critique cycle)
 - [`prompts/repo-critique-synthesis-prompt.md`](prompts/repo-critique-synthesis-prompt.md) — advisor-role synthesis of two independent critiques into an advisory plan (synthesis pass)
@@ -226,7 +226,7 @@ Templates in `templates/` are copyable starters. They are not live for this repo
 | define execution rules inside the current repo | [`AGENTS.md`](AGENTS.md) |
 | understand this protocol repo's own architecture | [`docs/architecture.md`](docs/architecture.md) |
 | set up the workflow before the target repo exists | [`docs/project-instantiation-workflow.md`](docs/project-instantiation-workflow.md) and [`prompts/project-instantiation-initial-prompt.md`](prompts/project-instantiation-initial-prompt.md) |
-| attach Claude Code to an existing ASK repo as the execution surface | [`prompts/claude-code-initial-prompt.md`](prompts/claude-code-initial-prompt.md) |
+| attach the executor to an existing ASK repo | [Start Here, step 7](#start-here--instantiate-a-new-ask-project) |
 | attach an external advisor surface (GPT or Claude in chat form) to an existing repo | [`templates/advisor-project-bootstrap.template.md`](templates/advisor-project-bootstrap.template.md) + [`templates/advisor-project-instructions.template.md`](templates/advisor-project-instructions.template.md) + [`templates/_INDEX-project.template.md`](templates/_INDEX-project.template.md) |
 | run a review by a domain authority in a role distinct from the architect/operator | [`docs/domain-authority-review-protocol.md`](docs/domain-authority-review-protocol.md) + [`templates/domain-authority-review-profile.template.md`](templates/domain-authority-review-profile.template.md) |
 | create repo-local starter docs for a downstream repo | [`templates/AGENTS.template.md`](templates/AGENTS.template.md), [`templates/grounding-note.template.md`](templates/grounding-note.template.md), [`templates/architecture.template.md`](templates/architecture.template.md), [`templates/CLAUDE.template.md`](templates/CLAUDE.template.md) |
@@ -244,7 +244,7 @@ For a new ASK project:
 - For a Claude-operated repo, copy [`templates/CLAUDE.template.md`](templates/CLAUDE.template.md) into the new repo as `CLAUDE.md` — required, not optional; keep exactly one `@AGENTS.md` import.
 - Optionally adopt [`templates/overlays/architecture-uncertain-rules.template.md`](templates/overlays/architecture-uncertain-rules.template.md) when the project profile is architecture-uncertain (ontology-first work, prototypes as pressure surfaces, deferred schema commitment, modeling-before-planning). Append after the base `AGENTS.md` rules; skip when the task surface is known and the work is execution against it.
 - Identify protected paths, constraints, and required verification steps in the new repo's `AGENTS.md`.
-- Use [`prompts/claude-code-initial-prompt.md`](prompts/claude-code-initial-prompt.md) to attach Claude Code after the repo exists.
+- Attach the executor using [Start Here, step 7](#start-here--instantiate-a-new-ask-project).
 - Optionally generate a surface bootstrap from [`templates/advisor-project-bootstrap.template.md`](templates/advisor-project-bootstrap.template.md), install the thin floor from [`templates/advisor-project-instructions.template.md`](templates/advisor-project-instructions.template.md) into the advisor Project Instructions, and create the live-fetched source index from [`templates/_INDEX-project.template.md`](templates/_INDEX-project.template.md).
 - Optionally adapt the protocol repo's nudge prompt ([`prompts/repo-nudge-prompt.md`](prompts/repo-nudge-prompt.md)) and critique-cycle prompts ([`prompts/repo-critique-initial-prompt.md`](prompts/repo-critique-initial-prompt.md), [`prompts/repo-critique-synthesis-prompt.md`](prompts/repo-critique-synthesis-prompt.md), [`prompts/repo-critique-execution-prompt.md`](prompts/repo-critique-execution-prompt.md)) into project-flavored operator-side copies in `<project-name>-EXTERNAL/intent-carriers/` when those surfaces will be used.
 

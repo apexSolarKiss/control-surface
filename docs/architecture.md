@@ -4,7 +4,7 @@
 
 ## Role Model
 
-ASK projects run an **adversarial-collaboration operating model** — an ASK-apexed advisor–executor topology. **ASK** is the source-of-intent and authorization apex, the relay across surfaces, and the final adjudicator. A non-writing **advisor surface** supplies external challenge, reconstruction, and verification from outside the execution thread. A repo-attached **execution surface** plans and performs authorized work under `AGENTS.md`, under single-writer-per-branch discipline. In the current stack a GPT advisor fills the advisor role and Claude Code fills the execution role; model identity is operational, not architectural.
+ASK projects run an **adversarial-collaboration operating model** — an ASK-apexed advisor–executor topology. **ASK** is the source-of-intent and authorization apex, the relay across surfaces, and the final adjudicator. A non-writing **advisor surface** supplies external challenge, reconstruction, and verification from outside the execution thread. A repo-attached **execution surface** plans and performs authorized work under `AGENTS.md`, under single-writer-per-branch discipline. Model identity is operational, not architectural. The [Operating Model](../README.md#operating-model) summarizes the current platform assignments.
 
 **Direct execution** is the bounded variant — ASK driving the executor without an advisor pass where a separate pass would not materially reduce uncertainty. It is a proportional path within the same model, not a separate model.
 

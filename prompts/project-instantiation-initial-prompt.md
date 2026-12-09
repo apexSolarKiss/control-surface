@@ -8,7 +8,7 @@ This prompt is agent-agnostic. ASK projects run one operating model — adversar
 
 Before proposing repo-local files or implementation work:
 
-1. Read whatever instantiation source pack exists for the project (Project source pack in ChatGPT, conversation context in Claude Code, or both).
+1. Read the project’s available instantiation sources, including the source pack and any conversation context ASK supplies.
 2. Inspect [`apexSolarKiss/control-surface`](https://github.com/apexSolarKiss/control-surface) as the master reference repo.
 3. Inspect [`apexSolarKiss/asset-pipeline-ASK`](https://github.com/apexSolarKiss/asset-pipeline-ASK) as the mature working example (the most advanced live `AGENTS.md` in the family), and [`apexSolarKiss/urban-observatory`](https://github.com/apexSolarKiss/urban-observatory) as the second.
 4. Confirm whether the target repo already exists or is still being defined.
@@ -78,10 +78,8 @@ That prompt should include:
 
 ## Phase Transition
 
-Once the repo exists, the operator transitions to the bootstrap phase. The relevant follow-on prompt is:
+Once the repo exists, follow [Start Here, step 7](https://github.com/apexSolarKiss/control-surface/blob/main/README.md#start-here--instantiate-a-new-ask-project) to attach the executor and begin bootstrap.
 
-- [`prompts/claude-code-initial-prompt.md`](https://github.com/apexSolarKiss/control-surface/blob/main/prompts/claude-code-initial-prompt.md) — the session-start prompt for the repo-attached execution surface
-
-The bootstrap prompt assumes repo-local `AGENTS.md` (copied and adapted from [`templates/AGENTS.template.md`](https://github.com/apexSolarKiss/control-surface/blob/main/templates/AGENTS.template.md), with the shared execution-protocol core resolved verbatim from [`control-surface/protocol/AGENTS.shared.md`](https://github.com/apexSolarKiss/control-surface/blob/main/protocol/AGENTS.shared.md) into the block between its BEGIN/END shared markers rather than re-authored) is now authoritative for execution rules.
+Bootstrap assumes the repo-local `AGENTS.md` (copied and adapted from [`templates/AGENTS.template.md`](https://github.com/apexSolarKiss/control-surface/blob/main/templates/AGENTS.template.md), with the shared execution-protocol core resolved verbatim from [`control-surface/protocol/AGENTS.shared.md`](https://github.com/apexSolarKiss/control-surface/blob/main/protocol/AGENTS.shared.md) into the block between its BEGIN/END shared markers rather than re-authored) is now authoritative for execution rules.
 
 After initial bootstrap completes (repo created, `AGENTS.md` adopted, first repo-local docs in place), run the post-bootstrap grounding-note trim pass described in [`templates/grounding-note.template.md`](https://github.com/apexSolarKiss/control-surface/blob/main/templates/grounding-note.template.md). The pre-repo grounding note often carries repo-shape thinking, planned file inventory, "future repo" language, and bootstrap-stage task sequencing that becomes fast-aging once the repo owns project truth.

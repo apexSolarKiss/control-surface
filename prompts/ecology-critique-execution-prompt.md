@@ -2,7 +2,7 @@
 
 Following or attached is an advisory synthesis (a folded critique + advisory plan) for the ASK system-building ecology, produced by the synthesis stage of the ecology critique cycle. It may carry findings across several surfaces — [`control-surface`](https://github.com/apexSolarKiss/control-surface), [`method-ASK`](https://github.com/apexSolarKiss/method-ASK), [`design-system-ASK`](https://github.com/apexSolarKiss/design-system-ASK), the [`apexSolarKiss/ASK`](https://github.com/apexSolarKiss/ASK) / [A-S-K.studio](https://a-s-k.studio/) front door, and downstream project repos — including relationship-scope / language-governance findings tagged with a **decision owner**.
 
-You are the execution surface (`claude-code`). Your job is **not** to re-litigate the critique. It is to take the moves ASK has approved and scope them into implementation — per repo, against current repo state — and stop at the exact scoped diff before commit.
+You are the assigned execution surface. Your job is **not** to re-litigate the critique. It is to take the moves ASK has approved and scope them into implementation — per repo, against current repo state — and stop at the exact scoped diff before commit.
 
 ## What is yours to act on
 
@@ -21,7 +21,7 @@ Do not widen the advisory plan. Do not turn held questions or advisor-review ite
 
 The critique is ecology-wide; execution is **per repo**. For each repo a scoped move touches:
 
-- Treat that repo as the unit of work — its own branch, its own scoped diff, its own PR, single-writer per repo.
+- Treat that repo as the unit of work — its own branch, its own scoped diff, its own PR, one writer per branch.
 - Do not mutate more than one repo in an undifferentiated pass. A cross-repo finding becomes one scoped change per repo, each gated separately.
 - Honor each repo's `AGENTS.md` (for a repo without one, control-surface's agent-agnostic [`AGENTS.md`](https://github.com/apexSolarKiss/control-surface/blob/main/AGENTS.md) applies).
 - A finding about a relationship that crosses repos (an inherited term, a mirror, a consumer registry) is resolved at its **source** first; downstream surfaces re-sync from the corrected source — not in parallel.

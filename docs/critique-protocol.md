@@ -6,10 +6,10 @@ How a fresh-context critique of a repo or the ecology is instantiated, and how t
 
 There are two distinct kinds of prompt, and conflating them is a launch misfire:
 
-- **Read-reliably prompts** set up *how a surface reads* before it does anything — the advisor bootstrap (advisor role + fail-closed connector read-path discipline) and the working-session bootstrap ([`prompts/claude-code-initial-prompt.md`](../prompts/claude-code-initial-prompt.md)).
+- **Read-reliably prompts** set up *how a surface reads* before it does anything — the advisor bootstrap (advisor role + fail-closed connector read-path discipline) and working-session orientation for the assigned executor (see [the operating model](../README.md#operating-model) and the repo’s resolved [`AGENTS.md`](../AGENTS.md)).
 - **Read-and-assess prompts** set up *what to read and what to judge* — the critique prompts.
 
-A critique takes a read-and-assess prompt **directly**. The read-reliably setup either is already true by construction (a filesystem executor) or is installed **once at the project level** (a connector advisor) — never re-pasted per invocation ahead of the critique prompt.
+A critique takes a read-and-assess prompt **directly**. Critics with filesystem access read the authorized sources directly. The GPT advisor’s connector read path is installed **once at the project level** — never re-pasted per invocation ahead of the critique prompt.
 
 ## Advisor bootstrap lives at the Project level
 
@@ -21,18 +21,18 @@ What the Project's **Sources** mount is the surface **bootstrap** — one standi
 
 The former per-thread `advisor-initial-prompt` is deprecated. Its current operative requirements are owned by the advisor-surface registry and the bootstrap template; the Project-Instructions template is only the pre-retrieval floor.
 
-## Fresh-context critique: two instantiation mechanics, one per executor type
+## Fresh-context critique on the executor and advisor sides
 
 "Fresh context" is achieved differently on each side, and **both skip any per-invocation bootstrap paste and take the critique prompt directly**:
 
-- **Claude executor side** — the critique runs as a **subagent** (fresh context via the Agent tool) spawned from the persistent main control-surface Claude thread. The main thread is *compacted over time* to manage its context window — not replaced by a fresh thread. The subagent has filesystem access, so it reads reliably by construction and takes the critique prompt directly. It does **not** stack the working-session bootstrap.
+- **Executor side** — the assigned executor starts a separate critic with filesystem access to the named sources. Use an isolated subagent or a fresh session that starts without the working conversation. Pass the critique prompt and authorized source locators. A worker that inherits the parent conversation, even after compaction, does not provide fresh context. The persistent execution session can continue separately.
 - **GPT advisor side** — the critique runs as a **fresh thread inside a separate, empty mirror GPT project** holding no other threads. The mirror carries the **same mounted surface bootstrap** and the **same thin Project Instructions floor** as the working project, and — like the working project — **no mounted index**: the index is fetched live at the bootstrap's locator. The empty mirror project is what guarantees a genuinely fresh advisor thread: a fresh thread inside the working project would still inherit that project's conversation history ambiently. Because the mounted bootstrap carries the contract, the fresh thread takes the critique prompt directly too.
 
-**The unifying rule:** a **filesystem executor** (Claude subagent) reads reliably by construction → straight to the critique prompt; a **connector advisor** (GPT) needs read-path calibration → installed once at the Project level as the mounted bootstrap plus the thin Instructions floor, not re-pasted per thread → then straight to the critique prompt. "Fresh context" = a spawned subagent on the Claude side, an empty-mirror-project fresh thread on the GPT side.
+For new critiques and syntheses, use the same producing-surface token in the filename and the opening `By:` line. Existing `claude-code` labels remain valid for Claude Code. Historical `advisor-claude` labels identify the hosted Claude advisor.
 
 ## The session-start prompt is not critique instantiation
 
-[`prompts/claude-code-initial-prompt.md`](../prompts/claude-code-initial-prompt.md) is a **working-session bootstrap** — "you are about to *operate* on this repo: orient and await direction." It is scoped to one repo and ends by awaiting direction. It is **not** stacked before a critique: doing so mis-scopes a system- or repo-wide critique to a single working repo and stalls it on "await direction." A working session may open with it; a critique subagent does not.
+For a Claude Code working session, [`prompts/claude-code-initial-prompt.md`](../prompts/claude-code-initial-prompt.md) is a **working-session bootstrap** — "you are about to *operate* on this repo: orient and await direction." It is scoped to one repo and ends by awaiting direction. It is **not** stacked before a critique: doing so mis-scopes a system- or repo-wide critique to a single working repo and stalls it on "await direction." A working session may open with it; a critique subagent does not.
 
 ## Coverage band — declare it first
 
@@ -49,7 +49,7 @@ The band is an honesty instrument: it states what was and was not in scope, so a
 
 Some critique inputs are not repo files: the operator-side diagram packages (D03 topology, D04 wall/grant boundary), the live [`A-S-K.studio`](https://a-s-k.studio/) render, the operator-side trackers and source-of-intent masters. Whether these are readable **depends on the surface running the critique**:
 
-- a **filesystem executor** (Claude subagent) reads them directly from disk;
+- a **critic with filesystem access** reads the authorized package sources directly from disk;
 - a **connector advisor** (GPT) reads them through whatever connectors the surface exposes: with a **Dropbox connector**, it can **search/fetch the operator-side source directly** (`VERSION.md`, `*.html`, `*.source.js`, scratch, root-canonicals) from the named `*-EXTERNAL/` path; without one, the source must be **mounted into the advisor Project's Sources** or uploaded.
 
 So the rule is: **the connector advisor fetches the package source directly when a Dropbox connector is available; otherwise mount/upload it — and if neither reaches it, the advisor declares that leg "not reviewed."** A critique never claims to have reviewed a surface it could not read — the same read-path honesty required for repo files and PRs. Connector access is a read path, not a status change (a fetched scratch file stays scratch), and never browses private personal roots unless ASK names the exact path — see the read-path + wall guard in [`templates/advisor-project-bootstrap.template.md`](../templates/advisor-project-bootstrap.template.md).
@@ -65,4 +65,4 @@ Mounting or uploading a package source is a **temporary, task-specific fallback*
 - [`prompts/repo-critique-execution-prompt.md`](../prompts/repo-critique-execution-prompt.md) · [`prompts/ecology-critique-execution-prompt.md`](../prompts/ecology-critique-execution-prompt.md) — hand the plan back to the execution surface for scoped implementation.
 - [`templates/advisor-project-bootstrap.template.md`](../templates/advisor-project-bootstrap.template.md) — the full advisor contract, mounted once per advisor Project.
 - [`templates/advisor-project-instructions.template.md`](../templates/advisor-project-instructions.template.md) — the thin pre-bootstrap floor installed in the Project Instructions field.
-- [`prompts/claude-code-initial-prompt.md`](../prompts/claude-code-initial-prompt.md) — the working-session bootstrap (distinct from critique instantiation).
+- [`prompts/claude-code-initial-prompt.md`](../prompts/claude-code-initial-prompt.md) — the Claude Code working-session bootstrap (distinct from critique instantiation).

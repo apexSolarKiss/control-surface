@@ -11,21 +11,21 @@ Following or attached is another independent critique of `<project>` produced by
 
 ## Delivery
 
-Open with a `By:` line stating who produced this synthesis (e.g. `By: claude-code`), in both the reply and the saved file — the **`<source>` token is required** so a Claude synthesis and an advisor synthesis can be told apart. This `<source>` token is a critique-cycle disambiguator, not a default model/source suffix for handoffs or other artifact classes.
+Open the reply and the Markdown synthesis with the same `By: <source>` line. Use the producing surface’s token for both the filename and that line (for example, `By: codex`). This source requirement applies to critique-cycle artifacts. Other artifact classes follow their own naming rules.
 
 Deliver the synthesis (the folded critique + advisory plan) in two forms:
 
 1. **In reply** — the full synthesis inline in your response.
 2. **As a saved Markdown artifact** — the same synthesis as a standalone `.md` file:
-   - **If you can write files** (a file-capable executor, e.g. Claude Code): save it into the repo's operator-side scratch, `<repo>-EXTERNAL/scratch/`.
-   - **If you cannot save directly** (a save-blocked advisor): emit it as a downloadable `.md` file, same filename, for the operator to place there.
+   - **File-capable execution surface** — save the requested synthesis in `ecology-ASK-EXTERNAL/scratch/` for a core ecology repo, or in `<project>-EXTERNAL/scratch/` for a downstream project with its own external surface.
+   - **Save-blocked advisor** — provide the same Markdown as a downloadable file with the intended filename for ASK to place in scratch.
 
 Name the file per the protocol below (consistent with ASK's file-naming conventions in the context-architecture ADR every surface carries in context):
 
 `YYYY-MM-DD_<repo>_repo-critique-synthesis-<source>[-rN].md`
 
-- `<source>` — `claude-code` / `advisor-gpt` / `advisor-claude`.
-- example: `2026-06-07_urban-observatory_repo-critique-synthesis-advisor-gpt.md`
+- `<source>` — `codex` (Codex), `claude` (Claude Code), or `advisor-gpt` (GPT advisor).
+- example: `2026-12-09_urban-observatory_repo-critique-synthesis-codex.md`
 
 ## Other independent critique to fold in
 
