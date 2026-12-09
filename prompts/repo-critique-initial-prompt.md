@@ -41,7 +41,7 @@ Deliver the critique in two forms:
 
 1. **In reply** — the full critique inline in your response.
 2. **As a saved Markdown artifact** — the same critique as a standalone `.md` file, beginning with the same `By:` line:
-   - **File-capable execution surface** — save the requested critique in `ecology-ASK-EXTERNAL/scratch/` for a core ecology repo, or in `<project>-EXTERNAL/scratch/` for a downstream project with its own external surface.
+   - **File-capable execution surface** — save the requested critique in `ecology-ASK-EXTERNAL/scratch/` for a repo operated through ecology’s shared scratch, or in `<project>-EXTERNAL/scratch/` for a downstream project with its own external surface.
    - **Save-blocked advisor** — provide the same Markdown as a downloadable file with the intended filename for ASK to place in scratch.
 
 Name the file per the protocol below — the **`<source>` token is required**. (ASK's file-naming conventions live in the context-architecture ADR every surface carries in context; this is the critique-output form.)
