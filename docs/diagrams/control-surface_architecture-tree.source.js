@@ -2,7 +2,9 @@
    Source data for the control-surface architecture tree diagram.
    Renderable by diagrams-static-H-engine.js.
 
-   D01 // control-surface architecture tree // source-v7 // 2026-07-27
+   D01 // control-surface architecture tree // source-v8 // 2026-12-09
+   v8 (2026-12-09): identify the assigned executor by role and GPT as the standing
+   advisor. ASK relays their work and adjudicates. Render-v20.
    v7 (2026-07-27): routed-instance lifecycle. The shared intake node becomes the intent
    inbox at each surface's live _INDEX-declared path, with intent-INbox/ named as the governed
    target convention rather than a claim about current operator storage. Its children carry the
@@ -102,7 +104,7 @@ window.TREE_D01 = {
           ]},
         ]},
         { label: 'prompts/', children: [
-          { label: 'claude-code-initial-prompt.md', note: 'executor attach to existing repo' },
+          { label: 'claude-code-initial-prompt.md', note: 'session start when ASK assigns Claude Code to execute' },
           { label: 'project-instantiation-initial-prompt.md', note: 'pre-repo phase' },
           { label: 'repo-nudge-prompt.md', note: 'source-of-intent nudge' },
           { label: 'cross-repo-propagation-wave.md', note: 'operator playbook for a bounded cross-repo protocol / design-system propagation wave under standing or ASK-scoped grants' },
@@ -162,10 +164,10 @@ window.TREE_D01 = {
       children: [
         { label: 'ASK', children: [
           { label: 'source-of-intent principal', note: 'upstream normative authority' },
-          { label: 'relay / mediation operator', note: 'adopts advisor output into operative direction' },
+          { label: 'relay / mediation operator', note: 'relays assessments across providers and makes the final decision' },
         ]},
-        { label: 'Claude Code', note: 'execution surface of the ASK-apexed advisor–executor topology · repo-attached · single-writer-per-branch' },
-        { label: 'advisor surface', note: 'standard surface · GPT / Claude chat · external challenge + verification · outside execution thread · no repo-write authority' },
+        { label: 'execution surface', note: 'assigned executor · authorized repo work · single writer per branch' },
+        { label: 'standing advisor', note: 'GPT · non-writing · external challenge and verification' },
       ],
     },
     {

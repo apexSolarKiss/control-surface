@@ -1,6 +1,6 @@
 # Repo Critique Initial Prompt
 
-Use this prompt to invoke an open-ended fresh-context critique of a repo against its grounding note. For how this critique is instantiated — the two fresh-context mechanics by executor type (filesystem executor vs connector advisor) — see [`docs/critique-protocol.md`](https://github.com/apexSolarKiss/control-surface/blob/main/docs/critique-protocol.md).
+Use this prompt to invoke an open-ended fresh-context critique of a repo against its grounding note. For how this critique is instantiated — the fresh-context mechanics for the executor and advisor sides — see [`docs/critique-protocol.md`](https://github.com/apexSolarKiss/control-surface/blob/main/docs/critique-protocol.md).
 
 **Declare the coverage band first.** Open the critique by stating what it covers and what it does not (which surfaces, docs, or subsystems were read; what was out of scope). Without a declared band, successive passes drift toward coverage-theater. The band is an honesty instrument, not a scope cap.
 
@@ -35,18 +35,18 @@ These are candidate observations, not authorized edits.
 
 ## Delivery
 
-**Identify yourself first.** State who is producing this critique — the **executor (`claude-code`)** or an **independent advisor (`advisor-gpt`, `advisor-claude`)**. This identity is **required**: when more than one surface critiques the same repo in a cycle, the source token is the only thing that tells the critiques apart. A critique delivered with no source — named just `…critique.md` — is not acceptable.
+Open the reply and the Markdown critique with the same `By: <source>` line. Use the producing surface’s token for both the filename and that line (for example, `By: claude`). This source requirement applies to critique-cycle artifacts. Other artifact classes follow their own naming rules.
 
 Deliver the critique in two forms:
 
-1. **In reply** — the full critique inline in your response, opened with a `By:` line (e.g. `By: advisor-gpt`).
+1. **In reply** — the full critique inline in your response.
 2. **As a saved Markdown artifact** — the same critique as a standalone `.md` file, beginning with the same `By:` line:
-   - **If you can write files** (a file-capable executor, e.g. Claude Code): save it into the repo's operator-side scratch, `<repo>-EXTERNAL/scratch/`.
-   - **If you cannot save directly** (a save-blocked advisor): emit it as a downloadable `.md` file, same filename, for the operator to place there.
+   - **File-capable execution surface** — save the requested critique in `ecology-ASK-EXTERNAL/scratch/` for a core ecology repo, or in `<project>-EXTERNAL/scratch/` for a downstream project with its own external surface.
+   - **Save-blocked advisor** — provide the same Markdown as a downloadable file with the intended filename for ASK to place in scratch.
 
 Name the file per the protocol below — the **`<source>` token is required**. (ASK's file-naming conventions live in the context-architecture ADR every surface carries in context; this is the critique-output form.)
 
 `YYYY-MM-DD_<repo>_repo-critique-<source>[-rN].md`
 
-- `<source>` — `claude-code` (executor), `advisor-gpt` / `advisor-claude` (advisors); add `-rN` when the same source issues a revised artifact.
-- examples: `2026-06-07_urban-observatory_repo-critique-claude-code.md` · `2026-06-07_urban-observatory_repo-critique-advisor-gpt.md`
+- `<source>` — `codex` (Codex), `claude` (Claude Code), or `advisor-gpt` (GPT advisor). Add `-rN` when the same source issues a revision.
+- examples: `2026-12-09_urban-observatory_repo-critique-claude.md` · `2026-12-09_urban-observatory_repo-critique-advisor-gpt-r2.md`
