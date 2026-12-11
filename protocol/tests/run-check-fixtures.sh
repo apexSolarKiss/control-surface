@@ -121,6 +121,40 @@ d=$(owner_copy L3g); perl -0pi -e 's/subagent_capability_check//g' "$d/prompts/c
 d=$(owner_copy L3h); perl -0pi -e 's/reported hash//g' "$d/templates/advisor-project-bootstrap.template.md"; record "NEG advisor-bootstrap loses the reported-hash clause" 1 "advisor-retrieval-contract clause(s) missing" runlocal "$d"
 d=$(owner_copy L3i); perl -0pi -e 's/manual upload never bypasses a wall//g' "$d/templates/advisor-project-bootstrap.template.md"; record "NEG advisor-bootstrap loses the wall sentence" 1 "advisor-retrieval-contract clause(s) missing" runlocal "$d"
 d=$(owner_copy L3j); perl -0pi -e 's/parent-direct-exception//g' "$d/prompts/cross-repo-propagation-wave.md"; record "NEG runbook loses parent-direct-exception mode" 1 "execution-topology token(s) missing" runlocal "$d"
+# Exercise the candidate's local route and operative clauses. Decoy text outside its
+# owning section must not rescue a removed obligation.
+d=$(owner_copy wave-missing); rm "$d/prompts/cross-repo-propagation-wave.md"
+record "NEG required wave runbook absent" 1 "wave runbook missing or outside checkout" runlocal "$d"
+d=$(owner_copy wave-outside); rm "$d/prompts/cross-repo-propagation-wave.md"
+ln -s "$OWNER/prompts/cross-repo-propagation-wave.md" "$d/prompts/cross-repo-propagation-wave.md"
+record "NEG wave runbook resolves outside checkout" 1 "wave runbook missing or outside checkout" runlocal "$d"
+d=$(owner_copy wave-link); perl -pi -e 's{\]\(\.\./AGENTS\.md#at-rest-gate\)}{](https://example.invalid/main/AGENTS.md#at-rest-gate)} if /^Before writing to a granted consumer/' "$d/prompts/cross-repo-propagation-wave.md"
+record "NEG triage links to an external gate" 1 "wave runbook lacks local at-rest link" runlocal "$d"
+d=$(owner_copy wave-hollow)
+perl -pi -e 's/\*\*Human confirmation\*\* that the consumer.s affected surfaces are at rest, \*\*and machine evidence\*\*/Machine evidence/' "$d/AGENTS.md"
+printf "\n## Unrelated prose\n**Human confirmation** that the consumer's affected surfaces are at rest, **and machine evidence**\n" >> "$d/AGENTS.md"
+record "NEG human at-rest duty survives only in decoy prose" 1 "incomplete operative at-rest gate" runlocal "$d"
+d=$(owner_copy wave-trigger); perl -pi -e 's/creates a re-sync obligation across multiple consumers/affects a repository/' "$d/AGENTS.md"
+record "NEG wave trigger loses multi-consumer condition" 1 "incomplete wave trigger" runlocal "$d"
+d=$(owner_copy wave-design-class)
+perl -pi -e 's/a `design-system-ASK` vendored .*?; or // if /^When a merged upstream change/' "$d/AGENTS.md"
+record "NEG design-system class missing from activation" 1 "incomplete wave trigger" runlocal "$d"
+d=$(owner_copy wave-protocol-class)
+perl -pi -e 's/; or a `control-surface` execution-protocol clause marked for downstream propagation// if /^When a merged upstream change/' "$d/AGENTS.md"
+record "NEG execution-protocol class missing from activation" 1 "incomplete wave trigger" runlocal "$d"
+d=$(owner_copy wave-single-consumer)
+perl -pi -e 's/A worker assigned even one consumer of an existing wave follows the wave procedure\. // if /^Read the runbook/' "$d/AGENTS.md"
+record "NEG single-consumer worker loses inherited duty" 1 "wave entry lacks single-consumer duty" runlocal "$d"
+d=$(owner_copy wave-exception)
+perl -pi -e 's/a local protocol exception requires interpretation; // if /^- \*\*AMBER\*\*/' "$d/prompts/cross-repo-propagation-wave.md"
+record "NEG generic AMBER loses existing-exception interpretation" 1 "incomplete generic AMBER classification" runlocal "$d"
+d=$(owner_copy wave-architecture)
+perl -pi -e 's/or a clause/or (Profile B) a clause/ if /^- \*\*AMBER\*\*/' "$d/prompts/cross-repo-propagation-wave.md"
+record "NEG generic AMBER architecture condition limited to Profile B" 1 "incomplete generic AMBER classification" runlocal "$d"
+d=$(owner_copy wave-machine); perl -pi -e 's/no open PR touching the carriers; //' "$d/AGENTS.md"
+record "NEG machine gate loses affected PR check" 1 "incomplete operative at-rest gate" runlocal "$d"
+d=$(owner_copy wave-role); perl -pi -e 's/A census assignment is read-only and creates no worktree\. //' "$d/prompts/cross-repo-propagation-wave.md"
+record "NEG worker assignment loses census boundary" 1 "incomplete worker assignment" runlocal "$d"
 # L3k..L3p guard the #176 transport-discipline clauses plus the restored Stage-1 relay clause (L3k, L3o —
 # revised 2026-07-29 with the review-window regression repair). Each removes ONE obligation independently, so a
 # silent regression in any single clause fails on its own rather than hiding behind a sibling that is still present.

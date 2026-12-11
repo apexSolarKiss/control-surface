@@ -154,11 +154,88 @@ assert_local(){
   local nrb nre; nrb=$(grep -c "<!-- BEGIN local-delta -->" "$ROOTAGENTS"); nre=$(grep -c "<!-- END local-delta -->" "$ROOTAGENTS")
   { [ "$nrb" = "1" ] && [ "$nre" = "1" ]; } && OKAY "root local-delta markers exactly once" || FAIL "root local-delta markers not exactly once ($nrb/$nre)"
   grep -q "## Control-Surface-Local" "$ROOTAGENTS" && OKAY "root local delta present" || FAIL "root local delta missing"
-  # 10 execution-topology disposition is documented (coordinator-only; both the local delta and the runbook name it)
-  local RUNBOOK="$ROOT/prompts/cross-repo-propagation-wave.md" topomiss="" tok
-  for tok in "parallel-subagents" "serial-delegated" "parent-direct-fallback" "parent-direct-exception" "execution_mode" "subagent_capability_check"; do
-    { grep -qF "$tok" "$ROOTAGENTS" && grep -qF "$tok" "$RUNBOOK"; } || topomiss="$topomiss $tok"; done
-  [ -z "$topomiss" ] && OKAY "execution-topology receipt documented in local delta + runbook" || FAIL "execution-topology token(s) missing from local delta and/or runbook:$topomiss"
+  # 10 coordinator-only procedure: check the operative route, gate and receipt in this checkout.
+  if python3 - "$ROOT" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+root = Path(sys.argv[1]).resolve()
+runbook = root / "prompts/cross-repo-propagation-wave.md"
+if not runbook.is_file() or root not in runbook.resolve().parents:
+    sys.exit("wave runbook missing or outside checkout")
+
+def section(text, heading):
+    """Read one Markdown section through the next heading of equal or higher rank."""
+    start = list(re.finditer("^" + re.escape(heading) + "$", text, re.M))
+    if len(start) != 1:
+        sys.exit("missing or ambiguous wave section: " + heading)
+    depth = len(heading.split(" ", 1)[0])
+    return re.split(r"^#{1,%d} " % depth, text[start[0].end():], maxsplit=1, flags=re.M)[0].strip()
+
+def require(text, clause, failure):
+    if clause not in text:
+        sys.exit(failure + ": " + clause)
+
+def paragraph(text, start):
+    matches = [p for p in text.split("\n\n") if p.startswith(start)]
+    if len(matches) != 1:
+        sys.exit("missing or ambiguous wave provision: " + start)
+    return matches[0]
+
+agents = (root / "AGENTS.md").read_text(encoding="utf-8")
+book = runbook.read_text(encoding="utf-8")
+wave = section(agents, "### Cross-Repo Propagation Waves")
+trigger = wave.split("\n#### ", 1)[0]
+activation = paragraph(trigger, "When a merged upstream change")
+condition = activation.split(". ", 1)[0]
+for clause in ("`design-system-ASK` vendored", "`control-surface` execution-protocol clause marked for downstream propagation",
+               "creates a re-sync obligation across multiple consumers, execute it as a **propagation wave**"):
+    require(condition, clause, "incomplete wave trigger")
+require(activation, "](prompts/cross-repo-propagation-wave.md)", "wave entry lacks checkout-relative runbook")
+entry = paragraph(trigger, "Read the runbook")
+require(entry, "Read the runbook in this checkout before planning, census or delegation.", "wave entry lacks retrieval duty")
+require(entry, "A worker assigned even one consumer of an existing wave follows the wave procedure.", "wave entry lacks single-consumer duty")
+require(entry, "the parent supplies the applicable procedure, assigned role and authority limits", "wave entry lacks delegation limits")
+
+gate = section(wave, "#### At-rest gate").split("\n\n", 1)[0]
+for clause in ("Before writing to a granted consumer, both halves must pass.",
+               "**Human confirmation** that the consumer's affected surfaces are at rest, **and machine evidence**",
+               "`origin/main` fetched and identified", "affected working tree clean", "no open PR touching the carriers",
+               "no active accessible worktree touching those paths", "no unpushed commit or branch carrying related unique work",
+               "no in-progress source/render/package advance", "current `VERSION.md` or stamp read",
+               "A machine conflict stops **only the affected consumer**; the other subagents continue.",
+               "Human `no` or `unknown` → census only, queue the obligation as re-sync due, no write."):
+    require(gate, clause, "incomplete operative at-rest gate")
+
+require(book.split("\n## ", 1)[0], "](../AGENTS.md#cross-repo-propagation-waves)", "wave runbook lacks local entry link")
+for heading, start in (("## 2. Triage (parent coordinator, serial)", "Before writing to a granted consumer"),
+                       ("## At-rest gate — classifying branch and local state", "The gate (human + machine)")):
+    require(paragraph(section(book, heading), start), "](../AGENTS.md#at-rest-gate)", "wave runbook lacks local at-rest link")
+
+triage = section(book, "## 2. Triage (parent coordinator, serial)")
+amber = next((line for line in triage.splitlines() if line.startswith("- **AMBER**")), "")
+for clause in ("a local protocol exception requires interpretation", "or a clause's meaning depends on project architecture"):
+    require(amber, clause, "incomplete generic AMBER classification")
+
+assignment = paragraph(section(book, "## 0. Owner lane (serial)"), "**Delegating one consumer.**")
+for duty in ("supplies the applicable procedure from this checkout", "states the worker's role and limits",
+             "A census assignment is read-only and creates no worktree", "one exclusive worktree or staging copy",
+             "A worker missing the procedure, role or limits holds the assignment"):
+    require(assignment, duty, "incomplete worker assignment")
+
+census = section(book, "## 1. Census wave (parallel, read-only)")
+receipt = re.search(r"^\*\*Execution topology .*?^```text\n(.*?)^```$", census, re.M | re.S)
+if not receipt:
+    sys.exit("missing execution-topology receipt")
+fields = dict(line.split(None, 1) for line in receipt[1].splitlines() if len(line.split(None, 1)) == 2)
+if ("subagent_capability_check" not in fields or
+        fields.get("execution_mode", "").split(" | ") !=
+        ["parallel-subagents", "serial-delegated", "parent-direct-fallback", "parent-direct-exception"]):
+    sys.exit("execution-topology token(s) missing from operative receipt")
+PY
+  then OKAY "wave entry, at-rest gate and runbook receipt present at operative locations"
+  else FAIL "wave procedure conformance failed"; fi
   # 11 advisor-retrieval-contract conformance — CLAUSE-SPECIFIC. A generic token that occurs in baseline read-path prose
   #    (e.g. "fallback only") must not satisfy this: verify the exact-review paragraph in the advisor BOOTSTRAP (the
   #    operative contract; MOVED there from the advisor-PI template when the PI was thinned to the pre-retrieval floor

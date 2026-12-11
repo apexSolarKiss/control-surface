@@ -1,6 +1,6 @@
 # Cross-repo-propagation-wave runbook
 
-Reusable execution instrument for propagating a merged upstream owner change across multiple consumers. Referenced by [`AGENTS.md` §Cross-Repo Propagation Waves](https://github.com/apexSolarKiss/control-surface/blob/main/AGENTS.md#cross-repo-propagation-waves). This is **execution protocol**, not design-system visual doctrine.
+Reusable execution instrument for propagating a merged upstream owner change across multiple consumers. Referenced by [`AGENTS.md` §Cross-Repo Propagation Waves](../AGENTS.md#cross-repo-propagation-waves). This is **execution protocol**, not design-system visual doctrine.
 
 **Principle:** parallelize measurement and consumer staging; serialize authority, visual judgment, canonical writes, and closure. The parent coordinator is the single writer of every shared surface.
 
@@ -19,7 +19,9 @@ declared downstream carrier / consumer classes
 expected impact + known neutral classes
 ```
 
-The profile adds its domain-specific fields (below). The manifest is the reference every downstream subagent is pinned to.
+The profile adds its domain-specific fields (below). The parent interprets the owner scope and pins each assignment to this manifest.
+
+**Delegating one consumer.** Before the worker acts, the parent identifies the wave and consumer, supplies the applicable procedure from this checkout (a reachable path and sections, or their operative text), and states the worker's role and limits. The worker reads the supplied procedure and role limits before starting. A census assignment is read-only and creates no worktree. A staging assignment covers only the cleared GREEN work in one exclusive worktree or staging copy. Both return evidence to the parent. The parent classifies the work and routes unresolved consumer-owned decisions to the consumer. Only the parent handles publication, live canonical and ledger writes, frozen snapshots and closure. A worker missing the procedure, role or limits holds the assignment.
 
 ---
 
@@ -50,20 +52,26 @@ fallback_reason             required for parent-direct-fallback
 ASK_exception               required for parent-direct-exception (exact relay text, when ASK directs parent-only execution)
 ```
 
-`subagents_available` is a recorded finding, not a bare assertion. When subagents are available (`parallel-subagents` or `serial-delegated`), both the read-only `census_subagents` and the writable `staging_subagents` mappings are required, separately evidenced even when one worker performs both phases. Parent-direct execution splits by cause: `parent-direct-fallback` conforms only with the `subagent_capability_check` evidence **plus** a recorded subagent-unavailability reason (invalid when subagents were available); `parent-direct-exception` conforms only with an exact ASK relay directing parent-only execution for the named wave. "I chose serial order" is not a fallback reason.
+Record `subagents_available` from the capability check. Use the mode for that finding.
+
+- With subagents available, delegate in `parallel-subagents` or `serial-delegated` mode unless ASK directs the exception below. Record both the read-only `census_subagents` and the exclusive `staging_subagents` mappings, separately evidenced even when one worker performs both phases.
+- With subagents unavailable, use `parent-direct-fallback`. Record the `subagent_capability_check` evidence and the unavailability reason in `fallback_reason`.
+- With subagents available and ASK explicitly directing parent-only execution for the named wave, use `parent-direct-exception`. Record the exact relay in `ASK_exception`.
+
+Serial order alone never authorizes parent-direct execution.
 
 ---
 
 ## 2. Triage (parent coordinator, serial)
 
-- **GREEN** — deterministic mechanical conformance, exact scope known, no consumer-owned geometry/semantics/authority touched, output impact measurable, no unexpected diff. → parallel staging.
-- **AMBER** — a bespoke builder / local adapter; a skipped architectural generation; render impact changes committed artifacts; ambiguous version/date; a locally-modified owner file; or (Profile B) a clause whose local meaning depends on project architecture. → the parent rules first.
+- **GREEN** — deterministic mechanical conformance in an exact scope. Match owner bytes where Profile A requires parity and canonical substance with local exceptions preserved under Profile B. Preserve consumer geometry, semantics, authority and intentional local policy. Version, raster, carrier and record treatment must be unambiguous, with measurable impact and no unexpected diff. → parallel staging.
+- **AMBER** — a bespoke builder / local adapter; a local protocol exception requires interpretation; a skipped architectural generation; render impact changes committed artifacts; ambiguous version, date, carrier mapping or record treatment; a locally-modified owner file; or a clause's meaning depends on project architecture. → stage only the proven-mechanical portion and stop before interpretation. The parent rules first.
 - **RED** — owner regression or unsafe mutation. → stop that leg, route upstream.
 - **HANDOFF** — source data, semantics, project architecture, or source-of-intent judgment; or the wall/grant is absent. → project-owned; not a wave operation.
 
 **AMBER resolution.** The parent may resolve an AMBER question by issuing an **exact bounded disposition**. After that ruling, the remaining deterministic implementation may be **reclassified GREEN and staged in parallel**. The evidence packet records both the original AMBER condition and the parent ruling — so a deterministic operation (e.g. a raster regeneration) does not remain permanently outside the lane once its only ambiguity is resolved.
 
-The at-rest gate ([`AGENTS.md` §Cross-Repo Propagation Waves](https://github.com/apexSolarKiss/control-surface/blob/main/AGENTS.md#cross-repo-propagation-waves)) must pass before any granted consumer is written.
+Before writing to a granted consumer, apply the [at-rest gate](../AGENTS.md#at-rest-gate) in the same checkout.
 
 ---
 
@@ -102,7 +110,7 @@ subagent:   read · census · create isolated worktree · edit · test · prepar
 parent:     inspect the final diff · push · open/update the PR · write the narrative · relay Stage-2 · merge
 ```
 
-A staging subagent prepares a local commit in its exclusive area but **does not push or open a PR** — the parent alone does, avoiding branch-parent contamination, duplicate PRs, and competing narratives. Give every browser worker a unique port and serving root; do not share one mutable `launch.json`.
+A staging subagent may prepare a local commit in its exclusive area. Workers never push, open or update a PR, merge, write the shared ledger, revise a live operator canonical, create or advance a frozen snapshot, or decide an unresolved consumer-owned adaptation. Give every browser worker a unique port and serving root; do not share one mutable `launch.json`.
 
 The evidence packet is the profile's schema (below) plus, where a render change is claimed, before/after PNGs, a console log, and the exact viewport matrix.
 
@@ -126,7 +134,7 @@ Only the parent performs: exact-head merge; branch retirement (remove the worktr
 
 ## At-rest gate — classifying branch and local state
 
-The gate (human + machine) is defined in [`AGENTS.md`](https://github.com/apexSolarKiss/control-surface/blob/main/AGENTS.md#at-rest-gate). Two clarifications the first dogfood run required:
+The gate (human + machine) is defined in [`AGENTS.md`](../AGENTS.md#at-rest-gate). Two clarifications the first dogfood run required:
 
 **Branch-name presence is not itself active work.** A branch blocks the gate only when it carries related **unique work that is open, unmerged, unresolved, or actively checked out**. A closed-and-merged PR head whose change is already represented on current `origin/main` is **cleanup residue** (squash-merge leaves the ref; its commits are not `main` ancestors, so a diff against a later `main` can look like a revert). Classify it from the PR lifecycle and patch disposition — do **not** require branch deletion merely to make the gate pass. Such refs may be retired later as hygiene, after the parent verifies each maps to a merged or deliberately abandoned PR, but that cleanup is never a prerequisite and is not bundled into the wave PR.
 
