@@ -931,43 +931,7 @@ Control-surface narrows shared Session-Start step 1 to **the session-owned workt
 
 When a merged upstream change — a `design-system-ASK` vendored foundation, engine, helper, exporter, CSS, font carrier, or scaffold contract; or a `control-surface` execution-protocol clause marked for downstream propagation — creates a re-sync obligation across multiple consumers, execute it as a **propagation wave**. **Use subagents by default when the execution environment supports them;** fall back to the same phases run sequentially when it does not. The detailed orchestration and the subagent evidence-packet schema live in [`prompts/cross-repo-propagation-wave.md`](prompts/cross-repo-propagation-wave.md), which carries a generic contract plus two typed profiles: **A — diagram / design-system vendor propagation** and **B — execution-protocol carrier propagation**.
 
-**Parallelize** (read-only or isolated, no shared mutable state): consumer or carrier census; owner-state comparison; impact classification; isolated-worktree or byte-parity package-copy staging; and profile-specific verification and evidence generation.
-
-**Serialize under one parent coordinator:** owner-scope interpretation; the GREEN / AMBER / RED / HANDOFF ruling; terminal visual and semantic judgment; PR creation and review narrative; Stage-2 relay; exact-head merge; live operator-canonical writes and frozen snapshots; shared consumer-ledger mutation; closure.
-
-A staging subagent may read, census, create an isolated worktree, edit, test, and prepare a **local** commit in its exclusive area; the **parent alone** inspects the final diff, pushes, opens or updates the PR, writes the narrative, relays Stage-2, and merges. **Subagents never** push; open/update a PR; merge; write the shared consumer ledger; revise a live operator-side canonical; create or advance a frozen snapshot; or decide an unresolved consumer-owned adaptation. Each staging subagent receives one exclusive worktree or staging copy; a census subagent is read-only with no worktree. Every subagent returns a bounded evidence packet. The parallel census is **measurement, not authority**: `origin/main`, each package's live `VERSION.md`, the owner bytes, and the operator consumer ledger remain authoritative, and a census finding that conflicts with them is a prompt to re-check, not a fact. A failed lookup is `LOOKUP-FAILED`, never collapsed into a false value.
-
-#### Execution-topology requirement
-
-For a multi-consumer propagation wave, **delegate consumer census and deterministic GREEN staging to subagents whenever the active environment provides them.** Serial sequencing is **not** parent-direct execution: a wave may review, push, merge, and close consumers one at a time (`serial-delegated`) while each consumer's census and staging is still performed by its own exclusive subagent. "I chose serial order" is not authority for the parent to perform all consumer censuses, carrier edits, and staging directly.
-
-Record the execution topology in the wave evidence:
-
-```text
-subagent_capability_check   exact capability/tool inspected at wave start + result
-subagents_available         yes | no
-execution_mode              parallel-subagents | serial-delegated | parent-direct-fallback | parent-direct-exception
-census_subagents            consumer -> agent (read-only; no worktree)
-staging_subagents           consumer -> agent + exclusive worktree/staging area
-fallback_reason             required for parent-direct-fallback
-ASK_exception               required for parent-direct-exception (exact relay text, when ASK directs parent-only execution)
-```
-
-The closed logic is explicit — `subagents_available` is a recorded finding, never a bare assertion, and parent-direct execution never hides behind the wrong mode:
-
-- `subagents_available=yes` → `parallel-subagents` or `serial-delegated`; both the `census_subagents` (read-only) and `staging_subagents` (exclusive worktree) mappings are required — separately evidenced, even when one worker performs both phases.
-- `subagents_available=no` → `parent-direct-fallback`; the `subagent_capability_check` evidence **plus** a `fallback_reason` are required.
-- `subagents_available=yes` **and** ASK explicitly directs parent-only execution → `parent-direct-exception`; an exact `ASK_exception` for the named wave is required.
-
-`parent-direct-fallback` with `subagents_available=yes` is invalid, and `parent-direct-exception` without an exact ASK relay is invalid. Parent-direct execution takes one of these two honest modes only — `parent-direct-fallback` established by the recorded `subagent_capability_check`, `parent-direct-exception` by the exact `ASK_exception`; "I chose serial order" is never a subagent-unavailability reason. This requirement governs the **multi-consumer fan-out**; authoring a single bounded owner change in one repo is not a wave and does not trigger it, though subagents may still assist its read-only research.
-
-#### Classification gate
-
-- **GREEN** — deterministic mechanical conformance; exact scope known; owner bytes match where Profile A requires byte parity, or canonical substance matches while local exceptions are preserved under Profile B; no consumer-owned geometry, semantics, authority, or intentional local policy is changed; the applicable version, raster, carrier, or record operation is unambiguous; expected impact is measurable; no unexpected diff. Enters parallel staging.
-- **AMBER** — a bespoke builder or local adapter exists; a local protocol exception requires interpretation; the consumer skipped an architectural generation; render impact changes committed artifacts; version, date, carrier mapping, or record treatment is ambiguous; an owner file is locally modified; or a clause's meaning depends on project architecture. Subagents may census and stage the proven-mechanical portion but must **stop before the interpretation**; the parent rules first. For a protocol carrier specifically, a **new permission, a changed merge/review gate, a changed source-of-truth boundary, a changed local exception, or a changed release/sealing policy is AMBER, not GREEN.**
-- **RED / HANDOFF** — source data, diagram semantics, project architecture, or a source-of-intent implication is involved, or the wall/grant is absent. Not a propagation-wave operation; route it as project-owned work.
-
-The parent may resolve an AMBER question by issuing an **exact bounded disposition**; the remaining deterministic implementation is then reclassified GREEN and may stage in parallel. The evidence packet records both the original AMBER condition and the parent ruling.
+Read the runbook in this checkout before planning, census or delegation. If it is unavailable, hold the affected wave. A single bounded upstream edit may use read-only research help without starting a wave. A worker assigned even one consumer of an existing wave follows the wave procedure. Before the worker acts, the parent supplies the applicable procedure, assigned role and authority limits. The parent rules on scope and classification and alone performs authorized publication, shared canonical and ledger writes, and closure.
 
 #### Standing mechanical maintenance lane
 
