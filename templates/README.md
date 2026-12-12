@@ -1,6 +1,6 @@
 # templates/ — AGENTS carrier authoring
 
-[`AGENTS.template.md`](AGENTS.template.md) is a **payload-free bootstrap shell** for a downstream ASK repo. It does not contain the shared protocol bodies; those live once in [`../protocol/AGENTS.shared.md`](../protocol/AGENTS.shared.md) and are resolved into a consumer carrier by the propagation wave.
+[`AGENTS.template.md`](AGENTS.template.md) is a **payload-free bootstrap shell** for a downstream ASK repo. The wave resolves the [shared body](../protocol/AGENTS.shared.md) inside the consumer’s root and installs [the required procedure](../protocol/procedures/handoffs-and-transcripts.md) at its matching repo-relative path in the same change. Both use the same owner pin.
 
 ## The one resolution model (identical to protocol/README.md)
 

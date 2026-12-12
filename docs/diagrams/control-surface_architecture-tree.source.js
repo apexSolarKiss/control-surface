@@ -2,7 +2,8 @@
    Source data for the control-surface architecture tree diagram.
    Renderable by diagrams-static-H-engine.js.
 
-   D01 // control-surface architecture tree // source-v8 // 2026-12-09
+   D01 // control-surface architecture tree // source-v9 // 2026-12-11
+   v9 (2026-12-11): show the locally installed handoff and transcript procedure at the shared pin. Render-v20.
    v8 (2026-12-09): identify the assigned executor by role and GPT as the standing
    advisor. ASK relays their work and adjudicates. Render-v20.
    v7 (2026-07-27): routed-instance lifecycle. The shared intake node becomes the intent
@@ -79,8 +80,9 @@ window.TREE_D01 = {
         { label: 'README.md' },
         { label: 'AGENTS.md', note: 'resolved OWNER carrier — resolves the shared rule body + core-ecology profile + control-surface coordinator / local delta (not the owner canonical itself)' },
         { label: 'CLAUDE.md', note: 'pointer to AGENTS.md' },
-        { kind: 'group', label: 'protocol/', note: 'shared execution-protocol OWNER canonical · resolved consumers carry the applicable shared / profile bodies locally · live carrier / grant / visibility state lives in the protocol consumer ledger', children: [
+        { kind: 'group', label: 'protocol/', note: 'shared execution-protocol OWNER canonical · consumers install the resolved root and its required procedure at the same shared pin · live carrier / grant / visibility state lives in the protocol consumer ledger', children: [
           { label: 'AGENTS.shared.md', note: 'authoritative shared execution-protocol rule body' },
+          { label: 'procedures/handoffs-and-transcripts.md', note: 'required alongside the resolved root at its shared pin · read the applicable handoff or transcript section locally' },
           { label: 'manifest.json (+ manifest.schema.json)', note: 'normative registry — rule ownership, scope, applicability, exclusions, carrier / profile / hold / lifecycle metadata; NOT live consumer state' },
           { label: 'profiles/', note: 'core-ecology · architecture-uncertain — the applicable rule profile per consumer class' },
           { label: 'fragments/standing-upstream-conformance-grant.md', note: 'the standing-GREEN grant body, vendored inside a consumer carrier\'s grant markers' },

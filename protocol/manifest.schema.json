@@ -45,6 +45,7 @@
           "applies_to": { "type": "array", "items": { "type": "string" } },
           "explicit_exclusions": { "type": "array", "items": { "type": "string" } },
           "profile": { "type": ["string", "null"] },
+          "installed_procedure": { "const": "protocol/procedures/handoffs-and-transcripts.md" },
           "source_anchor": { "type": ["string", "null"] },
           "failure_mode": { "type": "string", "minLength": 1 },
           "active_holds": { "type": "array", "items": { "type": "string", "pattern": "^hold-[a-z0-9-]+$" } },
@@ -54,6 +55,8 @@
           "legacy_evidence": { "type": "string" }
         },
         "allOf": [
+          { "if": { "properties": { "rule_id": { "enum": ["inbound-tbi-marker", "ptx-marker"] } } },
+            "then": { "required": ["installed_procedure"] }, "else": { "not": { "required": ["installed_procedure"] } } },
           { "if": { "properties": { "scope_class": { "enum": ["shared-core", "candidate"] } } },
             "then": { "required": ["authority_owner", "operational_carrier_owner", "applies_to", "carrier_mode", "source_anchor"] } },
           { "if": { "properties": { "scope_class": { "const": "coordinator" } } },
