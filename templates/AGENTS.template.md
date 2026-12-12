@@ -11,6 +11,8 @@ resolved shared block  (from control-surface/protocol/AGENTS.shared.md, verbatim
 
 Do not hand-paste the shared bodies, a profile body, or the grant. All three are installed and maintained by the propagation wave (Profile B). `protocol/check.sh --local` fails if this template inlines any of them; `--wave/--all` byte-compares each installed part against its owner.
 
+Install `protocol/procedures/handoffs-and-transcripts.md` at that exact repo-relative path from the same owner commit as `SHARED_BLOCK_PIN`. Land the matching file and resolved root together. Verify its SHA-256 against the shared entry before treating the installation as complete. Every consumer of this edition requires this file.
+
 ---
 
 <!-- BEGIN carrier-metadata -->

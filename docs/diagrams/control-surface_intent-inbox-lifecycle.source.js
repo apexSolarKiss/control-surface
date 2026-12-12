@@ -4,8 +4,7 @@
 
    D08 // intent-INbox routed-instance lifecycle // source-v2 // 2026-08-23
 
-   Subject: the executable state machine that AGENTS.shared.md §Inbound Handoff TBI
-   Marker owns, drawn as a standalone figure. TREE_D01 carries an intent-inbox GROUP
+   Subject: the executable state machine from the handoff procedure, drawn as a standalone figure. TREE_D01 carries an intent-inbox GROUP
    because the architecture tree must show the plane exists; it is not this figure and
    does not replace it.
 
@@ -21,7 +20,7 @@
 
    Source truth is TWO levels, and the figure draws both:
 
-     protocol/AGENTS.shared.md §Inbound Handoff TBI Marker
+     protocol/procedures/handoffs-and-transcripts.md §Inbound Handoff TBI Marker
        the terminal overlay · the four events · state-keyed resolution · the routed-instance
        state machine · closure coupling · the two evidence axes · the logical queue
 

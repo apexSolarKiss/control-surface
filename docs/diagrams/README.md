@@ -43,7 +43,7 @@ control-surface_intent-inbox-lifecycle.source.js     TREE_D08 data (source-v2) â
                                                      artifact-instance identity.
                                                      Overlay/events/resolution/state-machine/closure/
                                                      axes/queue/instance-identity are owned by
-                                                     AGENTS.shared.md; the
+                                                     the handoff section of protocol/procedures/handoffs-and-transcripts.md; the
                                                      concrete _STATE.md state vocabulary is owned by
                                                      docs/advisor-project-surface-architecture.md
 diagrams-chrome.js                              DS-owned responsive chrome; loads after
@@ -82,7 +82,7 @@ _dsa-tokens/                                    vendored Tier 1 + Tier 2 token m
 
 This repo-local diagram originated in the v9 operator-side `ecology-ASK` diagram package and was first absorbed here at `source-v2 // render-v9`.
 
-The current tuple is `source-v8 // render-v20` (2026-12-09). Source advances when the authored architecture changes; render advances only when the renderer realization changes.
+The current D01 tuple is `source-v9 // render-v20` (2026-12-11). Source advances when the authored architecture changes; render advances only when the renderer realization changes.
 
 The operator-side package and historical render iterations remain in `ecology-ASK-EXTERNAL/scratch/` and are not repo truth.
 

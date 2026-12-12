@@ -26,6 +26,7 @@ OWNER="$WORK/owner"; mkdir -p "$OWNER"
 OWNER_PIN=$(git -C "$OWNER" rev-parse HEAD)
 OWNER_BARE="$WORK/owner.git"; git init -q --bare "$OWNER_BARE"; ( cd "$OWNER" && git remote add origin "$OWNER_BARE" && git push -q origin main )
 CHECK="$OWNER/protocol/check.sh"
+PROCEDURE_REL=protocol/procedures/handoffs-and-transcripts.md
 SHAREDF="$OWNER/protocol/AGENTS.shared.md"; FRAGF="$OWNER/protocol/fragments/standing-upstream-conformance-grant.md"
 
 pbody(){ awk -v p="$1" 'index($0,"<!-- BEGIN profile-body: "p" -->"){f=1;next} index($0,"<!-- END profile-body: "p" -->"){f=0} f' "$OWNER/protocol/profiles/$1.md"; }
@@ -51,7 +52,9 @@ build_consumer(){
     if [ "$grant" = "y" ]; then echo "<!-- BEGIN grant: standing-upstream-conformance-grant -->"; cat "$FRAGF"; echo "<!-- END grant -->"; fi
     echo "<!-- BEGIN local-delta -->"; echo "## Required Reading — repo-local delta"; echo "- README.md"; echo "<!-- END local-delta -->"
   } > "$d/AGENTS.md"
-  ( cd "$d" && git add AGENTS.md && git commit -qm init && git remote add origin "$b" && git push -q origin main )
+  mkdir -p "$d/$(dirname "$PROCEDURE_REL")"
+  cp "$OWNER/$PROCEDURE_REL" "$d/$PROCEDURE_REL"
+  ( cd "$d" && git add AGENTS.md "$PROCEDURE_REL" && git commit -qm init && git remote add origin "$b" && git push -q origin main )
 }
 
 # consumer-map entry
@@ -105,6 +108,58 @@ one_wave_map(){ # named surface — complete wave: named in wave, ALL other appl
 record "POS --local (owner)"                         0 "ALL CHECKS PASSED" runlocal "$OWNER"
 record "POS --wave (AP+UO resolved, core excluded)"     0 "ALL CHECKS PASSED" runmode --wave "$WORK/map-wave.json"
 record "POS --all (whole ecology resolved)"          0 "ALL CHECKS PASSED" runmode --all "$WORK/map-all.json"
+
+# A healthy destination alone must not satisfy a missing entry instruction.
+d=$(owner_copy procedure-trigger)
+for f in protocol/AGENTS.shared.md AGENTS.md; do
+  perl -pi -e 's/Retrieve the transcript section before that judgment//g' "$d/$f"
+done
+record "NEG historical retrieval trigger removed, procedure intact" 1 "missing procedure retrieval instruction" runlocal "$d"
+d=$(owner_copy procedure-read)
+for f in protocol/AGENTS.shared.md AGENTS.md; do
+  perl -pi -e 's/read \*\*Inbound Handoff TBI Marker\*\* in/see also **Inbound Handoff TBI Marker** in/' "$d/$f"
+done
+record "NEG handoff lookup becomes optional, path intact" 1 "missing procedure retrieval instruction" runlocal "$d"
+# Remove one origin duty at a time from both resolved copies. Leave the installed
+# procedure and its digest intact so only the missing activation can explain failure.
+while IFS='|' read -r duty phrase; do
+  d=$(owner_copy procedure-origin)
+  for f in protocol/AGENTS.shared.md AGENTS.md; do
+    ORIGIN_PHRASE="$phrase" perl -pi -e 's/\Q$ENV{ORIGIN_PHRASE}\E// if /^(On ASK.s approval|Before preparing or routing a handoff,)/' "$d/$f"
+  done
+  record "NEG origin trigger loses $duty" 1 "incomplete origin-side handoff trigger" runlocal "$d"
+done <<'ORIGIN_DUTIES'
+preparation|preparing or
+routing| or routing
+approval event|On ASK's approval of a recipient-facing handoff's substance,
+immediate retrieval|immediately read the handoff section named below.
+express hold|Unless ASK expressly holds routing,
+immediate routing|aperture now
+write jurisdiction|authorized ingress aperture
+conditional return to ASK|or, if none exists, immediately return the exact recipient artifact to ASK for routing
+creation|creating,
+copy|copying
+move|moving
+designation change|changing its designation,
+ORIGIN_DUTIES
+d=$(owner_copy procedure-origin-decoy)
+for f in protocol/AGENTS.shared.md AGENTS.md; do
+  perl -0pi -e 's{^(On ASK.s approval[^\n]*\n\nBefore preparing or routing a handoff,[^\n]*)}{
+    my $original = $1;
+    (my $detached = $original) =~ s/closing an item, read/closing an item, use judgment.\n\nBackground reference: read/;
+    "$detached\n\nPrevious wording:\n\n```\n$original\n```"
+  }me' "$d/$f"
+done
+record "NEG detached origin lookup with intact same-section example" 1 "incomplete origin-side handoff trigger" runlocal "$d"
+d=$(owner_copy procedure-inventory)
+perl -pi -e 's/required protocol procedure// if /^declared downstream carrier classes/' "$d/prompts/cross-repo-propagation-wave.md"
+record "NEG Profile B inventory omits required procedure" 1 "Profile B inventory omits the required procedure" runlocal "$d"
+d=$(owner_copy procedure-digest)
+printf '\n' >> "$d/$PROCEDURE_REL"
+record "NEG procedure digest drift, entry intact" 1 "required procedure digest missing or mismatched" runlocal "$d"
+d=$(owner_copy procedure-missing)
+rm "$d/$PROCEDURE_REL"
+record "NEG missing owner procedure" 1 "missing owner file" runlocal "$d"
 
 # ---- LOCAL NEGATIVES (mutate an owner copy, run --local) ----
 d=$(owner_copy L1); rm -f "$d/protocol/AGENTS.shared.md";                                                         record "NEG shared body removed" 1 "missing owner file" runlocal "$d"
@@ -168,12 +223,12 @@ d=$(owner_copy L3p); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi 
 # L3q..L3v guard the four-event handoff lifecycle (check 15). The positive half and the negative half are proven
 # separately: removing an obligation must fail, AND reintroducing a feed-exit formulation must fail. A carrier that
 # states the four events while stale "fed in = queue exit" prose survives elsewhere is the exact defect this corrects.
-d=$(owner_copy L3q); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*Four events, not two\.\*\*//g' "$d/$f"; done; record "NEG shared canonical + root carrier lose the four-event model" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3r); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/queue exit occurs on recipient-side ingestion, not on the feed attempt//g' "$d/$f"; done; record "NEG carriers lose the queue-exit-on-ingestion clause" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3s); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*The queue is logical, not a folder\.\*\*//g' "$d/$f"; done; record "NEG carriers lose the logical-queue clause" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3t); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*Route on approval; feed\/ingest later\.\*\*//g' "$d/$f"; done; record "NEG carriers lose the route-on-approval clause" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3q); perl -0pi -e 's/\*\*Four events, not two\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the four-event model" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3r); perl -0pi -e 's/queue exit occurs on recipient-side ingestion, not on the feed attempt//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the queue-exit-on-ingestion clause" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3s); perl -0pi -e 's/\*\*The queue is logical, not a folder\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the logical-queue clause" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3t); perl -0pi -e 's/\*\*Route on approval; feed\/ingest later\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the route-on-approval clause" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 d=$(owner_copy L3u); perl -0pi -e 's/\*\*Four events, not two\.\*\*//g' "$d/templates/advisor-project-bootstrap.template.md"; record "NEG advisor-bootstrap loses the four-event model" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3v); perl -0pi -e 's/queue exit occurs on recipient-side ingestion, not on the feed attempt/the item leaves the queue when it is fed in/g' "$d/protocol/AGENTS.shared.md"; record "NEG feed-exit formulation reintroduced into the shared canonical" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3v); perl -0pi -e 's/queue exit occurs on recipient-side ingestion, not on the feed attempt/the item leaves the queue when it is fed in/g' "$d/$PROCEDURE_REL"; record "NEG feed-exit formulation reintroduced into the procedure" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 d=$(owner_copy L3w); perl -0pi -e 's/LIFE-4b/LIFE-4z/g' "$d/docs/advisor-project-surface-architecture.md"; record "NEG registry loses the LIFE-4b four-event row" 1 "advisor-surface recovery clause(s) missing" runlocal "$d"
 
 # L3x..L3ac guard the GENERATED advisor carrier and the manifest failure-mode classes. The owner rule staying complete
@@ -203,17 +258,17 @@ d=$(owner_copy L3ag); perl -0pi -e "s/the executor's carrier delivery/the adapte
 # SCOPE OF PROOF: these fixtures prove CARRIER COVERAGE and stale-semantic rejection. Whether a real FROZEN
 # `_STATE.md` actually blocks a live ingestion is an exercised acceptance test at each surface cutover, never
 # inferred from a phrase-removal fixture passing here.
-d=$(owner_copy L3ah); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/the rename records it, it does not cause it//g' "$d/$f"; done; record "NEG carriers lose 'the rename records ingestion, it does not cause it'" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3ai); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/Closure and the terminal rename are one bounded operation//g' "$d/$f"; done; record "NEG carriers lose the record+rename coupling" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3aj); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/a bare exact path addressed to an active surface is a feed//g' "$d/$f"; done; record "NEG carriers lose by-reference feeding" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3ah); perl -0pi -e 's/the rename records it, it does not cause it//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses 'the rename records ingestion, it does not cause it'" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3ai); perl -0pi -e 's/Closure and the terminal rename are one bounded operation//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the record+rename coupling" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3aj); perl -0pi -e 's/a bare exact path addressed to an active surface is a feed//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses by-reference feeding" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # The wildcard-escape-hatch guard. Removing the bound leaves "structural artifacts are exempt" with nothing
 # restricting WHICH artifacts qualify — the exact hole an unconditional `_`-prefix rule would have opened.
-d=$(owner_copy L3ak); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/A leading `_` alone confers no exemption\.//g' "$d/$f"; done; record "NEG carriers lose the underscore-confers-nothing bound" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3al); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*This lifecycle grammar is prospective\.\*\*//g' "$d/$f"; done; record "NEG carriers lose the no-historical-normalization boundary" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3ak); perl -0pi -e 's/A leading `_` alone confers no exemption\.//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the underscore-confers-nothing bound" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3al); perl -0pi -e 's/\*\*This lifecycle grammar is prospective\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the no-historical-normalization boundary" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # Reintroducing the OUTGOING model must fail even while every new clause is still present. Anchor on ASCII only:
 # perl's `.` matches one BYTE and cannot span the em dashes in this prose.
-d=$(owner_copy L3am); perl -0pi -e 's/the recipient surface reads the exact artifact into active context/the recipient surface takes it up/g' "$d/protocol/AGENTS.shared.md"; record "NEG outgoing 'takes it up' reintroduced into the shared canonical" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3an); perl -0pi -e 's/-supersededA/-SUPERSEDED/g' "$d/protocol/AGENTS.shared.md"; record "NEG outgoing uppercase -SUPERSEDED reintroduced into the shared canonical" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3am); perl -0pi -e 's/the recipient surface reads the exact artifact into active context/the recipient surface takes it up/g' "$d/$PROCEDURE_REL"; record "NEG outgoing 'takes it up' reintroduced into the procedure" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3an); perl -0pi -e 's/-supersededA/-SUPERSEDED/g' "$d/$PROCEDURE_REL"; record "NEG outgoing uppercase -SUPERSEDED reintroduced into the procedure" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 d=$(owner_copy L3ao); perl -0pi -e 's/Disposition is not absorption, and the record is not optional//g' "$d/templates/advisor-project-bootstrap.template.md"; record "NEG advisor-bootstrap loses disposition-is-not-absorption" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # The index template is the carrier that declares WHICH artifacts a surface treats as structural. Losing the
 # declaration bound there reopens the wildcard on the deployment side even if the shared body still states it.
@@ -226,15 +281,15 @@ d=$(owner_copy L3aq); perl -0pi -e 's/disposition collapsed into absorption; //g
 # history: the first draft of this unit shipped a marker-grammar sentence saying `-PTX` "precedes the lifecycle
 # suffix" while the same body forbade the stacking two paragraphs later, and the suite passed because the
 # assertion encoded the contradiction. The lesson survives the rule it was learned on.
-d=$(owner_copy L3ar); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/A `-PTX` \*\*may\*\* carry the overlay/A `-PTX` never carries the overlay/g' "$d/$f"; done; record "NEG carriers lose PTX overlay eligibility" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3ar); perl -0pi -e 's/A `-PTX` \*\*may\*\* carry the overlay/A `-PTX` never carries the overlay/g' "$d/$PROCEDURE_REL"; record "NEG procedure loses PTX overlay eligibility" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # The WITHDRAWN prohibition must now FAIL as stale semantics if any carrier reintroduces it.
-d=$(owner_copy L3as); perl -0pi -e 's/(A `-PTX` \*\*may\*\* carry the overlay)/`-PTX` never combines with `-TBI`, `-ingested`, or any terminal disposition suffix. $1/' "$d/protocol/AGENTS.shared.md"; record "NEG withdrawn PTX no-stacking prohibition reintroduced" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3as); perl -0pi -e 's/(A `-PTX` \*\*may\*\* carry the overlay)/`-PTX` never combines with `-TBI`, `-ingested`, or any terminal disposition suffix. $1/' "$d/$PROCEDURE_REL"; record "NEG withdrawn PTX no-stacking prohibition reintroduced" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 d=$(owner_copy L3at); perl -0pi -e 's/a -PTX treated as ineligible for the terminal -TBI feed overlay; //g' "$d/protocol/manifest.json"; record "NEG ptx-marker failure_mode loses the overlay-ineligibility class" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # The overlay's own corrections: state-not-class discrimination, the role+prior-state gate, and the boundary split.
-d=$(owner_copy L3aw); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/the discriminator is the fresh-awaiting-first-ingestion \*\*state\*\*, not the artifact class//g' "$d/$f"; done; record "NEG carriers lose the state-not-class discriminator" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3ax); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*An unresolved role or prior state is a stop condition\*\*/Removal-only is the safe default/g' "$d/$f"; done; record "NEG unresolved role/state stops failing closed" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3ay); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*Two boundaries, not one\.\*\*//g' "$d/$f"; done; record "NEG carriers lose the handoff/ingestion boundary split" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3az); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/remove only -TBI; the underlying role and durable disposition survive unchanged//g' "$d/$f"; done; record "NEG carriers lose the removal-only branch" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3aw); perl -0pi -e 's/the discriminator is the fresh-awaiting-first-ingestion \*\*state\*\*, not the artifact class//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the state-not-class discriminator" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3ax); perl -0pi -e 's/\*\*An unresolved role or prior state is a stop condition\*\*/Removal-only is the safe default/g' "$d/$PROCEDURE_REL"; record "NEG unresolved role/state stops failing closed" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3ay); perl -0pi -e 's/\*\*Two boundaries, not one\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the handoff/ingestion boundary split" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3az); perl -0pi -e 's/remove only -TBI; the underlying role and durable disposition survive unchanged//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the removal-only branch" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 
 # L3bm..L3bq guard the 2026-07-29 review-window REGRESSION REPAIR (checks 11 + 11b). The #172/#176 Stage-1
 # exclusion was unregistered operative semantics that inverted live paired-path practice; the Stage-1 verdict
@@ -366,8 +421,8 @@ d=$(owner_copy L3ef); perl -0pi -e 's/^(\| OVL-ECO-2 .*?)hosted Projects\*\*/${1
 # same single assertion armed; the umbrella, the TMK-facing literal, and the per-hosted-Project literal
 # all survive the mutation, so only check.sh's forbidden-phrase guard can produce the diagnostic.
 d=$(owner_copy L3eg); perl -0pi -e 's/^(\| OVL-ECO-2 .*?)every active downstream hosted Project by surface/${1}every active downstream hosted advisor Projects by surface/m or die' "$d/docs/advisor-project-surface-architecture.md"; record "NEG OVL-ECO-2 topology clause re-collapses to advisor-role while the umbrella stays role-neutral" 1 "architecture:{OVL-ECO-2 collapsed advisor-role umbrella" runlocal "$d"
-d=$(owner_copy L3ba); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*Truth preservation and contractual locators\.\*\*//g' "$d/$f"; done; record "NEG carriers lose the truth-preservation carve-out" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3bb); perl -0pi -e 's/terminal outstanding-feed-obligation overlay/unconsumed feed-queue marker/g' "$d/protocol/AGENTS.shared.md"; record "NEG outgoing unconsumed-feed-queue framing reintroduced" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3ba); perl -0pi -e 's/\*\*Truth preservation and contractual locators\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the truth-preservation carve-out" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3bb); perl -0pi -e 's/terminal outstanding-feed-obligation overlay/unconsumed feed-queue marker/g' "$d/$PROCEDURE_REL"; record "NEG outgoing unconsumed-feed-queue framing reintroduced" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # the bootstrap template is hard-wrapped, so this sentence spans a line break in the RAW file even though the
 # check flattens before matching. The mutation must target the real bytes (\s+), or it silently no-ops and the
 # fixture reports a false PASS-shaped rc=0 against an unmutated tree.
@@ -375,18 +430,18 @@ d=$(owner_copy L3bc); perl -0pi -e 's/a -PTX may carry the\s+terminal -TBI overl
 # L3bd..L3bh guard the three overlay-resolution mechanics the landed method owner carries: WHOSE read satisfies
 # the obligation, the bounded already-read recovery, and the non-feed cancellation exit. Each is separately
 # droppable from a carrier that states the branch table correctly, which is exactly why each needs its own guard.
-d=$(owner_copy L3bd); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/A source-side inspection — reading a governing record, verifying bytes, or consulting an inspection copy — does not satisfy it/A source-side inspection also satisfies it/g' "$d/$f"; done; record "NEG source-side inspection falsely satisfies the feed obligation" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3be); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/Record the successful read and the unresolved-role\/state exception//g' "$d/$f"; done; record "NEG already-read ambiguity resolved without an exception record" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3bf); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/treat \*\*terminal `-TBI` alone\*\* as temporarily non-authoritative feed-obligation evidence/treat the filename as temporarily non-authoritative queue evidence/g' "$d/$f"; done; record "NEG whole filename demoted instead of terminal -TBI alone" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3bg); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/it is \*\*not\*\* ingestion, \*\*not\*\* a disposition, and \*\*not\*\* a `decline`/it is a decline/g' "$d/$f"; done; record "NEG cancellation misread as ingestion or decline" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3bh); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/\*\*A fresh routed handoff may never become bare and unmarked this way\*\*//g' "$d/$f"; done; record "NEG fresh handoff may silently become bare through cancellation" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3bd); perl -0pi -e 's/A source-side inspection — reading a governing record, verifying bytes, or consulting an inspection copy — does not satisfy it/A source-side inspection also satisfies it/g' "$d/$PROCEDURE_REL"; record "NEG source-side inspection falsely satisfies the feed obligation" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3be); perl -0pi -e 's/Record the successful read and the unresolved-role\/state exception//g' "$d/$PROCEDURE_REL"; record "NEG already-read ambiguity resolved without an exception record" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3bf); perl -0pi -e 's/treat \*\*terminal `-TBI` alone\*\* as temporarily non-authoritative feed-obligation evidence/treat the filename as temporarily non-authoritative queue evidence/g' "$d/$PROCEDURE_REL"; record "NEG whole filename demoted instead of terminal -TBI alone" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3bg); perl -0pi -e 's/it is \*\*not\*\* ingestion, \*\*not\*\* a disposition, and \*\*not\*\* a `decline`/it is a decline/g' "$d/$PROCEDURE_REL"; record "NEG cancellation misread as ingestion or decline" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3bh); perl -0pi -e 's/\*\*A fresh routed handoff may never become bare and unmarked this way\*\*//g' "$d/$PROCEDURE_REL"; record "NEG fresh handoff may silently become bare through cancellation" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # L3bi..L3bk guard the three Stage-2 clusters. L3bi is the important one: the advisor-architecture REGISTRY is
 # the semantic source the bootstrap is generated from, so a withdrawn rule surviving there can be reintroduced
 # at the next regeneration even while every generated carrier is correct. A token-presence check cannot catch
 # that — the earlier suite verified `LIFE-5c` existed, not what the row said, and the prohibition survived.
 d=$(owner_copy L3bi); perl -0pi -e 's/the PTX artifact itself \*\*may carry terminal `-TBI`\*\*.*?project truth\./do not stack `-PTX` with `-TBI`./s' "$d/docs/advisor-project-surface-architecture.md"; record "NEG advisor registry reintroduces the PTX no-stacking prohibition" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # The two-axis evidence model: terminal -TBI is NOT disposition evidence and is excluded from the agreement check.
-d=$(owner_copy L3bj); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/UNDERLYING DURABLE-STATE MARKER, never with terminal -TBI/filename marker, including terminal -TBI/g' "$d/$f"; done; record "NEG two-axis filename evidence re-collapsed into one" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3bj); perl -0pi -e 's/UNDERLYING DURABLE-STATE MARKER, never with terminal -TBI/filename marker, including terminal -TBI/g' "$d/$PROCEDURE_REL"; record "NEG two-axis filename evidence re-collapsed into one" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # The state machine must stay scoped to the fresh-awaiting-first-ingestion state, not all -TBI artifacts.
 d=$(owner_copy L3bk); perl -0pi -e 's/\*\*State machine — scoped to the fresh-handoff state\.\*\* For a \*\*fresh routed handoff awaiting first ingestion\*\*:/**State machine.**/g' "$d/docs/advisor-project-surface-architecture.md"; record "NEG registry state machine broadened to every -TBI artifact" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 # L3bl guards the DISTRIBUTABLE core-ecology profile. The mutation is applied to BOTH the owner profile and the
@@ -427,6 +482,20 @@ record "NEG --all applicable consumer absent from map" 1 "absent from map" bash 
 
 # consumer mutation negatives — build fresh, mutate, run one-consumer --wave
 mkwave(){ one_wave_map "$1" "$2" > "$WORK/w.json"; runmode --wave "$WORK/w.json"; }
+
+# The same fetched ref must contain both carriers. A local worktree copy cannot
+# make up for missing/deformed content in that ref.
+for kind in missing stale symlink; do
+  build_consumer method-ASK core-ecology n direct-core "$OWNER_PIN"
+  d="$WORK/consumers/method-ASK"
+  case "$kind" in
+    missing) rm "$d/$PROCEDURE_REL" ;;
+    stale) printf '\n' >> "$d/$PROCEDURE_REL" ;;
+    symlink) rm "$d/$PROCEDURE_REL"; ln -s "$OWNER/$PROCEDURE_REL" "$d/$PROCEDURE_REL" ;;
+  esac
+  ( cd "$d" && git add -A && git commit -qm "fixture: $kind procedure" && git push -q origin main )
+  record "NEG $kind procedure at new pin" 1 "missing or mismatched procedure at shared-block pin" mkwave method-ASK direct-core
+done
 
 build_consumer method-ASK core-ecology n direct-core "$OWNER_PIN"; mutate_consumer method-ASK 's/(<!-- BEGIN shared: AGENTS.shared.md -->)/$1\nDRIFT/'
 record "NEG consumer shared-block drift" 1 "shared block missing/DRIFT" mkwave method-ASK direct-core
@@ -585,7 +654,7 @@ d=$(owner_copy H3b); perl -0pi -e 's/^(  n\/a \(new\) +)19/${1}18/m; s/LIFE-4k �
 # unregistered template-only addition this architecture exists to prevent.
 d=$(owner_copy L3ej); perl -0pi -e 's/\*\*One obligation, one marked payload\.\*\*//g' "$d/templates/advisor-project-bootstrap.template.md"; record "NEG advisor-bootstrap loses the one-obligation/one-marked-payload invariant" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 d=$(owner_copy L3ek); perl -0pi -e 's/\*\*Move is not copy\*\*/A copy is a move/g' "$d/templates/advisor-project-bootstrap.template.md"; record "NEG advisor-bootstrap loses the move-is-not-copy distinction" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
-d=$(owner_copy L3el); perl -0pi -e 's/\*\*Recipient lifecycle does not mirror onto provenance\.\*\*//g' "$d/protocol/AGENTS.shared.md"; record "NEG shared owner loses the no-mirroring-onto-provenance rule" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
+d=$(owner_copy L3el); perl -0pi -e 's/\*\*Recipient lifecycle does not mirror onto provenance\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the no-mirroring-onto-provenance rule" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 d=$(owner_copy L3em); perl -0pi -e 's/LIFE-4l/LIFE-4x/g' "$d/docs/advisor-project-surface-architecture.md"; record "NEG registry loses the LIFE-4l artifact-instance row" 1 "advisor-surface recovery clause(s) missing" runlocal "$d"
 
 # ---- READ-2 // mount-receipt expected-surface identity ----

@@ -11,6 +11,7 @@ set -u -o pipefail
 MODE="${1:---local}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SHARED="$ROOT/protocol/AGENTS.shared.md"; MANIFEST="$ROOT/protocol/manifest.json"; SCHEMA="$ROOT/protocol/manifest.schema.json"
+PROCEDURE_REL="protocol/procedures/handoffs-and-transcripts.md"; PROCEDURE="$ROOT/$PROCEDURE_REL"
 ROOTAGENTS="$ROOT/AGENTS.md"; TEMPLATE="$ROOT/templates/AGENTS.template.md"; FRAGMENT="$ROOT/protocol/fragments/standing-upstream-conformance-grant.md"
 PROFDIR="$ROOT/protocol/profiles"; OVERLAY="$ROOT/templates/overlays/architecture-uncertain-rules.template.md"
 IDXTEMPLATE="$ROOT/templates/_INDEX-project.template.md"
@@ -94,7 +95,7 @@ manifest_class(){ jq -r --arg c "$1" '.consumers[$c].operating_surface_class // 
 
 assert_local(){
   require_deps
-  for f in "$SHARED" "$MANIFEST" "$SCHEMA" "$ROOTAGENTS" "$TEMPLATE" "$FRAGMENT" "$OVERLAY" "$IDXTEMPLATE" "$PROFDIR/core-ecology.md" "$PROFDIR/architecture-uncertain.md" "$PROFDIR/advisor-project-surface.md"; do
+  for f in "$SHARED" "$PROCEDURE" "$MANIFEST" "$SCHEMA" "$ROOTAGENTS" "$TEMPLATE" "$FRAGMENT" "$OVERLAY" "$IDXTEMPLATE" "$PROFDIR/core-ecology.md" "$PROFDIR/architecture-uncertain.md" "$PROFDIR/advisor-project-surface.md"; do
     [ -f "$f" ] || FAIL "missing owner file: ${f#$ROOT/}"; done
   [ "$fail" -eq 0 ] || return
   # 1 root shared-block parity
@@ -110,8 +111,8 @@ assert_local(){
   extract "<!-- BEGIN carrier-metadata -->" "<!-- END carrier-metadata -->" < "$ROOTAGENTS" > /tmp/_rm.$$
   { [ -s /tmp/_rm.$$ ] && ! grep -qE "<owner-merge-commit>|<direct-core|placeholder" /tmp/_rm.$$; } && OKAY "root carrier-metadata present + no placeholders" || FAIL "root carrier-metadata missing or has placeholders"; rm -f /tmp/_rm.$$
   # 2 coordinator/grant not leaked into shared/template
-  grep -qE "Serialize under one parent coordinator|Standing mechanical maintenance lane|GREEN / AMBER / RED / HANDOFF" "$SHARED" && FAIL "coordinator body in shared" || OKAY "no coordinator body in shared"
-  for f in "$SHARED" "$TEMPLATE"; do grep -q "grants the \*\*active ASK control surface\*\* standing write jurisdiction" "$f" && FAIL "grant body in ${f#$ROOT/}"; done; OKAY "grant body not inlined in shared/template"
+  grep -qE "Serialize under one parent coordinator|Standing mechanical maintenance lane|GREEN / AMBER / RED / HANDOFF" "$SHARED" "$PROCEDURE" && FAIL "coordinator body in shared protocol" || OKAY "no coordinator body in shared"
+  for f in "$SHARED" "$PROCEDURE" "$TEMPLATE"; do grep -q "grants the \*\*active ASK control surface\*\* standing write jurisdiction" "$f" && FAIL "grant body in ${f#$ROOT/}"; done; OKAY "grant body not inlined in shared/template"
   head -1 "$FRAGMENT" | grep -q "^## Standing upstream conformance grants" && OKAY "fragment is body-only" || FAIL "fragment not body-only"
   # 3 rule-marker coverage both directions
   grep -oE "<!-- rule-id: [a-z0-9-]+ -->" "$SHARED" | sed -E 's/<!-- rule-id: (.*) -->/\1/' | sort > /tmp/_mk.$$
@@ -185,6 +186,9 @@ def paragraph(text, start):
 
 agents = (root / "AGENTS.md").read_text(encoding="utf-8")
 book = runbook.read_text(encoding="utf-8")
+profile_b = section(book, "## Profile B — execution-protocol carrier propagation")
+inventory = next((line for line in profile_b.splitlines() if line.startswith("declared downstream carrier classes")), "")
+require(inventory, "required protocol procedure", "Profile B inventory omits the required procedure")
 wave = section(agents, "### Cross-Repo Propagation Waves")
 trigger = wave.split("\n#### ", 1)[0]
 activation = paragraph(trigger, "When a merged upstream change")
@@ -554,7 +558,7 @@ PY
   grep -qF -- 'Repeat this block once per exact hosted Project instance' <<<"$hnT" || hostmiss="$hostmiss PI-template:{repeatable-per-instance}"
   hfence=$(awk '/^## ⬇️/{f=1;next} /^## ⬆️/{f=0} f' "$APITEMPLATE")
   grep -qiF -- 'memory scope' <<<"$hfence" && hostmiss="$hostmiss PI-template:{config-record INSIDE the paste fence}"
-  for hf in "$SHARED" "$MANIFEST" "$PROFDIR/advisor-project-surface.md" "$APBOOT" "$IDXTEMPLATE"; do
+  for hf in "$SHARED" "$PROCEDURE" "$MANIFEST" "$PROFDIR/advisor-project-surface.md" "$APBOOT" "$IDXTEMPLATE"; do
     grep -qF -- 'HOST-1' "$hf" && hostmiss="$hostmiss $(basename "$hf"):{HOST-1 leaked into a distributable carrier}"
   done
   [ -z "$hostmiss" ] && OKAY "hosted-Project configuration owned (HOST-1 per instance + PROJECT-CONFIG home + A13 timing branches + outside-fence record)" || FAIL "hosted-Project configuration clause(s) missing:$hostmiss"
@@ -786,18 +790,73 @@ PY
   grep -qF -- 'it holds neither an `INDEX_CANONICAL_LOCATOR` field nor a bootstrap version banner' <<<"$r2idx" || r2miss="$r2miss _INDEX:{index field-absence statement}"
   grep -qF -- 'own H1 / surface / role plus one distinguishing mapped path' <<<"$r2idx" || r2miss="$r2miss _INDEX:{index own-identity evidence}"
   # no READ-2 operative text in a carrier that must not hold it
-  for rz in "$SHARED" "$MANIFEST" "$PROFDIR/advisor-project-surface.md" "$APITEMPLATE"; do
+  for rz in "$SHARED" "$PROCEDURE" "$MANIFEST" "$PROFDIR/advisor-project-surface.md" "$APITEMPLATE"; do
     grep -qiF -- 'expected surface identity' "$rz" && r2miss="$r2miss $(basename "$rz"):{READ-2 operative text leaked}"
     grep -qF -- 'INDEX_CANONICAL_LOCATOR' "$rz" && r2miss="$r2miss $(basename "$rz"):{index-locator leaked}"
   done
   [ -z "$r2miss" ] && OKAY "READ-2 mount-receipt identity owned (three operating modes across two carrier families — healthy bootstrap: cardinality + H1/role + locator + version AND distinguishing content; connector-failure fallback: branch-isolated own-body identity + no repaste + retirement; A10 rollback: operator-installation AND fresh-thread planes; labels supporting-only)" || FAIL "READ-2 mount-identity clause(s) missing:$r2miss"
 
-  # 15 routed-instance lifecycle — POSITIVE clauses in both shared-core carriers, plus NEGATIVE assertions that no
-  #    carrier still teaches the outgoing model. The rule is only conformant when both halves hold: stating the
-  #    state machine while a stale "leaves the queue when it is fed in" or "-SUPERSEDED" survives elsewhere is
-  #    the defect. This check proves CARRIER COVERAGE and stale-semantic rejection only. Whether a real FROZEN
-  #    `_STATE.md` actually blocks a live ingestion is an exercised acceptance test at each surface cutover
-  #    (Units 5-6), never inferred from a phrase being present here.
+  # Check both retained entry points at their operative headings. Root parity above verifies
+  # the complete resolved copy. The digest binds an offline executor to the installed bytes.
+  if python3 - "$ROOT" "$PROCEDURE_REL" <<'PY'
+from pathlib import Path
+import hashlib
+import re
+import sys
+
+root = Path(sys.argv[1]).resolve()
+rel = sys.argv[2]
+path = root / rel
+if path.resolve() != path or not path.is_file():
+    sys.exit("procedure must be a regular file inside the checkout")
+shared = (root / "protocol/AGENTS.shared.md").read_text()
+raw = path.read_bytes()
+procedure = raw.decode("utf-8")
+
+def section(text, title):
+    parts = re.split(r"^## " + re.escape(title) + r"$", text, flags=re.M)
+    if len(parts) != 2:
+        sys.exit("missing or ambiguous procedure heading: " + title)
+    return re.split(r"^## ", parts[1], maxsplit=1, flags=re.M)[0]
+
+handoff = "Inbound Handoff TBI Marker"
+ptx = "Provenance Transcript PTX Marker"
+for title, cues in (
+    (handoff, ("one designated instance per outstanding feed obligation", "If the intended recipient already read it under ASK's feed with role or prior state unresolved",
+               "A re-feed preserves established disposition", "hold dependent work")),
+    (ptx, ("Before interpreting a transcript (including a tail)", "ambiguous historical scratch material",
+           "Retrieve the transcript section before that judgment", "unless the work also entails a handoff")),
+):
+    entry = section(shared, title)
+    lookup = f"read **{title}** in `{rel}`"
+    for cue in (*cues, lookup):
+        if cue not in entry:
+            sys.exit("missing procedure retrieval instruction: " + cue)
+    if title == handoff:
+        # After the rule marker and introduction, approval refers to the lookup
+        # immediately below it. A later quotation cannot supply the operative duty.
+        operative = entry.strip().split("\n\n", 2)[-1]
+        origin = (
+            "On ASK's approval of a recipient-facing handoff's substance, immediately read the handoff section named below. "
+            "Unless ASK expressly holds routing, use an authorized ingress aperture now or, if none exists, "
+            "immediately return the exact recipient artifact to ASK for routing.\n\n"
+            "Before preparing or routing a handoff, creating, copying or moving a marked feed artifact, "
+            "changing its designation, opening a known routed or marked payload"
+        )
+        if not re.match(re.escape(origin) + r"[^.\n]*, " + re.escape(lookup + " from this checkout."), operative):
+            sys.exit("missing procedure retrieval instruction: incomplete origin-side handoff trigger")
+    section(procedure, title)
+digest = hashlib.sha256(raw).hexdigest()
+if f"verify the regular file's SHA-256 against `{digest}`" not in section(shared, handoff):
+    sys.exit("required procedure digest missing or mismatched")
+if "<!-- rule-id:" in procedure:
+    sys.exit("procedure duplicates root rule marker")
+PY
+  then OKAY "handoff and transcript entries retrieve the pinned local procedure"
+  else FAIL "required procedure checks failed"; fi
+
+  # Lifecycle substance is in the installed procedure. The advisor, index, manifest
+  # and profile own their existing independent protections.
   local fevmiss="" ph
   local fevphr=('**Four events, not two.**' '**Route on approval; feed/ingest later.**' \
                 'queue exit occurs on recipient-side ingestion, not on the feed attempt' 'paired but not atomic' \
@@ -852,9 +911,17 @@ PY
                 '**Move is not copy.**' \
                 'A fresh routed handoff is never left bare merely to transfer designation.' \
                 '**Recipient lifecycle does not mirror onto provenance.**')
+  local handoff_text ptx_text
+  handoff_text=$(awk '/^## /{active=($0=="## Inbound Handoff TBI Marker")} active' "$PROCEDURE")
+  ptx_text=$(awk '/^## /{active=($0=="## Provenance Transcript PTX Marker")} active' "$PROCEDURE")
   for ph in "${fevphr[@]}"; do
-    grep -qF -- "$ph" "$SHARED"     || fevmiss="$fevmiss shared:{$ph}"
-    grep -qF -- "$ph" "$ROOTAGENTS" || fevmiss="$fevmiss root-carrier:{$ph}"
+    grep -qF -- "$ph" <<<"$handoff_text" || fevmiss="$fevmiss handoff-procedure:{$ph}"
+  done
+  for ph in 'PTX lifecycle and version progression are ASK-owned' \
+            'Historical transcripts are not renamed for conformance' \
+            'classify an unmarked artifact from the file and its scratch context before versioning or superseding it' \
+            'resolving the overlay removes only `-TBI`'; do
+    grep -qF -- "$ph" <<<"$ptx_text" || fevmiss="$fevmiss transcript-procedure:{$ph}"
   done
   # the GENERATED advisor carrier must carry the operative sentences, not merely the headings — a bootstrap that
   # keeps "Four events, not two." while losing the obligations under it is the silent-weakening failure mode.
@@ -977,8 +1044,8 @@ PY
                'unconsumed feed queue' \
                'rather than stacking `-PTX` with `-TBI`' \
                '(`-PTX`, `-4ASK`, `-4TMK`) precedes'; do
-    grep -rqF -- "$stale" "$SHARED" "$ROOTAGENTS" "$APBOOT" "$IDXTEMPLATE" "$PROFDIR" && fevmiss="$fevmiss STALE:{$stale}"; done
-  grep -rqE -- '-SUPERSEDED([^A-Za-z]|$)' "$SHARED" "$ROOTAGENTS" "$APBOOT" "$IDXTEMPLATE" "$PROFDIR" && fevmiss="$fevmiss STALE:{-SUPERSEDED}"
+    grep -rqF -- "$stale" "$PROCEDURE" "$SHARED" "$ROOTAGENTS" "$APBOOT" "$IDXTEMPLATE" "$PROFDIR" && fevmiss="$fevmiss STALE:{$stale}"; done
+  grep -rqE -- '-SUPERSEDED([^A-Za-z]|$)' "$PROCEDURE" "$SHARED" "$ROOTAGENTS" "$APBOOT" "$IDXTEMPLATE" "$PROFDIR" && fevmiss="$fevmiss STALE:{-SUPERSEDED}"
   [ -z "$fevmiss" ] && OKAY "routed-instance lifecycle carried (routing/feeding/ingestion/disposition · -TBI→-ingested · phase-split supersession · record+rename coupling · declared structural carriers; no outgoing-model residue)" || FAIL "routed-instance lifecycle clause(s) missing or stale:$fevmiss"
 }
 
@@ -990,11 +1057,23 @@ validate_consumer(){
   if [ "$disp" = "unresolved-carrier" ] || [ "$disp" = "held" ]; then UNRES "$c: carrier_disposition=$disp — visibility NOT complete for $c"; return; fi
   { [ -d "$path/.git" ] || [ -f "$path/.git" ]; } || { UNRES "$c: $path not a git repo"; return; }
   git -C "$path" fetch origin --quiet || { FAIL "$c: git fetch failed"; return; }
-  git -C "$path" rev-parse --verify --quiet "$ref^{commit}" >/dev/null || { FAIL "$c: ref '$ref' not found"; return; }
-  local body; body=$(git -C "$path" show "$ref:AGENTS.md" 2>/dev/null) || { FAIL "$c: no AGENTS.md"; return; }
+  local commit; commit=$(git -C "$path" rev-parse --verify --quiet "$ref^{commit}") || { FAIL "$c: ref '$ref' not found"; return; }
+  local body; body=$(git -C "$path" show "$commit:AGENTS.md" 2>/dev/null) || { FAIL "$c: no AGENTS.md"; return; }
   # shared parity (vs current owner)
   printf '%s\n' "$body" | extract "<!-- BEGIN shared: AGENTS.shared.md -->" "<!-- END shared -->" > /tmp/_cs.$$
   { [ -s /tmp/_cs.$$ ] && diff -q "$SHARED" /tmp/_cs.$$ >/dev/null; } && OKAY "$c shared block == owner" || FAIL "$c shared block missing/DRIFT"
+  # Inspect the same immutable tree as AGENTS.md. A symlink is a blob too,
+  # so require a regular-file mode before comparing identities.
+  local installed_proc current_proc
+  installed_proc=$(git -C "$path" ls-tree "$commit" -- "$PROCEDURE_REL") || { FAIL "$c procedure tree lookup failed"; return; }
+  current_proc=$(git -C "$path" hash-object --no-filters "$PROCEDURE") || { FAIL "$c current owner procedure unreadable"; return; }
+  if [[ "$installed_proc" =~ ^100(644|755)[[:space:]]blob[[:space:]]([0-9a-f]+)[[:space:]] ]]; then
+    installed_proc="${BASH_REMATCH[2]}"
+  elif [ -n "$installed_proc" ]; then
+    FAIL "$c procedure is not an installed regular file"
+    installed_proc="invalid"
+  fi
+  [ "$installed_proc" = "$current_proc" ] && OKAY "$c required procedure == current owner" || FAIL "$c required procedure missing/DRIFT vs current owner"
   # local-delta markers exactly once
   local nbd nel; nbd=$(printf '%s\n' "$body" | grep -c "<!-- BEGIN local-delta -->"); nel=$(printf '%s\n' "$body" | grep -c "<!-- END local-delta -->")
   { [ "$nbd" = "1" ] && [ "$nel" = "1" ]; } && OKAY "$c local-delta markers exactly once" || FAIL "$c local-delta markers not exactly once ($nbd/$nel)"
@@ -1027,6 +1106,21 @@ validate_consumer(){
       if owner_has_commit "$m_pin"; then
         owner_shared_at "$m_pin" > /tmp/_op.$$ 2>/dev/null
         { [ -s /tmp/_op.$$ ] && diff -q /tmp/_op.$$ /tmp/_cs.$$ >/dev/null; } && OKAY "$c SHARED_BLOCK_PIN is a real owner commit whose shared body == installed" || FAIL "$c owner@$m_pin:AGENTS.shared.md != installed shared block"
+        # The historical owner contract determines whether its root required this file.
+        # An intact pre-extraction installation can still be due against today's owner.
+        local pinned_proc
+        pinned_proc=$(git -C "$ROOT" ls-tree "$m_pin" -- "$PROCEDURE_REL") || { FAIL "$c pinned procedure lookup failed"; return; }
+        if grep -qF "$PROCEDURE_REL" /tmp/_op.$$; then
+          if [[ "$pinned_proc" =~ ^100(644|755)[[:space:]]blob[[:space:]]([0-9a-f]+)[[:space:]] ]] && [ "$installed_proc" = "${BASH_REMATCH[2]}" ]; then
+            OKAY "$c installed procedure == pinned owner procedure"
+          else
+            FAIL "$c missing or mismatched procedure at shared-block pin"
+          fi
+        elif [ -z "$pinned_proc" ] && [ -z "$installed_proc" ]; then
+          OKAY "$c historical pin predates the required procedure"
+        else
+          FAIL "$c procedure present without a matching pinned entry"
+        fi
         rm -f /tmp/_op.$$
       else FAIL "$c SHARED_BLOCK_PIN $m_pin is not a commit in the owner repo ($ROOT)"; fi
     else FAIL "$c SHARED_BLOCK_PIN '$m_pin' is not a 40-hex owner commit (nor the owner sentinel)"; fi

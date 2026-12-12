@@ -11,7 +11,7 @@ consumer AGENTS.md  =  resolved shared block   (AGENTS.shared.md, verbatim, betw
                     +  repo-local delta         (between BEGIN/END local-delta markers)
 ```
 
-Because the shared block lands **inside** each consumer's own `AGENTS.md` — already a required read — an executor sees the full shared protocol locally (the visibility fix).
+The shared block makes the governing entry visible on every complete `AGENTS.md` read. Its required handoff and transcript procedure is an installed execution-protocol carrier at [`protocol/procedures/handoffs-and-transcripts.md`](procedures/handoffs-and-transcripts.md) in every checkout that resolves this edition. Install that file byte-for-byte from the same owner commit as `SHARED_BLOCK_PIN`, together with the root. Its SHA-256 in the shared block identifies the matching file offline. Read the applicable sections when the entry requires them, under every startup schedule. A missing, unreadable or mismatched file holds the dependent work. Older pins retain their own installation contract.
 
 ## What's here
 
@@ -65,6 +65,6 @@ A resolved consumer that adopts a profile carries **only that fenced body**, wra
 
 ## Ownership boundaries
 
-- This shared body is the authority for the shared rules; the root [`control-surface/AGENTS.md`](../AGENTS.md) **resolves** it + a fenced `## Control-Surface-Local` delta.
+- This shared body owns the shared entries and points to the required procedure for the detailed handoff and transcript rules; the root [`control-surface/AGENTS.md`](../AGENTS.md) **resolves** it + a fenced `## Control-Surface-Local` delta.
 - The coordinator protocol ([Cross-Repo Propagation Waves](../AGENTS.md#cross-repo-propagation-waves)) is control-surface-owned and **referenced**, never replicated.
 - Live consumer state (installed pin, present/absent/divergent, propagation, opt-in adoption) lives in the operator ledger. Manifest is normative; ledger is state.

@@ -84,7 +84,7 @@ To start a new ASK project from this protocol repo, beginning from zero:
 
    The protocol repo's prompts remain canonical reusable sources; the operator-side copies are project-flavored adaptations so the advisor and control surfaces can operate without re-deriving prompt language each time. Adapt only the prompts the project will actually use.
 
-   Distinct from this copy-and-adapt flow: a new repo also **resolves** the shared protocol carrier ([`protocol/AGENTS.shared.md`](protocol/AGENTS.shared.md)) locally into its own `AGENTS.md` between the `BEGIN`/`END` shared markers. The shared core is resolved in place, not copied-and-adapted like a prompt or template starter.
+   Distinct from this copy-and-adapt flow: a new repo also **resolves** the shared protocol carrier ([`protocol/AGENTS.shared.md`](protocol/AGENTS.shared.md)) locally into its own `AGENTS.md` between the `BEGIN`/`END` shared markers. Install the matching required procedure in the same change under the [resolution contract](protocol/README.md).
 
    System-wide ecology critique prompts are the **ecology-level flavor** of the reusable critique family. The repo
    files below remain the canonical reusable sources; ASK invokes one deployed ecology-level operator-carrier
@@ -121,7 +121,7 @@ The friction at the advisor/executor boundary is deliberate: differently situate
 
 In short: **multi-surface in reasoning, single-writer in mutation, single-apex in authority.**
 
-The workflow rules live in a shared protocol core ([`protocol/AGENTS.shared.md`](protocol/AGENTS.shared.md)) resolved locally into each repo's own `AGENTS.md`, plus repo-local `AGENTS.md` rules — all written agent-agnostically, so they apply to whoever is executing.
+The workflow rules live in a shared protocol core ([`protocol/AGENTS.shared.md`](protocol/AGENTS.shared.md)) resolved locally into each repo's own `AGENTS.md`, its required local handoff and transcript procedure, and repo-local rules — all written agent-agnostically, so they apply to whoever is executing.
 
 Two current working examples anchor the family:
 
@@ -163,6 +163,7 @@ This is the load-bearing rationale for the source-of-truth split. Each source is
 Live, authoritative carriers of the distributable execution protocol. Consumers resolve the shared block **locally** — it lands inside their own `AGENTS.md` (already a required read) — rather than each holding an independent copy.
 
 - [`protocol/AGENTS.shared.md`](protocol/AGENTS.shared.md) — the distributable shared execution-protocol body, resolved verbatim into each repo's own `AGENTS.md` between the `BEGIN`/`END` shared markers
+- [`protocol/procedures/handoffs-and-transcripts.md`](protocol/procedures/handoffs-and-transcripts.md) — required installed procedure at the shared owner pin, read by applicable section
 - [`protocol/manifest.json`](protocol/manifest.json) — normative registry for the protocol carriers
 - [`protocol/profiles/`](protocol/profiles/) — per-profile overlays on the shared body
 - [`protocol/fragments/standing-upstream-conformance-grant.md`](protocol/fragments/standing-upstream-conformance-grant.md) — opt-in consumer fragment for a standing upstream-conformance grant

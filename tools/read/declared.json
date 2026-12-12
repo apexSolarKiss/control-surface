@@ -52,7 +52,7 @@
   ],
   "collections": [
     {"dir": "protocol", "output_dir": "protocol", "title": "protocol", "kind": "protocol note",
-     "intro": "Notes on the distributable execution-protocol layer. Its carriers are resolved into each repository's AGENTS.md and stay on GitHub; see not rendered, below.",
+     "intro": "Notes on the distributable execution-protocol layer. The shared entries and their required procedure stay on GitHub. See the files listed below.",
      "entries": [
        {"path": "protocol/README.md", "label": "protocol README", "output": "README.html"},
        {"path": "protocol/adapters/claude-code/README.md", "label": "Claude Code adapter", "output": "claude-code-adapter.html"}
@@ -104,6 +104,7 @@
     {"path": "prompts/control-surface-initial-prompt.md", "reason": "the retired Model-A prompt, kept as frozen historical provenance"},
     {"path": "examples/mazeASK/notes.md", "reason": "frozen historical provenance, outside the repository map"},
     {"path": "protocol/AGENTS.shared.md", "reason": "the shared protocol body, resolved verbatim into each repository's AGENTS.md; its marker comments and untitled form belong to that format"},
+    {"path": "protocol/procedures/handoffs-and-transcripts.md", "reason": "the required protocol procedure installed verbatim beside each shortened root and read by section"},
     {"path": "protocol/fragments/standing-upstream-conformance-grant.md", "reason": "an opt-in fragment resolved into a consumer's AGENTS.md; it has no title of its own"},
     {"path": "protocol/profiles/advisor-project-surface.md", "reason": "a profile body resolved into consumers' AGENTS.md between marker comments"},
     {"path": "protocol/profiles/architecture-uncertain.md", "reason": "a profile body resolved into consumers' AGENTS.md between marker comments"},

@@ -174,19 +174,21 @@ temporaryFilesRemoved · headSha/stagingPath · unresolvedFindings · recommenda
 
 ## Profile B — execution-protocol carrier propagation
 
-For deterministic re-sync of an `AGENTS.md` / template / prompt clause marked for downstream propagation, **while preserving local protocol exceptions**.
+For deterministic re-sync of execution-protocol carriers marked for downstream propagation, **while preserving local protocol exceptions**.
 
 **Owner-delta manifest adds:**
 
 ```text
 owner clause path + landed SHA
 clauses explicitly marked for propagation
-declared downstream carrier classes   (AGENTS.md · templates · prompts)
+declared downstream carrier classes   (AGENTS.md · required protocol procedure · templates · prompts)
 ```
 
 **Census adds:** recipient carrier census; local exception / delta inventory; whether the clause is an intentional local divergence; substantive-equivalence comparison (the mapping is exact or substantively deterministic, not a blind string replace); authority / review / release / sealing boundaries checked; confirmation the grant text itself is unchanged unless *this* wave explicitly installs it; unrelated carrier text unchanged.
 
-**Current explanatory companions.** When an owner delta changes workflow meaning, include in the Profile B census the index-authorized live grounding-note, bootstrap, index or other current sections that state the changed clause. Check their substance, including materially equivalent wording within the declared affected sections. Prefer a concise owner pointer over a competing procedural copy; retain useful accurate summaries and legitimately owned local context. Correct only within the applicable authorization and ownership boundary; otherwise identify the exact outstanding path and needed disposition. A standing upstream-conformance grant covers declared carriers only: a companion correction on a separately operated surface needs ASK's explicit grant, follows that surface's review lane, and is a parent-only canonical write. Preserve historical records. Report carrier parity and current explanatory conformance separately: `check.sh` does not establish the latter. A pin-only re-sync with unchanged rule substance does not trigger a fresh corpus-wide scan.
+**Required procedure.** Census `protocol/procedures/handoffs-and-transcripts.md` with every root that installs its shortened handoff and transcript entries. Verify the relative path, exact procedure bytes at the shared owner pin, and digest in the installed root. Land the resolved root and matching procedure together per consumer, including consumers using ordinary full startup reads. Record pair parity in the carrier evidence. A missing, stale or unreadable required procedure leaves the installation incomplete. Apply the existing grant and at-rest gates.
+
+**Current explanatory companions.** When an owner delta changes workflow meaning, include in the Profile B census the index-authorized live grounding-note, bootstrap, index or other current sections that state the changed clause. Check their substance, including materially equivalent wording within the declared affected sections. Prefer a concise owner pointer over a competing procedural copy; retain useful accurate summaries and legitimately owned local context. Correct only within the applicable authorization and ownership boundary; otherwise identify the exact outstanding path and needed disposition. A standing upstream-conformance grant covers declared carriers only: an explanatory-companion correction on a separately operated surface needs ASK's explicit grant, follows that surface's review lane, and is a parent-only canonical write. Preserve historical records. Report carrier parity and current explanatory conformance separately: `check.sh` does not establish the latter. A pin-only re-sync with unchanged rule substance does not trigger a fresh corpus-wide scan.
 
 **Instantiated advisor carriers.** A bootstrap intentionally carries an advisor contract. Check the affected contract against its declared template basis, approved overlay dispositions and applicable owner changes; do not remove required text merely because it repeats an owner or force unrelated template updates. Canonical text conformance and deployed Project state are separate facts. This census grants no authority to change an overlay, write a canonical or remount a Project.
 
