@@ -63,6 +63,8 @@ A target that declares no mirror pointer does not fail step 7; it skips it. A ta
 prohibits a pinned in-body version claim does not fail step 6; the registry records that prohibition as
 its declared convention.
 
+At the same revision boundary, compare the candidate with the verified preimage. For a date-only or single-current-delta format, check the declared field and the changed body for a displaced change note copied forward as history. Hold a format violation or retirement without a recoverable source. Keep an active obligation reachable. Report ambiguous repetition or unexplained growth for owner judgment. Dated logs, historical sections and required provenance follow their own declared purpose.
+
 ## The convention registry
 
 The routine cannot "read the declared ceremony convention" unless that declaration lives somewhere. It

@@ -50,6 +50,8 @@ Versioned grounding-note files (e.g. `grounding-note_vN.md`) are frozen historic
 
 The version lives in the H1 title line (`# [project-name] // Grounding Note // v[N]`). The version claimed in the header must match the version in the filename. A header that claims a different version than its filename is a defect — fix it on the spot.
 
+At each revision, replace the previous change note wherever the local format calls for a current delta. Preserve active exceptions in the governing text and verify the frozen source before retiring historical prose.
+
 When the grounding note changes meaningfully:
 
 1. Create the new versioned file (`grounding-note_v[N+1].md`), and set its H1 title version to match: `# [project-name] // Grounding Note // v[N+1]`.
