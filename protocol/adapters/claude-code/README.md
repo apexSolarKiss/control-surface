@@ -84,7 +84,9 @@ BLOCKED-VERSION
 
 It **never** emits `ACTIVE-CONFORMANT`. It cannot: `autoMemoryDirectory` is read from any settings scope — user, project, local, policy, or `--settings`, with project and local additionally gated by workspace trust — so a static read of one file cannot establish the effective memory root, and no file inspection can enumerate the instruction imports a session actually loaded.
 
-**3. Active-session receipt — operator evidence.** The classification `ACTIVE-CONFORMANT` is attached by the operator to a receipt combining:
+**3. Active-session receipt — operator evidence.** A desktop mode picker shows the selected mode only. If the client cannot display the evidence below, obtain equivalent evidence for that same session or keep active coverage unverified and hold private-memory work.
+
+The classification `ACTIVE-CONFORMANT` is attached by the operator to a receipt combining:
 
 ```text
 /permissions          every required rule present, with its source scope

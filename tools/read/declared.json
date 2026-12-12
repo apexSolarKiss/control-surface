@@ -44,6 +44,7 @@
   "documents": [
     {"path": "docs/architecture.md", "label": "architecture"},
     {"path": "docs/method.md", "label": "method"},
+    {"path": "docs/codex-environment-setup.md", "label": "Codex environment setup"},
     {"path": "docs/project-instantiation-workflow.md", "label": "project instantiation workflow"},
     {"path": "docs/advisor-project-surface-architecture.md", "label": "advisor Project surface architecture"},
     {"path": "docs/advisor-surface-compression-loss.md", "label": "advisor surface compression loss"},
