@@ -48,7 +48,7 @@ After verification:
 
 ## Working Rules
 
-The full rule set lives in repo-local `AGENTS.md`. The essentials:
+Start with the resolved repo-local `AGENTS.md`. Follow its instructions for when to retrieve and how to verify each required checkout-local procedure.
 
 - **Plan-Before-Execute.** Before executing a meaningful repo change, state the plan: files in scope, scope in vs out, non-actions, expected terminal state. The plan is an inspectable reasoning object before mutation: it lets ASK, the executor, and any configured advisor challenge scope, assumptions, non-actions, and the intended terminal state before work becomes harder to unwind.
 - **Exact scoped diff gate.** Stop at exact scoped diff before commit, push, or PR creation, unless ASK has already approved commit / push / PR.
