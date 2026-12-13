@@ -125,7 +125,7 @@ The workflow rules live in a shared protocol core ([`protocol/AGENTS.shared.md`]
 
 Two current working examples anchor the family:
 
-- [`apexSolarKiss/asset-pipeline-ASK`](https://github.com/apexSolarKiss/asset-pipeline-ASK) — primary pressure surface from which the protocol repo's rules are discovered, and source of upstream workflow-rule evolution. Operated end-to-end under this model; has produced the most advanced live `AGENTS.md` in the family. Template changes absorb only the portions that generalize beyond that repo's domain.
+- [`apexSolarKiss/pipeline`](https://github.com/apexSolarKiss/pipeline) — primary pressure surface from which the protocol repo's rules are discovered, and source of upstream workflow-rule evolution. Operated end-to-end under this model; has produced the most advanced live `AGENTS.md` in the family. Template changes absorb only the portions that generalize beyond that repo's domain.
 - [`apexSolarKiss/urban-observatory`](https://github.com/apexSolarKiss/urban-observatory) — second active working example. Pressures the protocol repo at the source-of-intent recovery, post-bootstrap grounding-note freshness, and architecture-uncertain instantiation surfaces.
 
 ## Source-of-Truth Split

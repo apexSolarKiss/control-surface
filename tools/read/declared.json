@@ -87,7 +87,7 @@
     {"dir": "examples", "output_dir": "examples", "title": "worked examples", "kind": "example",
      "intro": "Concise mappings from real ASK projects to this structure.",
      "entries": [
-       {"path": "examples/asset-pipeline-ASK/notes.md", "label": "asset-pipeline-ASK", "output": "asset-pipeline-ASK.html"},
+       {"path": "examples/asset-pipeline-ASK/notes.md", "label": "pipeline", "output": "asset-pipeline-ASK.html"},
        {"path": "examples/urban-observatory/notes.md", "label": "urban-observatory", "output": "urban-observatory.html"}
      ]}
   ],

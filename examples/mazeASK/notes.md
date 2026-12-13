@@ -1,6 +1,6 @@
 # mazeASK Notes
 
-[`apexSolarKiss/mazeASK`](https://github.com/apexSolarKiss/mazeASK) is the dormant historical origin case for the legacy split-execution model — historically referred to as **Model A**. Model A is retired as a live option, and this project is retained as frozen historical provenance rather than as a current working example; [`apexSolarKiss/asset-pipeline-ASK`](https://github.com/apexSolarKiss/asset-pipeline-ASK) is the mature current working example.
+[`apexSolarKiss/mazeASK`](https://github.com/apexSolarKiss/mazeASK) is the dormant historical origin case for the legacy split-execution model — historically referred to as **Model A**. Model A is retired as a live option, and this project is retained as frozen historical provenance rather than as a current working example; [`apexSolarKiss/pipeline`](https://github.com/apexSolarKiss/pipeline) is the mature current working example.
 
 `mazeASK` is also the motivating ASK project for this repo's first structure, and its repo docs show the boundary model in a concrete form.
 

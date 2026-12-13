@@ -14,7 +14,7 @@ During instantiation:
 
 - read the project’s available instantiation sources, including the source pack and any conversation context ASK supplies
 - use [`apexSolarKiss/control-surface`](../README.md) as the master reference repo
-- use [`apexSolarKiss/asset-pipeline-ASK`](https://github.com/apexSolarKiss/asset-pipeline-ASK) as the primary working example
+- use [`apexSolarKiss/pipeline`](https://github.com/apexSolarKiss/pipeline) as the primary working example
 - refine project purpose, repo name, repo description, and initial structure
 - confirm the advisor configuration — the operating model is not a per-project choice. Record whether an external advisor surface is configured, who occupies it, and which classes of work trigger advisor review. Direct execution is a bounded task-level path and remains available even when an advisor surface is configured
 - decide which assets should remain external versus which should eventually live in the repo
