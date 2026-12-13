@@ -13,6 +13,8 @@ consumer AGENTS.md  =  resolved shared block   (AGENTS.shared.md, verbatim, betw
 
 The shared block makes the governing entry visible on every complete `AGENTS.md` read. Its required handoff and transcript procedure is an installed execution-protocol carrier at [`protocol/procedures/handoffs-and-transcripts.md`](procedures/handoffs-and-transcripts.md) in every checkout that resolves this edition. Install that file byte-for-byte from the same owner commit as `SHARED_BLOCK_PIN`, together with the root. Its SHA-256 in the shared block identifies the matching file offline. Read the applicable sections when the entry requires them, under every startup schedule. A missing, unreadable or mismatched file holds the dependent work. Older pins retain their own installation contract.
 
+**Section-based grounding reads.** Keep ordinary full reads working while verifying shared permission and local adoption. Confirm that the grounding note defines eligibility and retrieval routes for the same approved schedule edition. Invoke that edition in the designated launcher last. Test the actual fresh-thread path. On rollback, withdraw invocation first and verify that ordinary full reads resume before reverting supporting changes.
+
 ## What's here
 
 ```text

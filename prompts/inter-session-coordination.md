@@ -12,9 +12,8 @@ This is an **operator runbook**, not shared execution protocol. It is not part o
 
 ```text
 durable state owner   what is open, blocked, cleared, and what the next gate is
-                      _PROGRAMS.md row for an admitted program; otherwise the exact
-                      PR, issue, closure record, current-state artifact, or canonical
-                      that owns the task
+                      exact PR, issue, closure record, current-state artifact
+                      or canonical that owns the task
 
 evidence              why the state changed — closure record, review object, or a PR
                       cited as `PR:<owner>/<repo>#<n> @ <exact head SHA>`. Cited by
@@ -37,8 +36,8 @@ The durable surfaces are written **before** anything is sent. A notice is the la
 ```text
 1  verify the transition actually occurred, against the live owner
 2  create or update the evidence object
-3  update the durable state owner in the SAME bounded operation, where program
-   state changed — a registry row and its evidence never land separately
+3  where state changed, update its durable owner in the SAME bounded
+   operation as its evidence
 4  resolve the affected live session, and pass the TARGET GATE below
 5  pass the AUTHORIZATION GATE below
 6  send one thin notice
@@ -147,13 +146,11 @@ laundering          never ask a peer to perform an action denied or blocked in Y
 ## Identity
 
 ```text
-work_id   PROGRAM:<registry locator>#PRG-<n>   an admitted program; `PRG-<n>` remains
-                                              the concise display label
-          PR:<owner>/<repo>#<n> @ <head SHA>   a specific pull request at an exact head
+work_id   PR:<owner>/<repo>#<n> @ <head SHA>   a specific pull request at an exact head
           TASK:<exact locator>                 any other durable owner, by exact path
 ```
 
-**Owner-qualify every identifier.** `PR-123` and a bare `PRG-001` are ambiguous across ASK repos and surfaces; a recipient resolving the wrong one verifies the wrong thing and reports success.
+**Owner-qualify every identifier.** A bare PR number is ambiguous across repositories. Use the exact owner and head. A retired program ID is a historical reference only.
 
 **Never a thread or session number.** A session name is current occupancy, not the identity of the work — it changes when a context fills, and it means nothing to a reader six weeks later. Session names address the *transport*; `work_id` names the *work*.
 
@@ -179,7 +176,7 @@ thread or session number    occupancy count — NOT this field
 
 **This requirement is not confined to the envelope below.** It covers every message on this transport: formal notices, writer and status censuses, questions, replies, corrections, acknowledgments, and ordinary status traffic.
 
-The field is self-identification for attribution only. It does not identify the work, does not replace `work_id`, conveys no authority, verifies no evidence, establishes no repo or operating surface, proves no `active_thread` parity, does not depend on the active program row, and obliges no `_PROGRAMS.md` lookup.
+The field is self-identification for attribution only. It does not identify the work, does not replace `work_id`, conveys no authority, verifies no evidence, and establishes no repo, operating surface or live writer claim. Attribution alone requires no status lookup.
 
 ## Event vocabulary
 
@@ -349,7 +346,7 @@ RETIRE "may now resume" absent an existing ASK envelope
 RETIRE the message itself as evidence or current state
 ```
 
-The same signal, post-registry:
+The same signal using the affected task’s durable owner
 
 ```text
 sender_logical_identity:
@@ -358,10 +355,10 @@ sender_logical_identity:
 
 ASK INTER-SESSION COORDINATION NOTICE
 
-work_id:              PROGRAM:S/ecology-ASK-EXTERNAL/_PROGRAMS.md#PRG-001
+work_id:              TASK:<exact restart-note locator>
 event:                GATE_CLEARED
 
-durable_state_owner:  S/ecology-ASK-EXTERNAL/_PROGRAMS.md — PRG-001 row
+durable_state_owner:  <same exact restart-note locator>
 evidence:             <exact closure-record locator>
 observed_at:          <closure SHA or exact state identity>
 
@@ -370,17 +367,19 @@ existing_ASK_authority:
 
 cleared_condition:    upstream protocol dependency landed; no carrier or
                       concurrency hold remains
-new_state:            PRG-001 ready at its recorded next gate
-next_gate:            read the live PRG-001 row and its named restart pointer
+new_state:            dependency cleared for the recorded task
+next_gate:            verify the task owner and current gate
 
-recipient_effect:     re-read the row and verify the evidence; continue only
-                      under an existing ASK envelope, otherwise report
-                      READY FOR ASK and stop
+recipient_effect:     Verify the live owner, the evidence and whether this
+                      session's ASK authorization expressly covers the
+                      cleared condition.
 
 authority:            PEER NOTICE ONLY
+                      This message creates no permission, approval, configuration
+                      change, write authority, or lifecycle disposition.
 ```
 
-Nine evidence lines became one `evidence:` locator, and the thread number became a program ID. Nothing was lost — it moved to the surface that owns it.
+The notice points to the task and its evidence. The existing restart note identifies the work independently of the session that resumes it.
 
 ---
 
