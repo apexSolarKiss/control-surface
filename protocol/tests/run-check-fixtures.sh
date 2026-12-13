@@ -62,21 +62,21 @@ entry(){ # name surface — control-surface routes to the REAL owner root (dogfo
   local p; if [ "$1" = "control-surface" ]; then p="$OWNER"; else p="$WORK/consumers/$1"; fi
   printf '"%s": {"path":"%s","ref":"origin/main","operating_surface":"%s"}' "$1" "$p" "$2"
 }
-surf_of(){ case "$1" in asset-pipeline-ASK|urban-observatory) echo separately-operated;; *) echo direct-core;; esac; }
+surf_of(){ case "$1" in pipeline|urban-observatory) echo separately-operated;; *) echo direct-core;; esac; }
 pin_of(){ case "$1" in control-surface) echo self-resolving-owner-root;; *) echo "$OWNER_PIN";; esac; }
-profs_of(){ case "$1" in asset-pipeline-ASK|urban-observatory) echo "advisor-project-surface";; *) echo "core-ecology";; esac; }
-grant_of(){ case "$1" in asset-pipeline-ASK|urban-observatory) echo y;; *) echo n;; esac; }
+profs_of(){ case "$1" in pipeline|urban-observatory) echo "advisor-project-surface";; *) echo "core-ecology";; esac; }
+grant_of(){ case "$1" in pipeline|urban-observatory) echo y;; *) echo n;; esac; }
 
 # ---- build the ecology: control-surface = the REAL owner root (validated below); synthetic consumers for the rest ----
-for n in method-ASK design-system-ASK personal-context-system ASK asset-pipeline-ASK urban-observatory; do
+for n in method-ASK design-system-ASK personal-context-system ASK pipeline urban-observatory; do
   build_consumer "$n" "$(profs_of "$n")" "$(grant_of "$n")" "$(surf_of "$n")" "$(pin_of "$n")"
 done
 
 # maps
-allc=$(for n in $CORE asset-pipeline-ASK urban-observatory; do entry "$n" "$(surf_of "$n")"; echo ,; done | sed '$s/,$//')
+allc=$(for n in $CORE pipeline urban-observatory; do entry "$n" "$(surf_of "$n")"; echo ,; done | sed '$s/,$//')
 printf '{ "consumers": { %s } }\n' "$allc" > "$WORK/map-all.json"
-wavec=$(for n in asset-pipeline-ASK urban-observatory; do entry "$n" separately-operated; echo ,; done | sed '$s/,$//')
-printf '{ "wave_consumers":["asset-pipeline-ASK","urban-observatory"], "excluded": { %s }, "consumers": { %s } }\n' \
+wavec=$(for n in pipeline urban-observatory; do entry "$n" separately-operated; echo ,; done | sed '$s/,$//')
+printf '{ "wave_consumers":["pipeline","urban-observatory"], "excluded": { %s }, "consumers": { %s } }\n' \
   "$(for n in $CORE; do printf '"%s":{"reason":"direct-core reset in a later wave"},' "$n"; done | sed 's/,$//')" "$wavec" > "$WORK/map-wave.json"
 
 # ---- record harness ----
@@ -100,7 +100,7 @@ owner_copy(){ local d="$WORK/$1"; rm -rf "$d"; cp -R "$OWNER" "$d"; echo "$d"; }
 mutate_consumer(){ local name="$1" expr="$2"; local d="$WORK/consumers/$name"; ( cd "$d" && perl -0pi -e "$expr" AGENTS.md && git commit -qam mut && git push -q -f origin main ); }
 one_wave_map(){ # named surface — complete wave: named in wave, ALL other applicable consumers excluded-with-reason
   local named="$1" surf="$2" excl=""
-  for n in $CORE asset-pipeline-ASK urban-observatory; do [ "$n" = "$named" ] && continue; excl="$excl\"$n\":{\"reason\":\"out of scope for this single-consumer fixture\"},"; done
+  for n in $CORE pipeline urban-observatory; do [ "$n" = "$named" ] && continue; excl="$excl\"$n\":{\"reason\":\"out of scope for this single-consumer fixture\"},"; done
   excl="${excl%,}"
   printf '{ "wave_consumers":["%s"], "excluded":{ %s }, "consumers": { %s } }\n' "$named" "$excl" "$(entry "$named" "$surf")"; }
 
@@ -477,7 +477,7 @@ PY
 record "NEG manifest schema violation (bad enum)" 1 "manifest fails manifest.schema.json" runlocal "$d"
 
 # ---- WAVE / ALL NEGATIVES (build/mutate a consumer, run a one-consumer map) ----
-record "NEG --wave unresolvable ref" 1 "not found" bash -c 'printf "{ \"wave_consumers\":[\"asset-pipeline-ASK\"], \"excluded\":{}, \"consumers\": { \"asset-pipeline-ASK\": {\"path\":\"'"$WORK"'/consumers/asset-pipeline-ASK\",\"ref\":\"no-such-ref\",\"operating_surface\":\"separately-operated\"} } }" > "'"$WORK"'/m.json"; bash "'"$CHECK"'" --wave "'"$WORK"'/m.json"'
+record "NEG --wave unresolvable ref" 1 "not found" bash -c 'printf "{ \"wave_consumers\":[\"pipeline\"], \"excluded\":{}, \"consumers\": { \"pipeline\": {\"path\":\"'"$WORK"'/consumers/pipeline\",\"ref\":\"no-such-ref\",\"operating_surface\":\"separately-operated\"} } }" > "'"$WORK"'/m.json"; bash "'"$CHECK"'" --wave "'"$WORK"'/m.json"'
 record "NEG --all applicable consumer absent from map" 1 "absent from map" bash -c 'printf "{ \"consumers\": { \"control-surface\": {\"path\":\"'"$WORK"'/consumers/control-surface\",\"ref\":\"origin/main\"} } }" > "'"$WORK"'/m2.json"; bash "'"$CHECK"'" --all "'"$WORK"'/m2.json"'
 
 # consumer mutation negatives — build fresh, mutate, run one-consumer --wave
@@ -515,11 +515,11 @@ record "NEG metadata PROFILES vs installed mismatch" 1 "installed profiles" mkwa
 build_consumer method-ASK core-ecology n direct-core "$OWNER_PIN"; mutate_consumer method-ASK 's/(<!-- END profile: core-ecology -->)/$1\n<!-- BEGIN profile: core-ecology -->\n<!-- END profile: core-ecology -->/'
 record "NEG duplicate installed profile" 1 "duplicate installed profile" mkwave method-ASK direct-core
 
-build_consumer asset-pipeline-ASK - y separately-operated "$OWNER_PIN"; mutate_consumer asset-pipeline-ASK 's/standing write jurisdiction/standing write CHANGED/'
-record "NEG installed grant changed" 1 "grant DRIFT vs fragment" mkwave asset-pipeline-ASK separately-operated
+build_consumer pipeline - y separately-operated "$OWNER_PIN"; mutate_consumer pipeline 's/standing write jurisdiction/standing write CHANGED/'
+record "NEG installed grant changed" 1 "grant DRIFT vs fragment" mkwave pipeline separately-operated
 
-build_consumer asset-pipeline-ASK - y separately-operated "$OWNER_PIN"; mutate_consumer asset-pipeline-ASK 's/<!-- BEGIN grant.*?<!-- END grant -->//s'
-record "NEG GRANT_FRAGMENT declared but body absent" 1 "declares grant but none installed" mkwave asset-pipeline-ASK separately-operated
+build_consumer pipeline - y separately-operated "$OWNER_PIN"; mutate_consumer pipeline 's/<!-- BEGIN grant.*?<!-- END grant -->//s'
+record "NEG GRANT_FRAGMENT declared but body absent" 1 "declares grant but none installed" mkwave pipeline separately-operated
 
 build_consumer method-ASK core-ecology n direct-core "$OWNER_PIN"; mutate_consumer method-ASK 's/<!-- BEGIN local-delta -->//'
 record "NEG consumer local-delta markers removed" 1 "local-delta markers not exactly once" mkwave method-ASK direct-core
@@ -542,15 +542,15 @@ build_consumer method-ASK core-ecology n direct-core "$OWNER_PIN"; mutate_consum
 record "NEG wrong CARRIER_TYPE" 1 "CARRIER_TYPE" mkwave method-ASK direct-core
 build_consumer method-ASK core-ecology n direct-core "$OWNER_PIN"; mutate_consumer method-ASK 's{SHARED_BLOCK_SOURCE: apexSolarKiss/control-surface/protocol/AGENTS.shared.md}{SHARED_BLOCK_SOURCE: evil/other/AGENTS.shared.md}'
 record "NEG wrong SHARED_BLOCK_SOURCE" 1 "SHARED_BLOCK_SOURCE" mkwave method-ASK direct-core
-build_consumer asset-pipeline-ASK - y separately-operated "$OWNER_PIN"; mutate_consumer asset-pipeline-ASK 's/GRANT_FRAGMENT: standing-upstream-conformance-grant@/GRANT_FRAGMENT: wrong-grant-id@/'
-record "NEG wrong grant fragment id" 1 "GRANT_FRAGMENT id" mkwave asset-pipeline-ASK separately-operated
-build_consumer asset-pipeline-ASK - y separately-operated "$OWNER_PIN"; mutate_consumer asset-pipeline-ASK 's/(GRANT_FRAGMENT: standing-upstream-conformance-grant@).*/${1}0000000000000000000000000000000000000000/'
-record "NEG grant pin != SHARED_BLOCK_PIN" 1 "GRANT_FRAGMENT pin" mkwave asset-pipeline-ASK separately-operated
-build_consumer asset-pipeline-ASK - y separately-operated "$OWNER_PIN"; mutate_consumer asset-pipeline-ASK 's/(<!-- BEGIN grant: standing-upstream-conformance-grant -->\n)/${1}\n/'
-record "NEG grant blank-line drift (byte identity enforced)" 1 "grant DRIFT vs fragment" mkwave asset-pipeline-ASK separately-operated
+build_consumer pipeline - y separately-operated "$OWNER_PIN"; mutate_consumer pipeline 's/GRANT_FRAGMENT: standing-upstream-conformance-grant@/GRANT_FRAGMENT: wrong-grant-id@/'
+record "NEG wrong grant fragment id" 1 "GRANT_FRAGMENT id" mkwave pipeline separately-operated
+build_consumer pipeline - y separately-operated "$OWNER_PIN"; mutate_consumer pipeline 's/(GRANT_FRAGMENT: standing-upstream-conformance-grant@).*/${1}0000000000000000000000000000000000000000/'
+record "NEG grant pin != SHARED_BLOCK_PIN" 1 "GRANT_FRAGMENT pin" mkwave pipeline separately-operated
+build_consumer pipeline - y separately-operated "$OWNER_PIN"; mutate_consumer pipeline 's/(<!-- BEGIN grant: standing-upstream-conformance-grant -->\n)/${1}\n/'
+record "NEG grant blank-line drift (byte identity enforced)" 1 "grant DRIFT vs fragment" mkwave pipeline separately-operated
 # B5: profile applicability + exclusion + required-completeness + multi-profile parsing
-build_consumer asset-pipeline-ASK core-ecology y separately-operated "$OWNER_PIN"
-record "NEG AP adopts excluded core-ecology" 1 "explicit_exclusions" mkwave asset-pipeline-ASK separately-operated
+build_consumer pipeline core-ecology y separately-operated "$OWNER_PIN"
+record "NEG AP adopts excluded core-ecology" 1 "explicit_exclusions" mkwave pipeline separately-operated
 build_consumer method-ASK - n direct-core "$OWNER_PIN"
 record "NEG direct-core omits required core-ecology" 1 "missing required profile core-ecology" mkwave method-ASK direct-core
 build_consumer method-ASK architecture-uncertain n direct-core "$OWNER_PIN"
@@ -561,10 +561,10 @@ build_consumer method-ASK "core-ecology architecture-uncertain" n direct-core "$
 record "POS multi-profile: core-ecology + architecture-uncertain" 0 "ALL CHECKS PASSED" mkwave method-ASK direct-core
 # B5b: a SEPARATELY-OPERATED consumer bound by a profile. advisor-project-surface is the first profile whose
 # applies_to crosses the direct-core boundary, so required-completeness had never been exercised for AP/UO.
-build_consumer asset-pipeline-ASK - y separately-operated "$OWNER_PIN"
-record "NEG separately-operated omits required advisor-project-surface" 1 "missing required profile advisor-project-surface" mkwave asset-pipeline-ASK separately-operated
-build_consumer asset-pipeline-ASK advisor-project-surface y separately-operated "$OWNER_PIN"
-record "POS separately-operated carries advisor-project-surface" 0 "ALL CHECKS PASSED" mkwave asset-pipeline-ASK separately-operated
+build_consumer pipeline - y separately-operated "$OWNER_PIN"
+record "NEG separately-operated omits required advisor-project-surface" 1 "missing required profile advisor-project-surface" mkwave pipeline separately-operated
+build_consumer pipeline advisor-project-surface y separately-operated "$OWNER_PIN"
+record "POS separately-operated carries advisor-project-surface" 0 "ALL CHECKS PASSED" mkwave pipeline separately-operated
 # B5c: the same requirement on urban-observatory, where the negative installs only an opt-in profile.
 # architecture-uncertain's applies_to is EMPTY, so it is opt-in and satisfies no requirement.
 # Same idiom as "NEG opt-in-only omits required core-ecology" — installing SOME profile is not installing THE one.

@@ -191,7 +191,7 @@ window.TREE_D01 = {
       kind: 'section', label: 'downstream project repos',
       tag: 'separately operated · own substantive absorption decisions · standing GREEN protocol / DS maintenance grants',
       children: [
-        { label: 'asset-pipeline-ASK', note: 'mature primary pressure surface · separately operated · standing GREEN grant for bounded protocol / DS maintenance (substantive project ownership unchanged)' },
+        { label: 'pipeline', note: 'mature primary pressure surface · separately operated · standing GREEN grant for bounded protocol / DS maintenance (substantive project ownership unchanged)' },
         { label: 'urban-observatory', note: 'newer source-of-intent recovery pressure surface · separately operated · standing GREEN grant for bounded protocol / DS maintenance' },
       ],
     },

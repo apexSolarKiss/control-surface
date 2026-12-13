@@ -10,7 +10,7 @@ Before proposing repo-local files or implementation work:
 
 1. Read the project’s available instantiation sources, including the source pack and any conversation context ASK supplies.
 2. Inspect [`apexSolarKiss/control-surface`](https://github.com/apexSolarKiss/control-surface) as the master reference repo.
-3. Inspect [`apexSolarKiss/asset-pipeline-ASK`](https://github.com/apexSolarKiss/asset-pipeline-ASK) as the mature working example (the most advanced live `AGENTS.md` in the family), and [`apexSolarKiss/urban-observatory`](https://github.com/apexSolarKiss/urban-observatory) as the second.
+3. Inspect [`apexSolarKiss/pipeline`](https://github.com/apexSolarKiss/pipeline) as the mature working example (the most advanced live `AGENTS.md` in the family), and [`apexSolarKiss/urban-observatory`](https://github.com/apexSolarKiss/urban-observatory) as the second.
 4. Confirm whether the target repo already exists or is still being defined.
 5. Confirm which surfaces the project will run: the repo-attached execution surface, and whether an external advisor surface is configured. The operating model is not a project choice; surface occupancy is.
 
@@ -34,7 +34,7 @@ Focus on:
 - Do not assume repo-local truth exists yet if the target repo has not been created.
 - Keep the distinction between instantiation, bootstrap, and operational phases explicit.
 - Use the control-surface protocol repo as the source for reusable workflow structure.
-- Use asset-pipeline-ASK as the mature working example and urban-observatory as the second. Neither is policy.
+- Use pipeline as the mature working example and urban-observatory as the second. Neither is policy.
 - Keep the next step concrete and minimal.
 
 ## Learning Disposition at instantiation
