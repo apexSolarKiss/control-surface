@@ -2,7 +2,8 @@
    Source data for the control-surface architecture tree diagram.
    Renderable by diagrams-static-H-engine.js.
 
-   D01 // control-surface architecture tree // source-v9 // 2026-12-11
+   D01 // control-surface architecture tree // source-v10 // 2026-12-15
+   v10 (2026-12-15): show the advisor bootstrap, Project Instructions and live source index. Render-v20.
    v9 (2026-12-11): show the locally installed handoff and transcript procedure at the shared pin. Render-v20.
    v8 (2026-12-09): identify the assigned executor by role and GPT as the standing
    advisor. ASK relays their work and adjudicates. Render-v20.
@@ -100,7 +101,9 @@ window.TREE_D01 = {
           { label: 'CLAUDE.template.md' },
           { label: 'architecture.template.md' },
           { label: 'grounding-note.template.md' },
-          { label: 'advisor-initial-prompt.template.md' },
+          { label: 'advisor-project-bootstrap.template.md', note: 'advisor bootstrap' },
+          { label: 'advisor-project-instructions.template.md', note: 'thin Project Instructions' },
+          { label: '_INDEX-project.template.md', note: 'source index fetched live' },
           { label: 'overlays/', children: [
             { label: 'architecture-uncertain-rules.template.md', note: 'opt-in · architecture / ontology uncertainty' },
           ]},
