@@ -388,9 +388,9 @@ Columns: **ID** · **requirement** · **owner** (where the rule is authored) · 
 
 **The Project instance is the configuration unit; the role or function is the rationale axis.** Memory scope
 is set on a Project, not on an abstract role, and two instances serving the same broad role may correctly
-differ. `ecology-ASK` and `ecology-ASK-2` are both ASK-facing advisor Projects sharing one Instructions
-carrier, and they intentionally carry different memory scopes because their operational functions differ —
-one is a continuity surface, the other a clean-room instrument. **A role-keyed record would flatten exactly
+differ. Two advisor Projects can share the same Instructions while one needs continuity across
+threads and the other needs an isolated context for a formal critique.
+**A role-keyed record would flatten exactly
 the specialization this requirement exists to protect.** Record per instance; explain by function.
 
 **Scope.** HOST-1 governs hosted Project instances covered by this document. Personal-context Projects

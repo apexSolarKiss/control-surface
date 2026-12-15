@@ -78,8 +78,6 @@
        {"path": "prompts/repo-critique-synthesis-prompt.md", "label": "repo critique synthesis prompt"},
        {"path": "prompts/repo-critique-execution-prompt.md", "label": "repo critique execution prompt"},
        {"path": "prompts/ecology-critique-initial-prompt.md", "label": "ecology critique initial prompt"},
-       {"path": "prompts/ecology-critique-synthesis-prompt.md", "label": "ecology critique synthesis prompt"},
-       {"path": "prompts/ecology-critique-execution-prompt.md", "label": "ecology critique execution prompt"},
        {"path": "prompts/cross-repo-propagation-wave.md", "label": "cross-repo propagation wave"},
        {"path": "prompts/convention-aware-version-preflight.md", "label": "convention-aware version preflight"},
        {"path": "prompts/inter-session-coordination.md", "label": "inter-session coordination"}

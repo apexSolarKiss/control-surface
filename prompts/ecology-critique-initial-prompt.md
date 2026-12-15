@@ -1,70 +1,17 @@
-# ecology-ASK // System Critique // Initial Prompt
+# Ecology critique
 
-Use this prompt to invoke an open-ended fresh-context critique of the ASK system-building ecology. For how this critique is instantiated, see [`docs/critique-protocol.md`](https://github.com/apexSolarKiss/control-surface/blob/main/docs/critique-protocol.md). A critic with filesystem access reads the authorized operator-side packages directly. A connector advisor fetches them through its available Dropbox connector; when that source cannot be reached, mount or upload it as a task-specific fallback, or declare that leg not reviewed.
+Run the critique now. Don’t compare prompts. Work from current sources without reading this round’s other critiques. Disclose any prior exposure. Write only your memo.
 
-**Declare the coverage band first.** Open the critique by stating what it covers and what it does not — e.g. `band: core ecology (control-surface · method-ASK · design-system-ASK · ASK front door) + publication/propagation drift; downstream deep-state excluded except AP/UO front doors`. Without a declared band, successive passes drift toward coverage-theater (implying total coverage while sampling). The band is an honesty instrument, not a scope cap.
+Compare control-surface, method-ASK, design-system-ASK + the ASK public site with their grounding notes and stated purposes. Include other projects ASK assigns. Follow the live index and read rules. Check intent, identity, publications, consumer records and diagrams against their owners where relevant.
 
-Review the current state of:
+You may critique any authorized file in `personal-ASK/inheritable/`. Apply it downstream only within a named relationship. Never read or infer private material.
 
-- [`apexSolarKiss/control-surface`](https://github.com/apexSolarKiss/control-surface) and its grounding note
-- [`apexSolarKiss/method-ASK`](https://github.com/apexSolarKiss/method-ASK) and its grounding note
-- [`apexSolarKiss/design-system-ASK`](https://github.com/apexSolarKiss/design-system-ASK) and its grounding note
-- [`apexSolarKiss/ASK`](https://github.com/apexSolarKiss/ASK) / [`A-S-K.studio`](https://a-s-k.studio/) — ASK public front door and live `design-system-ASK` reference implementation; treat as a public identity surface, not a downstream domain project pressure surface
-- the relevant downstream ASK project repos and their grounding notes, when attached or routed into the critique context
+What’s missing, stale, contradictory or needlessly hard? What would you change?
 
-Anchor the critique in the repo materials, the grounding notes, and the higher-level purpose articulated there.
+Read again for what the words govern. Taken literally, would a sentence put the wrong person in charge, make the wrong source prevail or give a project the wrong obligation?
 
-Read the critique **against the named authorities in `personal-ASK/inheritable/`**. Use the available originals or their mounted or uploaded equivalents. Use `brand-architecture.md`, `voice-style-typography.md`, `visual-identity-system.md` and `context-architecture-decisions.md` (ADR) for brand, tier model, voice, visual identity, naming grammar and context architecture. Consider other inheritable files available to the review within the declared coverage band. **Every file in the layer is a valid critique target.** Raise findings directly. A finding authorizes no edit. Execution requires explicit ASK approval and the dual-writer controls in the [execution prompt](ecology-critique-execution-prompt.md). Treat `visual-identity-system.html` as derived from the Markdown source. For the public brand, `brand-architecture.md` mirrors the [ASK site repository](https://github.com/apexSolarKiss/ASK). Notion has no current role as a public source of truth, staging surface or maintained mirror. Mark the **decision owner** for each finding (ASK source-of-intent · advisor review · executor wording fix). Other inheritable material is context unless a source names a downstream consumer relationship. Check the scope of each named relationship. For example, the local repository topology section of `devices.md` governs operating clones. For material outside a named relationship, assess internal coherence, wall safety, source hierarchy and header governance without adding downstream obligations. The **private layer outside** `personal-ASK/inheritable/` remains out of scope — never read, summarized, inferred, or depended on.
+Open with coverage and gaps. For each material finding, cite evidence, explain the consequence and recommend who should do what. Flag decisions only ASK can make. A clean result is valid.
 
-Read the critique **also in the context of the current operator-side source-of-intent canonicals** — the **Source of Intent** master (`ecology-ASK-EXTERNAL/source-of-intent_master-context-note.md`) and its **Image-Making + Source of Intent** branch (`ecology-ASK-EXTERNAL/image-making-source-of-intent_master-context-note.md`), or their mounted/uploaded mirrors where filesystem access is unavailable. These are the ecology's **evidence, synthesis, and domain-branch context** for source of intent, authorship, governance, and the relationship-scope lens below; they are context for the critique, **not themselves a competing public-doctrine surface**. For public method claims, `method-ASK` governs through [`docs/normative-apex.md`](https://github.com/apexSolarKiss/method-ASK/blob/main/docs/normative-apex.md), [`docs/governance.md`](https://github.com/apexSolarKiss/method-ASK/blob/main/docs/governance.md), [`docs/source-of-intent.md`](https://github.com/apexSolarKiss/method-ASK/blob/main/docs/source-of-intent.md), [`docs/bounded-generativity.md`](https://github.com/apexSolarKiss/method-ASK/blob/main/docs/bounded-generativity.md), and [`examples/image-making-source-of-intent.md`](https://github.com/apexSolarKiss/method-ASK/blob/main/examples/image-making-source-of-intent.md).
-
-Read the critique **also against the operator-side propagation + publication trackers**: the **Substack / workflow article tracker** (root-canonical at `ecology-ASK-EXTERNAL/workflow-substacks_master-tracker.md`, the durable mirror of the latest scratch `_vN` snapshot) — the public essay line is an active method / source-of-intent expression surface, so a critique that ignores it misses publication-state and reception-state drift; and the **design-system-ASK operator-side consumer ledger** (`ecology-ASK-EXTERNAL/design-system-ASK_consumer-ledger.md`) — the canonical record of **local / private / firewalled design-system consumers**, vendored pins, drift, and re-sync obligations that the public [`CONSUMERS.md`](https://github.com/apexSolarKiss/design-system-ASK/blob/main/CONSUMERS.md) (landed-public-only) does not show. Both are operator-side context for the critique, not critique targets; they exist so the critique reads the **real propagation + publication map**, not only the public repo surfaces.
-
-Read also the current **operator-side ecology diagram packages** (root-canonical, at the `ecology-ASK-EXTERNAL/` root): `ecology-ASK-EXTERNAL/system-ASK-topology/` (D03 — topology / ontology / IA map) and `ecology-ASK-EXTERNAL/ecology-ASK-inheritance-permissions/` (D04 — the wall + grant boundary, consumer-scope inheritance classes, direct-operation-vs-`-TBI` boundary). Treat them as **illustrative operator-side topology artifacts**: context for the critique and for the relationship-scope findings below, **not repo truth and not automatic doctrine**. Each package's `VERSION.md` carries its current render/content status; read it live rather than pinning a version tuple in this prompt. Canonical prose wins where they disagree. They are a legitimate second-lens target for whether the diagram's own language over-exposes the wall or mis-scopes the grant boundary. **If the D03/D04 package files are unavailable in a given surface, state that limitation explicitly and do not claim to have reviewed their rendered language** (the same read-path honesty as for repo files and PRs).
-
-Surface high-level observations — concerns, doubts, tensions, stale surfaces, missing source-of-intent, or things that do not make sense.
-
-What additional ASK source of intent, direction, repo cleanup, grounding-note refresh, or downstream handoff is needed next to keep developing the ASK ecology toward its higher-level purpose?
-
-## Second lens — read the architecture for what its language *governs*
-
-The pass above catches stale surfaces, missing intent, and claims that don't add up. It reliably *misses* a quieter class: prose that reads fine but **mis-scopes a relationship** — wording that classifies who depends on whom, what inherits what, what is owned versus merely referenced, or what a rule covers, and gets that classification subtly wrong. One edit small, one topology large — because the surfaces downstream inherit the words, not the intent behind them.
-
-The discipline in one line: **read the sentence for what it governs**, not for what it meant to say.
-
-Run a second sweep with a different eye. Don't hunt for *where* — hunt for *what the words do*. Find the load-bearing terms that assert a relationship or a scope — the vocabulary of ownership, dependency, import, inheritance, source-of-truth, layer, consumer, mirror, and the quiet scope-setters (*all, every, only, project, downstream*) — and read each the way a stranger would six months from now: cold, literal, no conversation to fill the gaps. Then ask:
-
-- What relationship does this actually create? What does it include — and what does it silently exclude or lump together?
-- Does the scope it asserts match the real topology? Does an *every / all / project* over-claim, or does a real case fall outside a protection meant to cover it?
-- If a downstream surface obeyed the sentence literally, would it inherit the relationship we *mean*, or a flattened version that erases a distinction the architecture depends on?
-- Is the same word descriptive in one place and normative in another — asserting a relationship class it doesn't actually hold everywhere it appears?
-
-The term list above is the *kind* of word to read for, not a checklist to walk — the real instances will be ones no one has named. The highest-value finding here is usually one word wide and systemic in implication.
-
-This reading has its own failure mode — over-carving, defining everything, treating every ambiguity as a dispute. Resist it. Flag a scope/relationship issue only where a plausible literal reading would actually mis-govern something downstream, not for theoretical imprecision.
-
-For each finding, name:
-
-- the **term** and where it sits;
-- the relationship it *should* express, and the one it *currently* expresses;
-- the **decision owner** — whether resolving it is an **executor wording fix**, an **advisor-review issue**, or an **ASK source-of-intent call**.
-
-These are candidate observations, not authorized edits.
-
-## Delivery
-
-Open the reply and the Markdown critique with the same `By: <source>` line. Use the producing surface’s token for both the filename and that line (for example, `By: claude`). This source requirement applies to critique-cycle artifacts. Other artifact classes follow their own naming rules.
-
-Deliver the critique in two forms:
-
-1. **In reply** — the full critique inline in your response.
-2. **As a saved Markdown artifact** — the same critique as a standalone `.md` file, beginning with the same `By:` line:
-   - **File-capable execution surface** — save the requested critique to the ecology operator-side scratch, `ecology-ASK-EXTERNAL/scratch/`.
-   - **Save-blocked advisor** — provide the same Markdown as a downloadable file with the intended filename for ASK to place in scratch.
-
-Name the file per the protocol below — the **`<source>` token is required**. (ASK's file-naming conventions live in the context-architecture ADR every surface carries in context; this is the critique-output form.)
-
-`YYYY-MM-DD_ecology-ASK_ecology-critique-<source>[-rN].md`
-
-- `<source>` — `codex` (Codex), `claude` (Claude Code), or `advisor-gpt` (GPT advisor). Add `-rN` when the same source issues a revision.
-- examples: `2026-12-09_ecology-ASK_ecology-critique-claude.md` · `2026-12-09_ecology-ASK_ecology-critique-advisor-gpt-r2.md`
+Start the reply and memo with `By: <source>`. Use `advisor-gpt`, `codex` or `claude`.
+Name the memo `YYYY-MM-DD_ecology-ASK_ecology-critique-<source>[-rN].md`.
+Summarize inline. Assigned executors save in `ecology-ASK-EXTERNAL/scratch/`. Otherwise provide a download.

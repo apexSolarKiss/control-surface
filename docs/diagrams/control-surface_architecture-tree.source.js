@@ -2,7 +2,8 @@
    Source data for the control-surface architecture tree diagram.
    Renderable by diagrams-static-H-engine.js.
 
-   D01 // control-surface architecture tree // source-v10 // 2026-12-15
+   D01 // control-surface architecture tree // source-v11 // 2026-12-15
+   v11 (2026-12-15) // One ecology critique prompt. Render-v20.
    v10 (2026-12-15): show the advisor bootstrap, Project Instructions and live source index. Render-v20.
    v9 (2026-12-11): show the locally installed handoff and transcript procedure at the shared pin. Render-v20.
    v8 (2026-12-09): identify the assigned executor by role and GPT as the standing
@@ -120,8 +121,6 @@ window.TREE_D01 = {
           ]},
           { kind: 'group', label: 'ecology critique', children: [
             { label: 'ecology-critique-initial-prompt.md' },
-            { label: 'ecology-critique-synthesis-prompt.md' },
-            { label: 'ecology-critique-execution-prompt.md' },
           ]},
         ]},
         { label: 'examples/', children: [

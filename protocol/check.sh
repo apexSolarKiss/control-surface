@@ -17,7 +17,6 @@ PROFDIR="$ROOT/protocol/profiles"; OVERLAY="$ROOT/templates/overlays/architectur
 IDXTEMPLATE="$ROOT/templates/_INDEX-project.template.md"
 APITEMPLATE="$ROOT/templates/advisor-project-instructions.template.md"; INSTDOC="$ROOT/docs/project-instantiation-workflow.md"
 APBOOT="$ROOT/templates/advisor-project-bootstrap.template.md"; APARCH="$ROOT/docs/advisor-project-surface-architecture.md"
-ECOPROMPT="$ROOT/prompts/ecology-critique-execution-prompt.md"
 INSTPROMPT="$ROOT/prompts/project-instantiation-initial-prompt.md"; CRITDOC="$ROOT/docs/critique-protocol.md"
 # immutable activated_by grammar (ERE): '#<PR> / <hex>[ (note)]' | '<hex>[ (note)]' | 'legacy: <text>'
 PROV_RE='^(#[0-9]+ / [0-9a-f]{7,40}( \(.*\))?|[0-9a-f]{7,40}( \(.*\))?|legacy: .+)$'
@@ -258,11 +257,10 @@ PY
                  'Stage-1 readiness includes the minimum exact review object' 'Direct execution requires an explicit ASK authorization' \
                  'exact path → raw bytes → one bounded alternate representation' 'not exact-byte availability')
   for ph in "${instphr[@]}"; do grep -qF -- "$ph" "$INSTDOC" || advmiss="$advmiss instantiation:{$ph}"; done
-  # the ecology-critique execution prompt is a review-sequence carrier too: its deployed operator copy is
-  # conformed FROM this canonical, so the restored sequence must be assertable here (found stale by the
-  # 2026-07-29 program-closure read; part of the same regression repair).
-  local promptphr=('Stage-1 review opens on ASK relay' 'ASK adjudicates on the advisor recommendation')
-  for ph in "${promptphr[@]}"; do grep -qF -- "$ph" "$ECOPROMPT" || advmiss="$advmiss ecology-execution-prompt:{$ph}"; done
+  # The critique protocol carries the review sequence for the ecology fold.
+  for ph in 'Stage-1 review opens on ASK relay' 'ASK adjudicates on the advisor recommendation'; do
+    grep -qF -- "$ph" "$CRITDOC" || advmiss="$advmiss critique-protocol:{$ph}"
+  done
   # shared-canonical + resolved-root transport clauses — the rule text itself, not only its downstream carriers
   local sharedphr=('**Review-window routing — the relay is the request.**' '**Pre-PR publication condition.**' '**Object reachability is distinct from representation quality.**' \
                    '**Retrieval order.**' '**ASK is the authority relay, not the byte courier.**' '**Bounded fallback.**' 'exact bytes remain retrievable through the authorized mapped route' \
@@ -272,7 +270,7 @@ PY
     grep -qF -- "$ph" "$SHARED"    || advmiss="$advmiss shared:{$ph}"
     grep -qF -- "$ph" "$ROOTAGENTS" || advmiss="$advmiss root-carrier:{$ph}"
   done
-  [ -z "$advmiss" ] && OKAY "advisor-retrieval-contract clauses present (advisor-bootstrap + _INDEX + instantiation + ecology-execution-prompt)" || FAIL "advisor-retrieval-contract clause(s) missing:$advmiss"
+  [ -z "$advmiss" ] && OKAY "advisor-retrieval-contract clauses present (advisor-bootstrap + _INDEX + instantiation + critique-protocol)" || FAIL "advisor-retrieval-contract clause(s) missing:$advmiss"
   # 11b anti-regression — the retired Stage-1 review exclusion (#172 bootstrap sentence, #176 shared clause,
   #     the passive non-relay direct-execution semantics, and the ASK-as-first-line prompt sentence;
   #     classified a regression against the 2026-07-25 deployed semantics and repaired 2026-07-29) must not
@@ -286,9 +284,9 @@ PY
     grep -qF -- "$rp" "$ROOTAGENTS"  && regmiss="$regmiss root-carrier:{$rp}"
     grep -qF -- "$rp" "$APBOOT"      && regmiss="$regmiss advisor-bootstrap:{$rp}"
     grep -qF -- "$rp" "$INSTDOC"     && regmiss="$regmiss instantiation:{$rp}"
-    grep -qF -- "$rp" "$ECOPROMPT"   && regmiss="$regmiss ecology-execution-prompt:{$rp}"
+    grep -qF -- "$rp" "$CRITDOC"   && regmiss="$regmiss critique-protocol:{$rp}"
   done
-  [ -z "$regmiss" ] && OKAY "retired Stage-1 review exclusion absent (shared + root + advisor-bootstrap + instantiation + ecology-execution-prompt)" || FAIL "retired Stage-1 exclusion reintroduced:$regmiss"
+  [ -z "$regmiss" ] && OKAY "retired Stage-1 review exclusion absent (shared + root + advisor-bootstrap + instantiation + critique-protocol)" || FAIL "retired Stage-1 exclusion reintroduced:$regmiss"
   # 11c throughput discipline — the P2-1 proportionality/termination (Issue B) and executor-preflight (Issue C)
   #     obligations. Guarded at two grains: section HEADLINE anchors plus SUBSTANTIVE phrases from each
   #     obligation a surviving headline could otherwise orphan (the no-waiver gate list, the named-failure-mode
@@ -483,10 +481,15 @@ PY
   grep -qF -- 'read-path discipline is installed once at the Project-Instructions level' "$CRITDOC" && carrmiss="$carrmiss critique:{STALE carrier-assignment}"
   grep -qF -- 'advisor bootstrap §Verification' "$INSTDOC" || carrmiss="$carrmiss instantiation:{verification-pointer-moved}"
   grep -qF -- 'advisor-PI §Verification' "$INSTDOC" && carrmiss="$carrmiss instantiation:{STALE advisor-PI-verification-pointer}"
-  # 13b the critique protocol governs a SECOND deployment surface (the fresh mirror Project) and the ordinary
-  #     Sources posture. Its heading can read correctly while its body still teaches a mounted index or assigns
-  #     the full contract to the Instructions field — assert the corrected body, not just the heading.
-  for t in 'same mounted surface bootstrap' 'same thin Project Instructions floor' 'mount **only the surface bootstrap**' 'temporary, task-specific fallback'; do
+  # 13b Keep ordinary ecology review separate from explicit fresh-context isolation.
+  local ordinary isolated
+  ordinary=$(awk '/^## / {show=($0=="## Ordinary ecology reviews")} show' "$CRITDOC")
+  isolated=$(awk '/^## / {show=($0=="## Fresh-context critique on the executor and advisor sides")} show' "$CRITDOC")
+  for t in 'new GPT thread in the main' 'Withhold peer drafts' 'fold the memos in the same thread'; do
+    grep -qF -- "$t" <<<"$ordinary" || carrmiss="$carrmiss critique:ordinary:{$t}"; done
+  for t in 'separate, empty Project' 'Project-only memory' 'same mounted surface bootstrap' 'same thin Project Instructions floor' 'Fetch the index live' 'separate advisor thread'; do
+    grep -qF -- "$t" <<<"$isolated" || carrmiss="$carrmiss critique:isolated:{$t}"; done
+  for t in 'mount **only the surface bootstrap**' 'temporary, task-specific fallback'; do
     grep -qF -- "$t" "$CRITDOC" || carrmiss="$carrmiss critique:{$t}"; done
   for t in 'The Project Instructions carry the advisor bootstrap' 'repointed as the Project-Instructions master' 'should normally mount a **source index / path map**' 'mounted Sources are for bootstrap / source-index' 'identical mounted Sources + Project Instructions'; do
     grep -qF -- "$t" "$CRITDOC" && carrmiss="$carrmiss critique:{STALE $t}"; done

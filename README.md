@@ -86,18 +86,7 @@ To start a new ASK project from this protocol repo, beginning from zero:
 
    Distinct from this copy-and-adapt flow: a new repo also **resolves** the shared protocol carrier ([`protocol/AGENTS.shared.md`](protocol/AGENTS.shared.md)) locally into its own `AGENTS.md` between the `BEGIN`/`END` shared markers. Install the matching required procedure in the same change under the [resolution contract](protocol/README.md).
 
-   System-wide ecology critique prompts are the **ecology-level flavor** of the reusable critique family. The repo
-   files below remain the canonical reusable sources; ASK invokes one deployed ecology-level operator-carrier
-   family from the ecology surface's `intent-carriers/`. They are not adapted into downstream-project
-   operator-side copies:
-
-   ```text
-   prompts/ecology-critique-initial-prompt.md
-   prompts/ecology-critique-synthesis-prompt.md
-   prompts/ecology-critique-execution-prompt.md
-   ```
-
-   These are for system-wide critique across `control-surface`, [`method-ASK`](https://github.com/apexSolarKiss/method-ASK), [`design-system-ASK`](https://github.com/apexSolarKiss/design-system-ASK), and relevant downstream repos / grounding notes — not ordinary downstream-project critique.
+   For an ecology-wide review, ASK invokes the [ecology critique prompt](prompts/ecology-critique-initial-prompt.md) from the ecology surface’s `intent-carriers/`. The repo owns the source. Keep this prompt out of downstream project copies.
 
 10. Once bootstrap begins, the new repo's `AGENTS.md` governs execution.
 
@@ -179,7 +168,7 @@ Live, authoritative carriers of the distributable execution protocol. Consumers 
 - [`docs/project-instantiation-workflow.md`](docs/project-instantiation-workflow.md) — agent-agnostic workflow doc for the pre-repo instantiation phase before a target ASK repo exists
 - [`docs/advisor-project-surface-architecture.md`](docs/advisor-project-surface-architecture.md) — how an advisor surface is deployed into a hosted Project: the pre-retrieval floor, the mounted bootstrap, the live-fetched index, and the requirement registry they are generated from
 - [`docs/advisor-surface-compression-loss.md`](docs/advisor-surface-compression-loss.md) — the audited failure that produced it: what a size-capped, always-applied contract field silently drops
-- [`docs/critique-protocol.md`](docs/critique-protocol.md) — how a fresh-context critique is instantiated (two mechanics by executor type), how the advisor surface is bootstrapped (a mounted bootstrap carrying the contract plus a thin Project Instructions floor, neither pasted per thread), the coverage-band requirement, and the non-repo package-availability rule
+- [`docs/critique-protocol.md`](docs/critique-protocol.md) — ordinary ecology reviews, formal fresh-context critiques, advisor setup, coverage and access to sources outside the repo
 - [`docs/domain-authority-review-protocol.md`](docs/domain-authority-review-protocol.md) — the reviewer-neutral protocol for a review by a domain authority in a role distinct from the architect/operator: the three independent axes (review mode ≠ return mode ≠ authority), the stage contract, claim-level classification, the handoff-necessity gate, and how it stays distinct from SMGI (delivery) and critique-protocol (fresh-context critique)
 
 ### Reusable templates for downstream ASK repos
@@ -204,9 +193,7 @@ Templates in `templates/` are copyable starters. They are not live for this repo
 - [`prompts/repo-critique-initial-prompt.md`](prompts/repo-critique-initial-prompt.md) — open-ended structural critique against repo + grounding note (initial pass of the fresh-context critique cycle)
 - [`prompts/repo-critique-synthesis-prompt.md`](prompts/repo-critique-synthesis-prompt.md) — advisor-role synthesis of two independent critiques into an advisory plan (synthesis pass)
 - [`prompts/repo-critique-execution-prompt.md`](prompts/repo-critique-execution-prompt.md) — hand the advisory plan back to the execution surface for scoped implementation (execution pass)
-- [`prompts/ecology-critique-initial-prompt.md`](prompts/ecology-critique-initial-prompt.md) — open-ended fresh-context critique across the ASK system-building ecology (`control-surface`, [`method-ASK`](https://github.com/apexSolarKiss/method-ASK), [`design-system-ASK`](https://github.com/apexSolarKiss/design-system-ASK), downstream repos / grounding notes)
-- [`prompts/ecology-critique-synthesis-prompt.md`](prompts/ecology-critique-synthesis-prompt.md) — fold another independent ecology critique into the one just produced and make an advisory plan
-- [`prompts/ecology-critique-execution-prompt.md`](prompts/ecology-critique-execution-prompt.md) — hand the ecology advisory synthesis back to the execution surface for per-repo scoped implementation, stopping at exact scoped diff (execution pass)
+- [`prompts/ecology-critique-initial-prompt.md`](prompts/ecology-critique-initial-prompt.md) — one brief for separate critiques of `control-surface`, [`method-ASK`](https://github.com/apexSolarKiss/method-ASK), [`design-system-ASK`](https://github.com/apexSolarKiss/design-system-ASK), the [ASK public site](https://a-s-k.studio/) and any other projects ASK assigns. See the [critique protocol](docs/critique-protocol.md#ordinary-ecology-reviews) for synthesis and execution.
 - [`prompts/cross-repo-propagation-wave.md`](prompts/cross-repo-propagation-wave.md) — coordinator runbook for a multi-consumer propagation wave: phase contract, subagent evidence-packet schema, and the two typed profiles (design-system vendor propagation · execution-protocol carrier propagation)
 - [`prompts/convention-aware-version-preflight.md`](prompts/convention-aware-version-preflight.md) — read-only, fail-closed check routine run before an operator-canonical version bump, freeze, or diagram source/render bump: the nine steps, the convention-registry schema, and the evidence boundaries; convention-aware by design, and it never authors corrective prose
 - [`prompts/inter-session-coordination.md`](prompts/inter-session-coordination.md) — coordinator runbook for coordination between independent sessions **inside one operating surface** — notifying a live session that state it depends on changed, or that an explicitly checked dependency remains blocked; cross-surface coordination stays with ASK's relay: durable-owner-first ordering for transition events (a checked-but-still-blocked gate creates no durable write and no artifact), the event vocabulary and notice envelope, the receiver rule, and a dated non-normative runtime binding kept separate from the portable contract
