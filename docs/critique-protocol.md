@@ -1,6 +1,6 @@
 # Critique protocol
 
-How a fresh-context critique of a repo or the ecology is instantiated, and how the advisor surface that produces one is bootstrapped. This doc governs *instantiation mechanics*; the critique prompts themselves (`prompts/repo-critique-*`, `prompts/ecology-critique-*`) govern *what to read and assess*.
+This protocol covers ordinary ecology reviews and formal fresh-context critiques. The [prompts](#related) specify what to read and assess.
 
 ## Two kinds of entry prompt
 
@@ -21,14 +21,31 @@ What the Project's **Sources** mount is the surface **bootstrap** — one standi
 
 The former per-thread `advisor-initial-prompt` is deprecated. Its current operative requirements are owned by the advisor-surface registry and the bootstrap template; the Project-Instructions template is only the pre-retrieval floor.
 
+## Ordinary ecology reviews
+
+Give GPT, Codex and Claude the same [ecology brief](../prompts/ecology-critique-initial-prompt.md) separately. Start a new GPT thread in the main `ecology-ASK` Project. For each executor, use a fresh session or an isolated critic without the working conversation. Withhold peer drafts and transcript passages containing them until all three memos are in. Disclose prior exposure. With Default memory, assume prior context may extend beyond the Project. Claim only that peer drafts were withheld.
+
+GPT may fold the memos in the same thread. Weigh the evidence, retain consequential minority findings, recommend a scope and identify decisions for ASK. Once ASK directs execution, the fold serves as the brief. Leave open questions on hold.
+
 ## Fresh-context critique on the executor and advisor sides
 
-"Fresh context" is achieved differently on each side, and **both skip any per-invocation bootstrap paste and take the critique prompt directly**:
+When ASK requests the [formal fresh-context cycle](https://github.com/apexSolarKiss/method-ASK/blob/main/docs/method.md#fresh-context-critique-cycle), isolate each critic from the working conversation and other critiques. Give each the same prompt and authorized durable sources. If isolation cannot be established, then stop the exercise.
 
-- **Executor side** — the assigned executor starts a separate critic with filesystem access to the named sources. Use an isolated subagent or a fresh session that starts without the working conversation. Pass the critique prompt and authorized source locators. A worker that inherits the parent conversation, even after compaction, does not provide fresh context. The persistent execution session can continue separately.
-- **GPT advisor side** — the critique runs as a **fresh thread inside a separate, empty mirror GPT project** holding no other threads. The mirror carries the **same mounted surface bootstrap** and the **same thin Project Instructions floor** as the working project, and — like the working project — **no mounted index**: the index is fetched live at the bootstrap's locator. The empty mirror project is what guarantees a genuinely fresh advisor thread: a fresh thread inside the working project would still inherit that project's conversation history ambiently. Because the mounted bootstrap carries the contract, the fresh thread takes the critique prompt directly too.
+- **Executor** // Start a fresh session or isolated subagent with access to the named files. A worker that inherits the parent conversation, even after compaction, does not provide fresh context.
+- **GPT advisor** // Use a separate, empty Project with Project-only memory under [HOST-1](advisor-project-surface-architecture.md#host--hosted-project-configuration). It uses the **same mounted surface bootstrap** and **same thin Project Instructions floor** as the working Project. Fetch the index live at the bootstrap’s locator. Never mount it as a standing Source.
+- **Synthesis** // Use a separate advisor thread outside the critic and execution threads. Give it the completed critiques to fold into an advisory plan.
 
-For new critiques and syntheses, use the same producing-surface token in the filename and the opening `By:` line. Existing `claude-code` labels remain valid for Claude Code. Historical `advisor-claude` labels identify the hosted Claude advisor.
+## Attribution and execution
+
+For new critiques and syntheses, use the same producing-surface token in the filename and the opening `By: <source>` line of both reply and memo. Use `advisor-gpt`, `codex` or `claude`. Existing `claude-code` labels remain valid for Claude Code. Historical `advisor-claude` labels identify the hosted Claude advisor.
+
+For ecology folds, use `YYYY-MM-DD_ecology-ASK_ecology-critique-synthesis-<source>[-rN].md`. Summarize inline. Assigned executors save the memo in `ecology-ASK-EXTERNAL/scratch/`. Advisors provide a download.
+
+A critique or fold grants no write authority. Act only on ASK’s direction. For each repo, verify current state and follow its own `AGENTS.md` with one writer per branch. Stop at the exact scoped diff before commit. Direct execution requires explicit ASK authorization.
+
+In the [paired path](../AGENTS.md#advisor-readable-review-objects), provide the minimum exact review object. Stage-1 review opens on ASK relay of the readiness receipt. ASK adjudicates on the advisor recommendation. Keep the Stage 2 advisor review of the pushed PR before merge. For conditional approval, the advisor verifies the fixes on the live PR before ASK relays approval.
+
+For an authorized `personal-ASK/inheritable/` edit, follow the context architecture ADR’s dual-writer and snapshot rules. Only personal-ASK or the ecology executor may edit, with one writer per file per session. Limit supporting access to what the authorized change requires. Advisors remain read-only within their existing grant. Apply only the downstream relationships each source names. Keep private material out of the review and its outputs.
 
 ## The session-start prompt is not critique instantiation
 
@@ -61,8 +78,8 @@ Mounting or uploading a package source is a **temporary, task-specific fallback*
 ## Related
 
 - [`prompts/repo-critique-initial-prompt.md`](../prompts/repo-critique-initial-prompt.md) · [`prompts/ecology-critique-initial-prompt.md`](../prompts/ecology-critique-initial-prompt.md) — what to read and assess (single repo · whole ecology).
-- [`prompts/repo-critique-synthesis-prompt.md`](../prompts/repo-critique-synthesis-prompt.md) · [`prompts/ecology-critique-synthesis-prompt.md`](../prompts/ecology-critique-synthesis-prompt.md) — fold a second independent critique into an advisory plan.
-- [`prompts/repo-critique-execution-prompt.md`](../prompts/repo-critique-execution-prompt.md) · [`prompts/ecology-critique-execution-prompt.md`](../prompts/ecology-critique-execution-prompt.md) — hand the plan back to the execution surface for scoped implementation.
+- [`prompts/repo-critique-synthesis-prompt.md`](../prompts/repo-critique-synthesis-prompt.md) — fold single-repo critiques into an advisory plan.
+- [`prompts/repo-critique-execution-prompt.md`](../prompts/repo-critique-execution-prompt.md) — hand the single-repo plan to the execution surface for scoped implementation.
 - [`templates/advisor-project-bootstrap.template.md`](../templates/advisor-project-bootstrap.template.md) — the full advisor contract, mounted once per advisor Project.
 - [`templates/advisor-project-instructions.template.md`](../templates/advisor-project-instructions.template.md) — the thin pre-bootstrap floor installed in the Project Instructions field.
 - [`prompts/claude-code-initial-prompt.md`](../prompts/claude-code-initial-prompt.md) — the Claude Code working-session bootstrap (distinct from critique instantiation).

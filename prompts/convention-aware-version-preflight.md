@@ -63,7 +63,15 @@ A target that declares no mirror pointer does not fail step 7; it skips it. A ta
 prohibits a pinned in-body version claim does not fail step 6; the registry records that prohibition as
 its declared convention.
 
+### Review the changed material
+
 At the same revision boundary, compare the candidate with the verified preimage. For a date-only or single-current-delta format, check the declared field and the changed body for a displaced change note copied forward as history. Hold a format violation or retirement without a recoverable source. Keep an active obligation reachable. Report ambiguous repetition or unexplained growth for owner judgment. Dated logs, historical sections and required provenance follow their own declared purpose.
+
+Apply this editorial test to changed headers, table cells and body text in ecology working files. It applies from creation, even before registration. For unversioned files, use the actual recovery arrangements. Never assume a snapshot exists. Registration governs claims of verified coverage.
+
+Update the current statement in place. Keep the decision, owner, trigger, limits, exceptions and evidence needed to act. Ask what the next reader would lose if the previous wording disappeared. If the answer is only the sequence of edits, verify the exact earlier version is recoverable and omit the retelling. Keep unique reasons, required history and evidence whose accumulation is the purpose of the record. Revise a change that merely relocates the old log. If recovery is uncertain, keep the passage. Treat growth as a reason to look, never as proof of waste.
+
+Hold an edit that drops a live exception or the only recovery path. Apply this test in the existing review. The preflight reports issues for the writer to resolve.
 
 ## The convention registry
 

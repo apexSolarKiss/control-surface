@@ -291,17 +291,19 @@ d=$(owner_copy L3ax); perl -0pi -e 's/\*\*An unresolved role or prior state is a
 d=$(owner_copy L3ay); perl -0pi -e 's/\*\*Two boundaries, not one\.\*\*//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the handoff/ingestion boundary split" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 d=$(owner_copy L3az); perl -0pi -e 's/remove only -TBI; the underlying role and durable disposition survive unchanged//g' "$d/$PROCEDURE_REL"; record "NEG procedure loses the removal-only branch" 1 "routed-instance lifecycle clause(s) missing or stale" runlocal "$d"
 
-# L3bm..L3bq guard the 2026-07-29 review-window REGRESSION REPAIR (checks 11 + 11b). The #172/#176 Stage-1
-# exclusion was unregistered operative semantics that inverted live paired-path practice; the Stage-1 verdict
-# on the repair added two further load-bearing distinctions (readiness includes publication; direct execution
-# is never inferred from non-relay) and the deployed-prompt carrier. Each fixture removes one obligation or
-# reintroduces one retired formulation independently and must FAIL for its own diagnostic.
+# L3bm..L3br guard Stage-1 relay, publication and direct execution across the review carriers (11 + 11b).
 d=$(owner_copy L3bm); perl -0pi -e 's/(\*\*Review-window routing — the relay is the request\.\*\*)/$1 A pasted executor summary is not an implicit request for pre-PR advisor review./' "$d/protocol/AGENTS.shared.md"; record "NEG retired Stage-1 exclusion reintroduced into the shared canonical" 1 "retired Stage-1 exclusion reintroduced" runlocal "$d"
 d=$(owner_copy L3bn); perl -0pi -e 's/(## Review windows)/$1\n\nASK reviews directly; you are not in that loop./' "$d/templates/advisor-project-bootstrap.template.md"; record "NEG retired advisor exclusion reintroduced into the bootstrap template" 1 "retired Stage-1 exclusion reintroduced" runlocal "$d"
 d=$(owner_copy L3bo); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/Stage-1 readiness includes the minimum exact review object//g' "$d/$f"; done; record "NEG carriers lose the readiness-includes-publication clause" 1 "advisor-retrieval-contract clause(s) missing" runlocal "$d"
 d=$(owner_copy L3bp); perl -0pi -e 's/(\*\*Review-window routing — the relay is the request\.\*\*)/$1 Direct execution may also be elected made by not relaying./' "$d/protocol/AGENTS.shared.md"; record "NEG passive non-relay direct-execution semantics reintroduced" 1 "retired Stage-1 exclusion reintroduced" runlocal "$d"
-d=$(owner_copy L3bq); perl -0pi -e 's/(Stage-1 review opens on ASK relay)/ASK reviews the diff (pre-commit window). $1/' "$d/prompts/ecology-critique-execution-prompt.md"; record "NEG retired first-line sentence reintroduced into the ecology execution prompt" 1 "retired Stage-1 exclusion reintroduced" runlocal "$d"
+d=$(owner_copy L3bq); perl -0pi -e 's/(Stage-1 review opens on ASK relay)/ASK reviews the diff (pre-commit window). $1/' "$d/docs/critique-protocol.md"; record "NEG retired first-line sentence reintroduced into the critique protocol" 1 "retired Stage-1 exclusion reintroduced" runlocal "$d"
+d=$(owner_copy critique-relay); perl -0pi -e 's/Stage-1 review opens on ASK relay//g' "$d/docs/critique-protocol.md"; record "NEG critique loses the Stage-1 relay" 1 "critique-protocol:{Stage-1 review opens on ASK relay}" runlocal "$d"
 d=$(owner_copy L3br); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi -e 's/Other narrowed envelopes — including `FYI` and `HOLD` — also suppress an advisor Stage-1 verdict, but they authorize no direct execution and no write\. //g' "$d/$f"; done; record "NEG carriers lose the FYI/HOLD authorize-nothing distinction" 1 "advisor-retrieval-contract clause(s) missing" runlocal "$d"
+
+# 13b. A rule in the wrong section must not satisfy the isolation check.
+d=$(owner_copy critique-ordinary); perl -0pi -e 's/Withhold peer drafts//g' "$d/docs/critique-protocol.md"; record "NEG ecology loses peer withholding" 1 "critique:ordinary:{Withhold peer drafts}" runlocal "$d"
+d=$(owner_copy critique-isolated); perl -0pi -e 's/same mounted surface bootstrap//g; s/## Ordinary ecology reviews/$&\n\nsame mounted surface bootstrap/' "$d/docs/critique-protocol.md"; record "NEG bootstrap parity outside the isolated case" 1 "critique:isolated:{same mounted surface bootstrap}" runlocal "$d"
+d=$(owner_copy critique-index); perl -0pi -e 's/Fetch the index live//g' "$d/docs/critique-protocol.md"; record "NEG isolation loses live index retrieval" 1 "critique:isolated:{Fetch the index live}" runlocal "$d"
 
 # L3bs..L3co guard the P2-1 THROUGHPUT DISCIPLINE (check 11c): Issue B proportionality/termination and
 # Issue C executor preflight. Guarded at two grains — headline anchors AND substantive phrases per
