@@ -1,6 +1,6 @@
 # Critique protocol
 
-This protocol covers ordinary repo and ecology reviews and formal fresh-context critiques. The [prompts](#related) specify what to read and assess.
+The [ecology brief](../prompts/ecology-critique-initial-prompt.md) covers control-surface, method-ASK, design-system-ASK, the ASK public site, personal-context-system, pipeline and urban-observatory. The first five make up the core. Critique them only within that full review. Pipeline and urban-observatory can also be reviewed separately. The same scope choices apply under formal isolation. PR reviews keep their own rules.
 
 ## Two kinds of entry prompt
 
@@ -23,7 +23,9 @@ The former per-thread `advisor-initial-prompt` is deprecated. Its current operat
 
 ## Ordinary repo reviews
 
-Give GPT, Codex and Claude the same [repo brief](../prompts/repo-critique-initial-prompt.md) separately. Use a local adaptation only for a project-specific check. Withhold peer drafts and any transcript passages that reveal them until all three memos are in. Disclose prior exposure. GPT may then fold the memos in its original thread. For formal isolation, use the [fresh-context procedure](#fresh-context-critique-on-the-executor-and-advisor-sides).
+For pipeline or urban-observatory, replace only `repo-ASK` in the [repo brief](../prompts/repo-critique-initial-prompt.md) with the repository name. Retain the existing operator paths and the exact delivery instructions. The project’s grounding note and decision boundaries still apply.
+
+Give GPT, Codex and Claude the same completed brief separately. Withhold peer drafts and any transcript passages that reveal them until all three memos are in. Disclose prior exposure. GPT may then fold the memos in its original thread. For formal isolation, use the [fresh-context procedure](#fresh-context-critique-on-the-executor-and-advisor-sides).
 
 ## Ordinary ecology reviews
 
@@ -45,7 +47,9 @@ For new critiques and syntheses, use the same producing-surface token in the fil
 
 Weigh the evidence in the fold. Retain consequential dissent, identify the owner of each action and flag decisions for ASK. Once ASK directs execution, the fold serves as the brief. Hold unresolved questions.
 
-Name repo folds `YYYY-MM-DD_<subject>_repo-critique-synthesis-<source>[-rN].md` and ecology folds `YYYY-MM-DD_ecology-ASK_ecology-critique-synthesis-<source>[-rN].md`. Credit the producer of the fold. Summarize inline. Assigned executors use the same destination as the critiques, `ecology-ASK-EXTERNAL/scratch/` for core repos and ecology or the mapped `<project>-EXTERNAL/scratch/` downstream. Advisors provide a download.
+Both briefs use the same initial memo filename pattern. Authorized Codex and Claude saves go to `ecology-ASK-EXTERNAL/scratch/`. GPT provides a download. Name the target in the opening coverage statement. For same-day collisions use the next free `-rN` for that source. Check names only, preserve existing files and coordinate concurrent saves.
+
+Name repo folds `YYYY-MM-DD_<subject>_repo-critique-synthesis-<source>[-rN].md` and ecology folds `YYYY-MM-DD_ecology-ASK_ecology-critique-synthesis-<source>[-rN].md`. Credit the producer of the fold. Summarize inline. Advisors provide a download. Assigned executors save ecology folds in `ecology-ASK-EXTERNAL/scratch/` and downstream folds in the mapped `<project>-EXTERNAL/scratch/`.
 
 A critique or fold grants no write authority. Act only on ASK’s direction. For each repo, verify current state and follow its own `AGENTS.md` with one writer per branch. Stop at the exact scoped diff before commit. Direct execution requires explicit ASK authorization.
 
@@ -59,14 +63,14 @@ For a Claude Code working session, [`prompts/claude-code-initial-prompt.md`](../
 
 ## Coverage band — declare it first
 
-A critique — especially an ecology critique — asks for a large surface area. Without a declared band, successive passes drift toward coverage-theater (implying total coverage while sampling). Every critique **opens by declaring the band it actually covers**, for example:
+After the byline, name the target and state what you actually checked, including any gaps. An ecology review might open like this.
 
 ```
-band: core ecology (control-surface · method-ASK · design-system-ASK · ASK front door)
-      + publication/propagation drift; downstream deep-state excluded except AP/UO front doors
+Ecology review // read all seven grounding notes and checked the named repo sources.
+Gap // the operator diagram package was unavailable.
 ```
 
-The band is an honesty instrument: it states what was and was not in scope, so a reader never mistakes a scoped pass for an exhaustive one.
+An unavailable source limits the conclusions it can support.
 
 ## Package availability — non-repo surfaces are conditional on the reader
 
@@ -83,7 +87,7 @@ Mounting or uploading a package source is a **temporary, task-specific fallback*
 
 ## Related
 
-- [`prompts/repo-critique-initial-prompt.md`](../prompts/repo-critique-initial-prompt.md) · [`prompts/ecology-critique-initial-prompt.md`](../prompts/ecology-critique-initial-prompt.md) — what to read and assess (single repo · whole ecology).
+- [`prompts/repo-critique-initial-prompt.md`](../prompts/repo-critique-initial-prompt.md) · [`prompts/ecology-critique-initial-prompt.md`](../prompts/ecology-critique-initial-prompt.md) — downstream repo and whole-ecology briefs.
 - [`templates/advisor-project-bootstrap.template.md`](../templates/advisor-project-bootstrap.template.md) — the full advisor contract, mounted once per advisor Project.
 - [`templates/advisor-project-instructions.template.md`](../templates/advisor-project-instructions.template.md) — the thin pre-bootstrap floor installed in the Project Instructions field.
 - [`prompts/claude-code-initial-prompt.md`](../prompts/claude-code-initial-prompt.md) — the Claude Code working-session bootstrap (distinct from critique instantiation).
