@@ -73,16 +73,9 @@ To start a new ASK project from this protocol repo, beginning from zero:
 8. (Optional) When an external advisor surface is used:
    - Create the source index from [`templates/_INDEX-project.template.md`](templates/_INDEX-project.template.md) as `<project-name>-EXTERNAL/_INDEX-<project-name>.md` (or `_INDEX-<project-name>-<role>.md` per advisor role). It is **fetched live**, not mounted.
    - Generate the surface bootstrap from [`templates/advisor-project-bootstrap.template.md`](templates/advisor-project-bootstrap.template.md) and mount it as the advisor Project's **single standing Source**; adapt [`templates/advisor-project-instructions.template.md`](templates/advisor-project-instructions.template.md) — the thin pre-bootstrap floor — and install it once into the Project Instructions. Placement contract: [`docs/advisor-project-surface-architecture.md`](docs/advisor-project-surface-architecture.md).
-9. (Optional) When the project will use the advisor / nudge / critique surfaces, adapt the protocol repo's reusable nudge and critique prompts into project-flavored operator-side copies in `<project-name>-EXTERNAL/intent-carriers/` — an adapted prompt is an **invocable carrier**, not a routed handoff, so it never lands in `intent-INbox/` and never takes a lifecycle suffix:
+9. (Optional) Use the shared [repo critique brief](prompts/repo-critique-initial-prompt.md) by default. Keep a local copy only when the project needs a specific check, such as a domain authority’s decision boundary. Follow the [critique protocol](docs/critique-protocol.md#ordinary-repo-reviews) for independent reviews and the fold.
 
-   ```text
-   prompts/repo-nudge-prompt.md              → <project-name>_repo-nudge-prompt.md
-   prompts/repo-critique-initial-prompt.md   → <project-name>_repo-critique-initial-prompt.md
-   prompts/repo-critique-synthesis-prompt.md → <project-name>_repo-critique-synthesis-prompt.md
-   prompts/repo-critique-execution-prompt.md → <project-name>_repo-critique-execution-prompt.md
-   ```
-
-   The protocol repo's prompts remain canonical reusable sources; the operator-side copies are project-flavored adaptations so the advisor and control surfaces can operate without re-deriving prompt language each time. Adapt only the prompts the project will actually use.
+   Adapt the [nudge](prompts/repo-nudge-prompt.md) if the project uses it. Keep adaptations in `<project-name>-EXTERNAL/intent-carriers/` as `<project-name>_repo-critique-initial-prompt.md` or `<project-name>_repo-nudge-prompt.md`. They are invocable carriers and take no inbox lifecycle suffix.
 
    Distinct from this copy-and-adapt flow: a new repo also **resolves** the shared protocol carrier ([`protocol/AGENTS.shared.md`](protocol/AGENTS.shared.md)) locally into its own `AGENTS.md` between the `BEGIN`/`END` shared markers. Install the matching required procedure in the same change under the [resolution contract](protocol/README.md).
 
@@ -168,7 +161,7 @@ Live, authoritative carriers of the distributable execution protocol. Consumers 
 - [`docs/project-instantiation-workflow.md`](docs/project-instantiation-workflow.md) — agent-agnostic workflow doc for the pre-repo instantiation phase before a target ASK repo exists
 - [`docs/advisor-project-surface-architecture.md`](docs/advisor-project-surface-architecture.md) — how an advisor surface is deployed into a hosted Project: the pre-retrieval floor, the mounted bootstrap, the live-fetched index, and the requirement registry they are generated from
 - [`docs/advisor-surface-compression-loss.md`](docs/advisor-surface-compression-loss.md) — the audited failure that produced it: what a size-capped, always-applied contract field silently drops
-- [`docs/critique-protocol.md`](docs/critique-protocol.md) — ordinary ecology reviews, formal fresh-context critiques, advisor setup, coverage and access to sources outside the repo
+- [`docs/critique-protocol.md`](docs/critique-protocol.md) — ordinary repo and ecology reviews, formal fresh-context critiques, advisor setup, coverage and access to sources outside the repo
 - [`docs/domain-authority-review-protocol.md`](docs/domain-authority-review-protocol.md) — the reviewer-neutral protocol for a review by a domain authority in a role distinct from the architect/operator: the three independent axes (review mode ≠ return mode ≠ authority), the stage contract, claim-level classification, the handoff-necessity gate, and how it stays distinct from SMGI (delivery) and critique-protocol (fresh-context critique)
 
 ### Reusable templates for downstream ASK repos
@@ -190,9 +183,7 @@ Templates in `templates/` are copyable starters. They are not live for this repo
 - [`prompts/project-instantiation-initial-prompt.md`](prompts/project-instantiation-initial-prompt.md) — agent-agnostic startup prompt for the pre-repo instantiation phase
 - [`prompts/claude-code-initial-prompt.md`](prompts/claude-code-initial-prompt.md) — session-start prompt for a repo where ASK assigns Claude Code to execute
 - [`prompts/repo-nudge-prompt.md`](prompts/repo-nudge-prompt.md) — lightweight boundary nudge at local plateaus / absorptions / unclear next moves; single open-ended question anchored against the grounding note
-- [`prompts/repo-critique-initial-prompt.md`](prompts/repo-critique-initial-prompt.md) — open-ended structural critique against repo + grounding note (initial pass of the fresh-context critique cycle)
-- [`prompts/repo-critique-synthesis-prompt.md`](prompts/repo-critique-synthesis-prompt.md) — advisor-role synthesis of two independent critiques into an advisory plan (synthesis pass)
-- [`prompts/repo-critique-execution-prompt.md`](prompts/repo-critique-execution-prompt.md) — hand the advisory plan back to the execution surface for scoped implementation (execution pass)
+- [`prompts/repo-critique-initial-prompt.md`](prompts/repo-critique-initial-prompt.md) — one brief for independent reviews of a single repo against its grounding note. See the [critique protocol](docs/critique-protocol.md#ordinary-repo-reviews) for ordinary and formal reviews.
 - [`prompts/ecology-critique-initial-prompt.md`](prompts/ecology-critique-initial-prompt.md) — one brief for separate critiques of `control-surface`, [`method-ASK`](https://github.com/apexSolarKiss/method-ASK), [`design-system-ASK`](https://github.com/apexSolarKiss/design-system-ASK), the [ASK public site](https://a-s-k.studio/) and any other projects ASK assigns. See the [critique protocol](docs/critique-protocol.md#ordinary-ecology-reviews) for synthesis and execution.
 - [`prompts/cross-repo-propagation-wave.md`](prompts/cross-repo-propagation-wave.md) — coordinator runbook for a multi-consumer propagation wave: phase contract, subagent evidence-packet schema, and the two typed profiles (design-system vendor propagation · execution-protocol carrier propagation)
 - [`prompts/convention-aware-version-preflight.md`](prompts/convention-aware-version-preflight.md) — read-only, fail-closed check routine run before an operator-canonical version bump, freeze, or diagram source/render bump: the nine steps, the convention-registry schema, and the evidence boundaries; convention-aware by design, and it never authors corrective prose
@@ -235,7 +226,7 @@ For a new ASK project:
 - Identify protected paths, constraints, and required verification steps in the new repo's `AGENTS.md`.
 - Attach the executor using [Start Here, step 7](#start-here--instantiate-a-new-ask-project).
 - Optionally generate a surface bootstrap from [`templates/advisor-project-bootstrap.template.md`](templates/advisor-project-bootstrap.template.md), install the thin floor from [`templates/advisor-project-instructions.template.md`](templates/advisor-project-instructions.template.md) into the advisor Project Instructions, and create the live-fetched source index from [`templates/_INDEX-project.template.md`](templates/_INDEX-project.template.md).
-- Optionally adapt the protocol repo's nudge prompt ([`prompts/repo-nudge-prompt.md`](prompts/repo-nudge-prompt.md)) and critique-cycle prompts ([`prompts/repo-critique-initial-prompt.md`](prompts/repo-critique-initial-prompt.md), [`prompts/repo-critique-synthesis-prompt.md`](prompts/repo-critique-synthesis-prompt.md), [`prompts/repo-critique-execution-prompt.md`](prompts/repo-critique-execution-prompt.md)) into project-flavored operator-side copies in `<project-name>-EXTERNAL/intent-carriers/` when those surfaces will be used.
+- Use the [shared repo brief](prompts/repo-critique-initial-prompt.md) for critiques. See [Start Here, step 9](#start-here--instantiate-a-new-ask-project) for local adaptations and optional nudges.
 
 ## Background Reading
 

@@ -2,7 +2,8 @@
    Source data for the control-surface architecture tree diagram.
    Renderable by diagrams-static-H-engine.js.
 
-   D01 // control-surface architecture tree // source-v11 // 2026-12-15
+   D01 // control-surface architecture tree // source-v12 // 2026-12-15
+   v12 (2026-12-15) // One repo critique prompt. Render-v20.
    v11 (2026-12-15) // One ecology critique prompt. Render-v20.
    v10 (2026-12-15): show the advisor bootstrap, Project Instructions and live source index. Render-v20.
    v9 (2026-12-11): show the locally installed handoff and transcript procedure at the shared pin. Render-v20.
@@ -114,10 +115,8 @@ window.TREE_D01 = {
           { label: 'project-instantiation-initial-prompt.md', note: 'pre-repo phase' },
           { label: 'repo-nudge-prompt.md', note: 'source-of-intent nudge' },
           { label: 'cross-repo-propagation-wave.md', note: 'operator playbook for a bounded cross-repo protocol / design-system propagation wave under standing or ASK-scoped grants' },
-          { kind: 'group', label: 'repo critique cycle', children: [
+          { kind: 'group', label: 'repo critique', children: [
             { label: 'repo-critique-initial-prompt.md' },
-            { label: 'repo-critique-synthesis-prompt.md' },
-            { label: 'repo-critique-execution-prompt.md' },
           ]},
           { kind: 'group', label: 'ecology critique', children: [
             { label: 'ecology-critique-initial-prompt.md' },

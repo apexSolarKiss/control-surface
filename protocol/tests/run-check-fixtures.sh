@@ -19,8 +19,8 @@ for dep in jq python3 git; do command -v "$dep" >/dev/null 2>&1 || { echo "MISSI
 python3 -c "import jsonschema" 2>/dev/null || { echo "MISSING DEP: python3 jsonschema"; exit 2; }
 
 # ---- build a REAL temporary owner repo from the live repo's owner files ----
-OWNER="$WORK/owner"; mkdir -p "$OWNER"
-( cd "$REPO" && cp -R protocol AGENTS.md templates docs prompts "$OWNER/" 2>/dev/null )
+OWNER="$WORK/owner"; mkdir -p "$OWNER/tools/read"
+( cd "$REPO" && cp -R protocol AGENTS.md README.md templates docs prompts "$OWNER/" && cp tools/read/declared.json "$OWNER/tools/read/" ) || exit 2
 ( cd "$OWNER" && git init -q && git config user.email t@t && git config user.name t && git checkout -q -b main \
   && git add -A && git commit -qm "owner snapshot" )
 OWNER_PIN=$(git -C "$OWNER" rev-parse HEAD)
@@ -304,6 +304,19 @@ d=$(owner_copy L3br); for f in protocol/AGENTS.shared.md AGENTS.md; do perl -0pi
 d=$(owner_copy critique-ordinary); perl -0pi -e 's/Withhold peer drafts//g' "$d/docs/critique-protocol.md"; record "NEG ecology loses peer withholding" 1 "critique:ordinary:{Withhold peer drafts}" runlocal "$d"
 d=$(owner_copy critique-isolated); perl -0pi -e 's/same mounted surface bootstrap//g; s/## Ordinary ecology reviews/$&\n\nsame mounted surface bootstrap/' "$d/docs/critique-protocol.md"; record "NEG bootstrap parity outside the isolated case" 1 "critique:isolated:{same mounted surface bootstrap}" runlocal "$d"
 d=$(owner_copy critique-index); perl -0pi -e 's/Fetch the index live//g' "$d/docs/critique-protocol.md"; record "NEG isolation loses live index retrieval" 1 "critique:isolated:{Fetch the index live}" runlocal "$d"
+
+# 13d. The same retired filename is valid in history and invalid in an active inventory.
+d=$(owner_copy critique-history)
+printf '\n## History\n\nRetired repo-critique-execution-prompt.md\n' >> "$d/README.md"
+printf '\n- 2026-12-15_project_repo-critique-synthesis-advisor-gpt.md\n' >> "$d/docs/critique-protocol.md"
+record "POS historical prompt and synthesis output" 0 "ALL CHECKS PASSED" runlocal "$d"
+d=$(owner_copy critique-revived); touch "$d/prompts/ecology-critique-synthesis-prompt.md"
+record "NEG revived ecology prompt" 1 "retired critique prompt in prompts/" runlocal "$d"
+for file in README.md docs/project-instantiation-workflow.md docs/critique-protocol.md tools/read/declared.json docs/diagrams/control-surface_architecture-tree.source.js; do
+  d=$(owner_copy critique-retired)
+  perl -pi -e 's/repo-critique-initial-prompt\.md/repo-critique-execution-prompt.md/g' "$d/$file"
+  record "NEG retired critique prompt in $file" 1 "retired critique prompt in $file" runlocal "$d"
+done
 
 # L3bs..L3co guard the P2-1 THROUGHPUT DISCIPLINE (check 11c): Issue B proportionality/termination and
 # Issue C executor preflight. Guarded at two grains — headline anchors AND substantive phrases per
