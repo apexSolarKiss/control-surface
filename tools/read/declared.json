@@ -75,8 +75,6 @@
        {"path": "prompts/claude-code-initial-prompt.md", "label": "Claude Code initial prompt"},
        {"path": "prompts/repo-nudge-prompt.md", "label": "repo nudge prompt"},
        {"path": "prompts/repo-critique-initial-prompt.md", "label": "repo critique initial prompt"},
-       {"path": "prompts/repo-critique-synthesis-prompt.md", "label": "repo critique synthesis prompt"},
-       {"path": "prompts/repo-critique-execution-prompt.md", "label": "repo critique execution prompt"},
        {"path": "prompts/ecology-critique-initial-prompt.md", "label": "ecology critique initial prompt"},
        {"path": "prompts/cross-repo-propagation-wave.md", "label": "cross-repo propagation wave"},
        {"path": "prompts/convention-aware-version-preflight.md", "label": "convention-aware version preflight"},

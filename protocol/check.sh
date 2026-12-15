@@ -498,6 +498,45 @@ PY
   grep -qF -- 'methodology question is closed externally' "$APBOOT" && carrmiss="$carrmiss bootstrap:{STALE surface-specific method-owner claim}"
   grep -qF -- 'compiling next-step prompts' "$APBOOT" && carrmiss="$carrmiss bootstrap:{STALE blanket next-step-prompt ban (revised by DISAGREE-3)}"
   [ -z "$carrmiss" ] && OKAY "advisor-surface carrier conformance (no active carrier teaches the retired mounted-index shape)" || FAIL "advisor-surface carrier conformance:$carrmiss"
+  # 13d Check live prompt inventories. Historical prose and synthesis output names remain valid.
+  if python3 - "$ROOT" <<'PY'
+from pathlib import Path
+import json, re, sys
+
+root = Path(sys.argv[1])
+retired = re.compile(r"(?:repo|ecology)-critique-(?:synthesis|execution)-prompt\.md\b")
+
+def check(path, value):
+    match = retired.search(value)
+    if match:
+        sys.exit(f"retired critique prompt in {path}: {match[0]}")
+
+for path, headings in (
+    ("README.md", ("## Start Here // Instantiate a New ASK Project", "### Prompts", "## Minimal Adaptation Checklist")),
+    ("docs/project-instantiation-workflow.md", ("### 3. Operational",)),
+    ("docs/critique-protocol.md", ("## Ordinary repo reviews", "## Ordinary ecology reviews", "## Related")),
+):
+    lines = (root / path).read_text(encoding="utf-8").splitlines()
+    for heading in headings:
+        if lines.count(heading) != 1:
+            sys.exit(f"missing or ambiguous prompt inventory in {path}: {heading}")
+        for line in lines[lines.index(heading) + 1:]:
+            if re.match(r"^#{1,%d} " % len(heading.split()[0]), line):
+                break
+            check(path, line)
+
+for prompt in (root / "prompts").glob("*.md"):
+    check("prompts/", prompt.name)
+reader = "tools/read/declared.json"
+for group in json.loads((root / reader).read_text(encoding="utf-8"))["collections"]:
+    for entry in group["entries"]:
+        check(reader, entry["path"])
+tree = "docs/diagrams/control-surface_architecture-tree.source.js"
+for label in re.findall(r"\blabel:\s*['\"]([^'\"]+)['\"]", (root / tree).read_text(encoding="utf-8")):
+    check(tree, label)
+PY
+  then OKAY "live inventories exclude retired critique prompts"
+  else FAIL "critique prompt inventory check failed"; fi
   # 14 advisor-surface anti-loss recovery — the lifecycle subrequirements recovered in the registry must actually be
   #    carried by the bootstrap, or the registry claims coverage the generated carrier does not provide.
   local recmiss="" t
