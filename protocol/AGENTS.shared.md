@@ -9,6 +9,8 @@
 - **Per-conversation / task state** (ChatGPT thread history, task lists, in-flight session context) = ephemeral; does NOT belong in the grounding note.
 - **Private agent memory** (e.g. Claude Code's MEMORY.md) = non-authoritative operator context. It MAY retain ASK-authorized incidents, anti-re-derivation pointers, worked examples, refusal/supersession records, tool/vendor occupancy, and other operator context **within that memory's authorized owning surface** — but it NEVER owns durable project truth or workflow protocol (see §Verification Claims). Wall-bound material remains on the owning side of the wall; this rule creates no cross-wall read, copy, or retention authority. Retention conditions and the authorization required for any memory write are governed by §Learning Disposition and §Private-Memory Write Gate.
 
+Apply the rules that govern the actor, operation and destination together. A local rule can add a safeguard, select an allowed option or record an authorized exception within its stated scope and prerequisites. A claim of local precedence alone cannot waive approval, review, access limits or private-memory safeguards. If a conflict remains, hold the disputed action, identify the controlling authority and obtain a decision from that authority.
+
 ### Aging-Rate Principle
 <!-- rule-id: aging-rate-principle -->
 
@@ -494,7 +496,7 @@ The scan rule may live in `AGENTS.md`; the token list, translation table, and pr
 
 When ASK has approved the scoped diff, the workflow continues through commit and push to PR creation.
 
-If the project meets the preconditions for adversarial collaboration (per [*Adversarial Collaboration*](https://atomicspacekitten.substack.com/p/adversarial-collaboration)) — hardened backbone, active architectural uncertainty, configured advisor surface — hold at `PR created` until the advisor relay returns approval, then continue to merge. The pushed-not-merged PR is the advisor's structural review window.
+If the project meets the preconditions for adversarial collaboration (per [*Adversarial Collaboration*](https://atomicspacekitten.substack.com/p/adversarial-collaboration)) — hardened backbone, active architectural uncertainty, configured advisor surface — hold at `PR created` until the advisor relay returns approval, then continue to merge. **Stage 2** is the advisor’s review of the pushed PR before merge. Use the PR identity in §Advisor-Readable Review Objects.
 
 ASK forwarding an advisor approval to the executor is the relay. Forwarding may be done by pasting the advisor's approval, summary, or equivalent review result. No additional approval phrase is required after the forwarding act.
 
