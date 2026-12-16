@@ -6,8 +6,8 @@
 #
 # Usage:  bash protocol/tests/run-check-fixtures.sh [OUTPUT_REPORT.md]
 #   OUTPUT_REPORT.md  optional path for the run report (PR/ecology evidence; NOT committed here). Default: a temp file.
-#   env REAL_ECOLOGY_MAP=<map.json>  optional: also run `check.sh --all` against a real workspace map and expect
-#                                    UNRESOLVED (e.g. PCS held). Skipped by default so the durable runner stays path-free.
+#   env REAL_ECOLOGY_MAP=<map.json>  optional: require --all to pass with the real owner and all consumers.
+#                                    Skipped by default so the durable runner stays path-free.
 set -u
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"          # tests/ is protocol/tests/ -> repo root is ../..
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/cs-fixtures.XXXXXX")"
@@ -94,7 +94,7 @@ record(){ # desc  expect_rc  expect_diag  cmd...
   printf "  %-44s rc=%s(want %s) diag=%s -> %s\n" "$desc" "$rc" "$erc" "$hit" "$pass"
 }
 runlocal(){ ( cd "$1" && bash protocol/check.sh --local ); }
-runmode(){ ( bash "$CHECK" "$1" "$2" ); }
+runmode(){ ( CS_FIXTURE_ROOT="$WORK" GIT_ALLOW_PROTOCOL=file bash "$CHECK" "$1" "$2" ); }
 owner_copy(){ local d="$WORK/$1"; rm -rf "$d"; cp -R "$OWNER" "$d"; echo "$d"; }
 # mutate a consumer's committed AGENTS.md in place (perl expr), commit, push
 mutate_consumer(){ local name="$1" expr="$2"; local d="$WORK/consumers/$name"; ( cd "$d" && perl -0pi -e "$expr" AGENTS.md && git commit -qam mut && git push -q -f origin main ); }
@@ -108,6 +108,53 @@ one_wave_map(){ # named surface — complete wave: named in wave, ALL other appl
 record "POS --local (owner)"                         0 "ALL CHECKS PASSED" runlocal "$OWNER"
 record "POS --wave (AP+UO resolved, core excluded)"     0 "ALL CHECKS PASSED" runmode --wave "$WORK/map-wave.json"
 record "POS --all (whole ecology resolved)"          0 "ALL CHECKS PASSED" runmode --all "$WORK/map-all.json"
+method_ref=$(git -C "$WORK/consumers/method-ASK" rev-parse HEAD)
+one_wave_map method-ASK direct-core | jq --arg ref "$method_ref" '.consumers["method-ASK"].ref = $ref' > "$WORK/pinned.json"
+record "POS --wave resolved commit and origin" 0 "method-ASK verified origin fixture/method-ASK, ref $method_ref resolved locally to $method_ref" runmode --wave "$WORK/pinned.json"
+
+# A swap must identify both bad origins without reporting either row missing.
+check_swap(){
+  local log rc
+  log=$(runmode "$1" "$2"); rc=$?
+  printf '%s\n' "$log"
+  [[ "$log" == *"$3: origin mismatch"* && "$log" == *"$4: origin mismatch"* && "$log" != *"absent from"* ]] || return 2
+  return "$rc"
+}
+
+# Keep the files and operating classes identical. Only the identity should fail.
+jq '.consumers["personal-context-system"].path = .consumers["method-ASK"].path' "$WORK/map-all.json" > "$WORK/duplicate.json"
+record "NEG --all duplicate checkout" 1 "personal-context-system: duplicate Git repository" runmode --all "$WORK/duplicate.json"
+ln -s "$WORK/consumers/method-ASK" "$WORK/alias"
+jq --arg p "$WORK/alias" '.consumers["personal-context-system"].path = $p' "$WORK/map-all.json" > "$WORK/alias.json"
+record "NEG --all symlink to same checkout" 1 "personal-context-system: duplicate Git repository" runmode --all "$WORK/alias.json"
+jq '.consumers |= (.["method-ASK"].path as $m | .["method-ASK"].path = .["personal-context-system"].path | .["personal-context-system"].path = $m)' "$WORK/map-all.json" > "$WORK/swap.json"
+record "NEG --all seven paths, two swapped" 1 "method-ASK: origin mismatch" check_swap --all "$WORK/swap.json" method-ASK personal-context-system
+jq '.consumers |= (.pipeline.path as $p | .pipeline.path = .["urban-observatory"].path | .["urban-observatory"].path = $p)' "$WORK/map-wave.json" > "$WORK/swap-wave.json"
+record "NEG --wave same-class swap" 1 "pipeline: origin mismatch" check_swap --wave "$WORK/swap-wave.json" pipeline urban-observatory
+jq 'del(.excluded.ASK)' "$WORK/map-wave.json" > "$WORK/gap.json"
+record "NEG --wave missing exclusion" 1 "applicable ASK neither in wave nor excluded-with-reason" runmode --wave "$WORK/gap.json"
+jq '.consumers.pipeline.carrier_disposition = "held"' "$WORK/map-wave.json" > "$WORK/held.json"
+record "NEG --wave held stays unresolved" 1 "UNRESOLVED : pipeline: carrier_disposition=held" runmode --wave "$WORK/held.json"
+
+# A separate clone has a distinct common directory, so URL checking matters.
+git clone -q -b main "$WORK/consumers/method-ASK.git" "$WORK/second clone" || exit 2
+one_wave_map personal-context-system direct-core | jq --arg p "$WORK/second clone" '.consumers["personal-context-system"].path = $p' > "$WORK/clone.json"
+record "NEG --wave distinct clone of wrong origin" 1 "personal-context-system: origin mismatch" runmode --wave "$WORK/clone.json"
+
+# Exercise the production URL check without contacting any network. An accepted
+# spelling reaches fetch (blocked by file-only transport), a mismatch must not.
+one_wave_map method-ASK direct-core > "$WORK/url.json"
+url_probe(){
+  local d="$WORK/consumers/method-ASK"
+  GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$1.insteadOf" GIT_CONFIG_VALUE_0="$d.git" \
+    GIT_ALLOW_PROTOCOL=file CS_FIXTURE_ROOT= bash "$CHECK" --wave "$WORK/url.json"
+}
+for remote in https://github.com/apexSolarKiss/method-ASK.git git@github.com:apexSolarKiss/method-ASK ssh://git@github.com/apexSolarKiss/method-ASK.git; do
+  record "POS accepted URL reaches blocked fetch ($remote)" 1 "method-ASK: git fetch failed" url_probe "$remote"
+done
+for remote in https://github.com/other/method-ASK.git https://github.com/apexSolarKiss/ASK.git https://example.invalid/apexSolarKiss/method-ASK.git; do
+  record "NEG wrong effective origin ($remote)" 1 "method-ASK: origin mismatch" url_probe "$remote"
+done
 
 # A healthy destination alone must not satisfy a missing entry instruction.
 d=$(owner_copy procedure-trigger)
@@ -492,8 +539,10 @@ PY
 record "NEG manifest schema violation (bad enum)" 1 "manifest fails manifest.schema.json" runlocal "$d"
 
 # ---- WAVE / ALL NEGATIVES (build/mutate a consumer, run a one-consumer map) ----
-record "NEG --wave unresolvable ref" 1 "not found" bash -c 'printf "{ \"wave_consumers\":[\"pipeline\"], \"excluded\":{}, \"consumers\": { \"pipeline\": {\"path\":\"'"$WORK"'/consumers/pipeline\",\"ref\":\"no-such-ref\",\"operating_surface\":\"separately-operated\"} } }" > "'"$WORK"'/m.json"; bash "'"$CHECK"'" --wave "'"$WORK"'/m.json"'
-record "NEG --all applicable consumer absent from map" 1 "absent from map" bash -c 'printf "{ \"consumers\": { \"control-surface\": {\"path\":\"'"$WORK"'/consumers/control-surface\",\"ref\":\"origin/main\"} } }" > "'"$WORK"'/m2.json"; bash "'"$CHECK"'" --all "'"$WORK"'/m2.json"'
+one_wave_map pipeline separately-operated | jq '.consumers.pipeline.ref = "no-such-ref"' > "$WORK/m.json"
+record "NEG --wave unresolvable ref" 1 "ref 'no-such-ref' not found" runmode --wave "$WORK/m.json"
+jq 'del(.consumers["personal-context-system"])' "$WORK/map-all.json" > "$WORK/m2.json"
+record "NEG --all applicable consumer absent from map" 1 "personal-context-system absent from map" runmode --all "$WORK/m2.json"
 
 # consumer mutation negatives — build fresh, mutate, run one-consumer --wave
 mkwave(){ one_wave_map "$1" "$2" > "$WORK/w.json"; runmode --wave "$WORK/w.json"; }
@@ -724,8 +773,8 @@ d=$(owner_copy R2u); perl -0pi -e 's/and\s+the\s+copy\s+is\s+retired\s+when\s+li
 d=$(owner_copy R2v); perl -0pi -e 's/Prove this index.s own H1 \/ surface \/ role plus one distinguishing mapped path or clause in a fresh thread/Prove the index is current/' "$d/templates/_INDEX-project.template.md"; record "NEG index fallback loses own-body identity, rollback intact" 1 "_INDEX:{fallback own-body identity clause}" runlocal "$d"
 
 # ---- OPTIONAL: real workspace map (path-driven, off by default) ----
-if [ -n "${REAL_ECOLOGY_MAP:-}" ] && [ -f "${REAL_ECOLOGY_MAP}" ]; then
-  record "OPT --all real ecology (expect UNRESOLVED)" 1 "" runmode --all "$REAL_ECOLOGY_MAP"
+if [ -n "${REAL_ECOLOGY_MAP:-}" ]; then
+  CS_FIXTURE_ROOT= record "OPT --all real ecology" 0 "ALL CHECKS PASSED (--all)" bash "$REPO/protocol/check.sh" --all "$REAL_ECOLOGY_MAP"
 else
   echo "  (optional real-ecology --all test skipped; set REAL_ECOLOGY_MAP=<map.json> to enable)"
 fi
