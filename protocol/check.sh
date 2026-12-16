@@ -1091,6 +1091,40 @@ PY
   [ -z "$fevmiss" ] && OKAY "routed-instance lifecycle carried (routing/feeding/ingestion/disposition · -TBI→-ingested · phase-split supersession · record+rename coupling · declared structural carriers; no outgoing-model residue)" || FAIL "routed-instance lifecycle clause(s) missing or stale:$fevmiss"
 }
 
+# Two consumers can legitimately carry identical files. Verify the checkout and
+# its effective fetch URL before using either as evidence for a manifest name.
+checked_git_dirs=()
+check_identity(){
+  local name="$1" path="$2" expected="apexSolarKiss/$1" top common seen url fixture
+  top=$(git -C "$path" rev-parse --show-toplevel) && [ "$top" -ef "$path" ] ||
+    { FAIL "$name: cannot verify checkout root"; return 1; }
+  common=$(git -C "$path" rev-parse --path-format=absolute --git-common-dir) && [ -d "$common" ] ||
+    { FAIL "$name: cannot resolve common Git directory"; return 1; }
+  for seen in "${checked_git_dirs[@]-}"; do
+    [ "$seen" -ef "$common" ] && { FAIL "$name: duplicate Git repository ($top)"; return 1; }
+  done
+  url=$(git -C "$path" remote get-url --all origin) ||
+    { FAIL "$name: cannot resolve fetch origin"; return 1; }
+  # Only the isolated fixture owner may use the runner's exact local origins.
+  # Never take an expected origin from the consumer map or log a raw URL.
+  if [ -n "${CS_FIXTURE_ROOT:-}" ] && [ "$ROOT" -ef "$CS_FIXTURE_ROOT/owner" ]; then
+    fixture="$CS_FIXTURE_ROOT/consumers/$name.git"
+    [ "$name" = "$OWNER" ] && fixture="$CS_FIXTURE_ROOT/owner.git"
+    [ "$url" = "$fixture" ] ||
+      { FAIL "$name: origin mismatch for $expected"; return 1; }
+    verified_origin="fixture/$name"
+  else
+    url=${url%/}
+    case "${url%.git}" in
+      "https://github.com/$expected"|"git@github.com:$expected"|"ssh://git@github.com/$expected") ;;
+      *) FAIL "$name: origin mismatch for $expected"; return 1 ;;
+    esac
+    verified_origin="$expected"
+  fi
+  checked_git_dirs+=("$common")
+  return 0
+}
+
 validate_consumer(){
   local c="$1" entry="$2" path ref disp
   path=$(printf '%s' "$entry" | jq -r '.path // empty'); ref=$(printf '%s' "$entry" | jq -r '.ref // empty')
@@ -1098,8 +1132,12 @@ validate_consumer(){
   [ -n "$path" ] || { UNRES "$c: no path"; return; }; [ -n "$ref" ] || { UNRES "$c: no explicit ref"; return; }
   if [ "$disp" = "unresolved-carrier" ] || [ "$disp" = "held" ]; then UNRES "$c: carrier_disposition=$disp — visibility NOT complete for $c"; return; fi
   { [ -d "$path/.git" ] || [ -f "$path/.git" ]; } || { UNRES "$c: $path not a git repo"; return; }
+  local mclass verified_origin; mclass=$(manifest_class "$c")
+  [ -n "$mclass" ] || { FAIL "$c not declared in manifest.consumers"; return; }
+  check_identity "$c" "$path" || return
   git -C "$path" fetch origin --quiet || { FAIL "$c: git fetch failed"; return; }
-  local commit; commit=$(git -C "$path" rev-parse --verify --quiet "$ref^{commit}") || { FAIL "$c: ref '$ref' not found"; return; }
+  local commit; commit=$(git -C "$path" rev-parse --verify --quiet --end-of-options "$ref^{commit}") || { FAIL "$c: ref '$ref' not found"; return; }
+  OKAY "$c verified origin $verified_origin, ref $ref resolved locally to $commit"
   local body; body=$(git -C "$path" show "$commit:AGENTS.md" 2>/dev/null) || { FAIL "$c: no AGENTS.md"; return; }
   # shared parity (vs current owner)
   printf '%s\n' "$body" | extract "<!-- BEGIN shared: AGENTS.shared.md -->" "<!-- END shared -->" > /tmp/_cs.$$
@@ -1134,9 +1172,7 @@ validate_consumer(){
   [ "$m_ctype" = "resolved-local" ] && OKAY "$c CARRIER_TYPE=resolved-local" || FAIL "$c CARRIER_TYPE '$m_ctype' != resolved-local"
   [ "$m_source" = "apexSolarKiss/control-surface/protocol/AGENTS.shared.md" ] && OKAY "$c SHARED_BLOCK_SOURCE canonical" || FAIL "$c SHARED_BLOCK_SOURCE '$m_source' != apexSolarKiss/control-surface/protocol/AGENTS.shared.md"
   # (5A) OPERATING_SURFACE must agree with the STRUCTURAL class in manifest.consumers (not just the map)
-  local mclass; mclass=$(manifest_class "$c")
-  if [ -n "$mclass" ]; then { [ "$m_surf" = "$mclass" ] && OKAY "$c operating-surface metadata == manifest class ($mclass)" || FAIL "$c operating-surface ($m_surf) != manifest.consumers class ($mclass)"; }
-  else FAIL "$c not declared in manifest.consumers"; fi
+  [ "$m_surf" = "$mclass" ] && OKAY "$c operating-surface metadata == manifest class ($mclass)" || FAIL "$c operating-surface ($m_surf) != manifest.consumers class ($mclass)"
   # (5B) also agree with the map's operating_surface if the map states one
   local exp_surf; exp_surf=$(printf '%s' "$entry" | jq -r '.operating_surface // empty')
   [ -n "$exp_surf" ] && { [ "$m_surf" = "$exp_surf" ] && OKAY "$c operating-surface metadata == map" || FAIL "$c operating-surface ($m_surf) != map ($exp_surf)"; }
@@ -1210,7 +1246,10 @@ validate_consumer(){
 assert_wave(){ require_deps; local MAP="${1:-}"; [ -n "$MAP" ] && [ -f "$MAP" ] || { FAIL "--wave needs a consumer-map.json"; return; }
   assert_local || true
   local named; named=$(jq -r '.wave_consumers[]? // empty' "$MAP"); [ -n "$named" ] || { FAIL "--wave map has no wave_consumers[]"; return; }
-  for c in $named; do e=$(jq -c --arg c "$c" '.consumers[$c] // empty' "$MAP"); [ -n "$e" ] && validate_consumer "$c" "$e" || FAIL "$c named in wave but absent from consumers"; done
+  for c in $named; do
+    e=$(jq -c --arg c "$c" '.consumers[$c] // empty' "$MAP")
+    if [ -n "$e" ]; then validate_consumer "$c" "$e"; else FAIL "$c named in wave but absent from consumers"; fi
+  done
   for c in $(jq -r '.rules[]|select(.scope_class=="shared-core")|.applies_to[]' "$MANIFEST" | sort -u); do printf '%s\n' $named | grep -qx "$c" && continue
     r=$(jq -r --arg c "$c" '.excluded[$c].reason // empty' "$MAP"); [ -n "$r" ] && OKAY "excluded $c has reason: $r" || FAIL "applicable $c neither in wave nor excluded-with-reason"; done
   printf 'NOTE: --wave closes a NAMED wave only; it does NOT assert whole-ecology visibility.\n'; }
@@ -1218,7 +1257,9 @@ assert_wave(){ require_deps; local MAP="${1:-}"; [ -n "$MAP" ] && [ -f "$MAP" ] 
 assert_all(){ require_deps; local MAP="${1:-}"; [ -n "$MAP" ] && [ -f "$MAP" ] || { FAIL "--all needs a consumer-map.json"; return; }
   assert_local || true
   for c in $(jq -r '.rules[]|select(.scope_class=="shared-core")|.applies_to[]' "$MANIFEST" | sort -u); do
-    e=$(jq -c --arg c "$c" '.consumers[$c] // empty' "$MAP"); [ -n "$e" ] && validate_consumer "$c" "$e" || UNRES "$c absent from map"; done
+    e=$(jq -c --arg c "$c" '.consumers[$c] // empty' "$MAP")
+    if [ -n "$e" ]; then validate_consumer "$c" "$e"; else UNRES "$c absent from map"; fi
+  done
   printf 'NOTE: --all is whole-ecology; UNRESOLVED while any applicable consumer is held/absent.\n'; }
 
 case "$MODE" in
