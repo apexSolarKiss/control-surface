@@ -69,11 +69,12 @@
    "carrier_mode": "resolved-local",
    "profile": null,
    "source_anchor": "## Source-of-Truth Boundaries",
-   "failure_mode": "state/context/rules mixed into one doc that ages at its fastest-aging content",
+   "failure_mode": "state/context/rules mixed into one doc that ages at its fastest-aging content; a blanket claim of local precedence used to bypass a required approval, review, access limit or memory safeguard",
    "active_holds": [],
    "status": "active",
    "amended_by": [
-    "#166 / 85e35e4"
+    "#166 / 85e35e4",
+    "2026-12-15 shared protocol reconciliation (scope local specializations and authorized exceptions, hold the disputed action on unresolved conflict)"
    ],
    "explicit_exclusions": [],
    "proposed_by": null,
@@ -725,11 +726,12 @@
    "carrier_mode": "resolved-local",
    "profile": null,
    "source_anchor": "### Default: Hold or Carry Through Per Adversarial-Collaboration Preconditions",
-   "failure_mode": "merge without the configured advisor review or an applicable ASK-authorized direct-execution or declared carry-through path; an executor treating apparent quiet, critique completion, advisor inactivity or silence as authority to waive review; or a duplicate hold after an applicable ASK decision already authorizes the named path",
+   "failure_mode": "merge without the configured advisor review or an applicable ASK-authorized direct-execution or declared carry-through path; an executor treating apparent quiet, critique completion, advisor inactivity or silence as authority to waive review; or a duplicate hold after an applicable ASK decision already authorizes the named path; the pushed PR review mistaken for the earlier scoped diff review",
    "active_holds": [],
    "status": "active",
    "amended_by": [
-    "#232 / 2253a9458f505c38685eec388e48533c27c43798 (configured-advisor quiet-period assessments: ASK decides the review path for the named unit; a critique, advisor inactivity, silence or the executor's assessment supplies no authorization; declared local exceptions keep their own scope)"
+    "#232 / 2253a9458f505c38685eec388e48533c27c43798 (configured-advisor quiet-period assessments: ASK decides the review path for the named unit; a critique, advisor inactivity, silence or the executor's assessment supplies no authorization; declared local exceptions keep their own scope)",
+    "2026-12-15 shared protocol reconciliation (name the existing pre-merge advisor window as Stage 2)"
    ],
    "note": "self-conditional shared rule; NOT the architecture-uncertain profile",
    "explicit_exclusions": [],
@@ -1120,7 +1122,7 @@
    ],
    "carrier_mode": "profile",
    "source_anchor": "protocol/profiles/core-ecology.md",
-   "failure_mode": "cross-surface intake specifics applied to separately-operated consumers; same-surface overlay eligibility erased by treating all -TBI use as cross-surface handoff marking",
+   "failure_mode": "cross-surface intake specifics applied to separately-operated consumers; same-surface overlay eligibility erased by treating all -TBI use as cross-surface handoff marking; an absent state record accepted under obsolete migration instructions",
    "active_holds": [],
    "status": "active",
    "amended_by": [
@@ -1128,7 +1130,8 @@
     "#180 / 67e81f6c48b331a0688d2b2603f1c7f677a48e56 (Stage-2 coherence: operative OPEN/FROZEN/PARTIAL-HOLD semantics added; antecedent narrowed so the CURRENT mapped intake stays required pre-cutover)",
     "#180 / 650f09fd5602b57372cba37fbba36ef8105df8d5 (conformed to method-ASK 3063441: fresh-handoff vs removal-only resolution branches; _STATE.md exceptions are exact filenames or explicitly NONE, and a post-activation unreachable or malformed carrier fails closed; hard repo-boundary reset restated as no cross-surface handoff)",
     "#180 / f676b160759be008b755997514395aa53087708e (Stage-2: the profile's closing sentence scoped to the HANDOFF-MARKER use of -TBI, restating same-surface overlay eligibility; the unqualified cross-surface-only form would have propagated verbatim into method-ASK, design-system-ASK, and ASK; new failure class plus semantic guards on both the owner profile and the resolved root block, since byte parity cannot distinguish agreement from shared defect)",
-    "#188 / 7284a8f19c0140fc61a85bbcd928de88ca3efc6d (state-agnostic PCS applicability note: the fast-aging applicable-no-carrier carrier-state label removed from the rule note; applicability remains declared here while current carrier/hold/visibility/propagation state lives only in the operator protocol-consumer ledger)"
+    "#188 / 7284a8f19c0140fc61a85bbcd928de88ca3efc6d (state-agnostic PCS applicability note: the fast-aging applicable-no-carrier carrier-state label removed from the rule note; applicability remains declared here while current carrier/hold/visibility/propagation state lives only in the operator protocol-consumer ledger)",
+    "2026-12-15 shared protocol reconciliation (use the active shared inbox and fail closed on an invalid state record)"
    ],
    "note": "personal-context-system applicability is declared here; its current carrier/hold/visibility/propagation state lives only in the operator protocol-consumer ledger",
    "proposed_by": null,
