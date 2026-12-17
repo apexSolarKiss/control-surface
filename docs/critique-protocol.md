@@ -1,6 +1,6 @@
 # Critique protocol
 
-The [ecology brief](../prompts/ecology-critique-initial-prompt.md) covers control-surface, method-ASK, design-system-ASK, the ASK public site, personal-context-system, pipeline and urban-observatory. The first five make up the core. Critique them only within that full review. Pipeline and urban-observatory can also be reviewed separately. The same scope choices apply under formal isolation. PR reviews keep their own rules.
+The [ecology brief](../prompts/ecology-critique-initial-prompt.md) covers control-surface, method-ASK, design-system-ASK, the ASK public site, personal-context-system, pipeline and urban-observatory. The first five make up the core. Critique them only within that full review. **pipeline** and urban-observatory can also be reviewed separately. The same scope choices apply under formal isolation. PR reviews keep their own rules.
 
 ## Two kinds of entry prompt
 
