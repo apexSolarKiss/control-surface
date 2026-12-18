@@ -34,7 +34,7 @@ Focus on:
 - Do not assume repo-local truth exists yet if the target repo has not been created.
 - Keep the distinction between instantiation, bootstrap, and operational phases explicit.
 - Use the control-surface protocol repo as the source for reusable workflow structure.
-- Use pipeline as the mature working example and urban-observatory as the second. Neither is policy.
+- Use **pipeline** as the mature working example and urban-observatory as the second. Neither is policy.
 - Keep the next step concrete and minimal.
 
 ## Learning Disposition at instantiation
