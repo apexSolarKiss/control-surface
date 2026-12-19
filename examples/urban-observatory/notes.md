@@ -10,7 +10,7 @@ The project was instantiated after Model A had been retired rather than migratin
 
 ## Lifecycle Stage
 
-Early — past instantiation and initial bootstrap, currently in prototype planning. The target repo exists and carries the initial implementation-intelligence foundation; repo-local docs are now internally coherent after a scoped drift-cleanup pass. Prototype data, schemas, notebooks, and reports have not yet been produced.
+Urban Observatory develops a method for tracing civic commitments from decision to delivery using public records. Its [project status](https://github.com/apexSolarKiss/urban-observatory/blob/main/README.md#status) describes the prototype and the evidence behind it.
 
 ## What This Example Surfaced For The Protocol Repo
 
