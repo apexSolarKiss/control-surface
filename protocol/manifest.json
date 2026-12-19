@@ -444,10 +444,12 @@
    "carrier_mode": "resolved-local",
    "profile": null,
    "source_anchor": "## Path Migration: Reverse-Consumer Enumeration",
-   "failure_mode": "a moved canonical path leaves downstream pointers dangling because scope was reasoned, not enumerated",
+   "failure_mode": "a path, public identity or standing operating model changes while an overlooked consumer, visible label or reusable source keeps the old claim in use, or a handoff is counted as complete without evidence",
    "active_holds": [],
    "status": "active",
-   "amended_by": [],
+   "amended_by": [
+    "2026-12-19 migration coverage (identity and operating model, independent verification at point of use, tracked deferrals)"
+   ],
    "explicit_exclusions": [],
    "proposed_by": null,
    "activated_by": "#151 / 17e3341"
